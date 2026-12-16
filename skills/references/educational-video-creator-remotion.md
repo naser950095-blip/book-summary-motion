@@ -117,7 +117,7 @@ Every conversation turn may follow a context loss (compaction, new session). **B
 
 ⚠️ **This protocol is NON-NEGOTIABLE. Skipping updates causes context loss and repeated work.**
 
-Maintain `remotion_video/PROGRESS.md` using [progress-template.md](assets/progress-template.md). Create it at Phase 1 start. Log decisions in the Decisions table and add every created file to "Files Created".
+Maintain `remotion_video/PROGRESS.md` using progress-template.md (upstream file `assets/progress-template.md`, not included here). Create it at Phase 1 start. Log decisions in the Decisions table and add every created file to "Files Created".
 
 ### Checkpoint Rule
 
@@ -139,7 +139,7 @@ Do NOT batch multiple items. One item done → one update → next item.
 
 ### Phase 1: Requirements Gathering
 
-> ⚠️ **First**: Complete the [Prerequisites](#prerequisites) section (install remotion-best-practices skill and read it). Then create `remotion_video/PROGRESS.md` from [progress-template.md](assets/progress-template.md) and fill in Project Info.
+> ⚠️ **First**: Complete the [Prerequisites](#prerequisites) section (install remotion-best-practices skill and read it). Then create `remotion_video/PROGRESS.md` from progress-template.md (upstream file `assets/progress-template.md`, not included here) and fill in Project Info.
 
 Before starting, confirm these essential details with the user:
 
@@ -149,7 +149,7 @@ Before starting, confirm these essential details with the user:
 - **Duration**: Short (1-3min), Medium (3-5min), or Long (5-10min)?
 - **Key points**: What must the viewer learn?
 
-For detailed question templates, see [requirements-guide.md](references/requirements-guide.md).
+For detailed question templates, see requirements-guide.md (upstream file `references/requirements-guide.md`, not included here).
 
 ### Phase 1.5: Script Writing
 
@@ -184,7 +184,7 @@ Why script first:
 
 **Output**: Save the approved script as `remotion_video/script.md`
 
-See [script-and-narration.md](references/script-and-narration.md) for video structure templates, narrative techniques, writing techniques, and TTS notes.
+See script-and-narration.md (upstream file `references/script-and-narration.md`, not included here) for video structure templates, narrative techniques, writing techniques, and TTS notes.
 
 ### Phase 2: Storyboard Design
 
@@ -206,8 +206,8 @@ The cognitive load is much lower than creating everything from scratch — the n
 
 **Output**: Save the completed storyboard as `remotion_video/storyboard.md` for design traceability and iteration reference.
 
-See [storyboard-template.md](references/storyboard-template.md) for templates.
-See [script-and-narration.md](references/script-and-narration.md) Part 4 for subtitle formatting and TTS notes.
+See storyboard-template.md (upstream file `references/storyboard-template.md`, not included here) for templates.
+See script-and-narration.md (upstream file `references/script-and-narration.md`, not included here) Part 4 for subtitle formatting and TTS notes.
 
 ### Phase 3: Visual Design
 
@@ -215,11 +215,11 @@ See [script-and-narration.md](references/script-and-narration.md) Part 4 for sub
 
 Apply the Kurzgesagt/回形针 style. Concrete steps:
 
-1. **Choose color palette** — Select from [design-tokens.ts](assets/design-tokens.ts) Section 1 or create a custom palette matching the topic
-2. **Create `constants.ts`** — Define `COLORS`, `TYPOGRAPHY`, `SCENES`, `NARRATION`, and estimated `AUDIO_SEGMENTS` following [design-tokens.ts](assets/design-tokens.ts) Section 3
-3. **Set up fonts** — Use Remotion's `loadFont()` from `@remotion/google-fonts` (see [design-tokens.ts](assets/design-tokens.ts) Section 2 for reference)
-4. **Create shared SVG components** — Build reusable visual elements (icons, illustrations, decorative elements) following [svg-components.md](references/svg-components.md)
-5. **Design scene layouts** — Plan visual layers (background / midground / foreground / UI) per scene following [visual-principles.md](references/visual-principles.md)
+1. **Choose color palette** — Select from design-tokens.ts (upstream file `assets/design-tokens.ts`, not included here) Section 1 or create a custom palette matching the topic
+2. **Create `constants.ts`** — Define `COLORS`, `TYPOGRAPHY`, `SCENES`, `NARRATION`, and estimated `AUDIO_SEGMENTS` following design-tokens.ts (upstream file `assets/design-tokens.ts`, not included here) Section 3
+3. **Set up fonts** — Use Remotion's `loadFont()` from `@remotion/google-fonts` (see design-tokens.ts (upstream file `assets/design-tokens.ts`, not included here) Section 2 for reference)
+4. **Create shared SVG components** — Build reusable visual elements (icons, illustrations, decorative elements) following svg-components.md (upstream file `references/svg-components.md`, not included here)
+5. **Design scene layouts** — Plan visual layers (background / midground / foreground / UI) per scene following visual-principles.md (upstream file `references/visual-principles.md`, not included here)
 
 Style principles:
 - Flat design with subtle gradients
@@ -227,8 +227,8 @@ Style principles:
 - Geometric shapes with rounded corners (rx/ry)
 - Clean sans-serif typography
 
-See [style-guide.md](references/style-guide.md) for complete visual standards.
-See [visual-principles.md](references/visual-principles.md) for composition and layout.
+See style-guide.md (upstream file `references/style-guide.md`, not included here) for complete visual standards.
+See visual-principles.md (upstream file `references/visual-principles.md`, not included here) for composition and layout.
 
 ### Phase 4: Animation Production
 
@@ -254,35 +254,35 @@ Implement scenes using Remotion:
 - 错误模式：`const liftArrowStart = 30;`（凭感觉写的帧数，和旁白无关）
 - 纯装饰性动画（背景粒子、环境氛围）不受此约束，可以自由定时
 - Phase 4 使用估算 AUDIO_SEGMENTS；Phase 4.5 rebuild-timeline 更新真实时间后，因为代码引用的是变量而非硬编码数字，视觉动画会自动同步
-- 参考 [animation-guide.md](references/animation-guide.md) "Narration-Synced Animation" 章节的实现模式
+- 参考 animation-guide.md (upstream file `references/animation-guide.md`, not included here) "Narration-Synced Animation" 章节的实现模式
 
 **Element sizing rules (prevents "Thumbnail Syndrome" — tiny elements on a large canvas):**
-- 参考 [visual-principles.md](references/visual-principles.md) "Content Area Utilization" 确保内容填充画布（核心内容 ≥ 安全区 60%）
-- 组件默认尺寸参考 [svg-components.md](references/svg-components.md)（图标 ≥96px，流程节点 ≥160px 高，标签 ≥40px）
+- 参考 visual-principles.md (upstream file `references/visual-principles.md`, not included here) "Content Area Utilization" 确保内容填充画布（核心内容 ≥ 安全区 60%）
+- 组件默认尺寸参考 svg-components.md (upstream file `references/svg-components.md`, not included here)（图标 ≥96px，流程节点 ≥160px 高，标签 ≥40px）
 - 图表/流程图应占据内容区域大部分面积，避免在 1920×1080 画布上缩成缩略图
 
 **Background rules (prevents transparent/checkerboard frames during transitions):**
 - The main composition **must** have a persistent `<AbsoluteFill>` background layer (using `COLORS.background`) that sits behind all scenes and never participates in transitions
 - Each scene component **must** also have its own solid background as the first child element
 - During `fade()` transitions, both scenes have reduced opacity — without a persistent background, transparent frames appear as a checkerboard pattern in preview and black in renders
-- See [animation-guide.md](references/animation-guide.md) "Preventing Transparent Frames" for the implementation pattern
+- See animation-guide.md (upstream file `references/animation-guide.md`, not included here) "Preventing Transparent Frames" for the implementation pattern
 
 **Visual richness rules (prevents PPT-like output):**
 - 每个场景必须有至少一个 **非文字的视觉主体元素**（SVG 插画、图表、动画图形等）。纯文字标签 + 方块不是合格的视觉内容
-- 流程图/因果链必须用 **图标或插画** 配合文字，不能只用纯色方块装文字。参考 [svg-components.md](references/svg-components.md) "Illustrated Flow Node" 模式
-- 每个场景应有 **环境氛围层**（粒子、光晕、纹理等），参考 [style-guide.md](references/style-guide.md) Ambient Effects 章节
+- 流程图/因果链必须用 **图标或插画** 配合文字，不能只用纯色方块装文字。参考 svg-components.md (upstream file `references/svg-components.md`, not included here) "Illustrated Flow Node" 模式
+- 每个场景应有 **环境氛围层**（粒子、光晕、纹理等），参考 style-guide.md (upstream file `references/style-guide.md`, not included here) Ambient Effects 章节
 - SVG 插画应体现 Kurzgesagt 风格：圆角几何形状（rx/ry）、扁平化但有层次（多 path 叠加）、柔和渐变（linearGradient/radialGradient）、适当描边
-- 参考 [visual-principles.md](references/visual-principles.md) "Show, Don't Tell" 原则：能用图示表达的概念不要用文字方块
-- 参考 [scene-template.tsx](assets/scene-template.tsx) 中 ForceDiagramScene 的 SVG 飞机插画作为具象插画的最低质量标准
+- 参考 visual-principles.md (upstream file `references/visual-principles.md`, not included here) "Show, Don't Tell" 原则：能用图示表达的概念不要用文字方块
+- 参考 scene-template.tsx (upstream file `assets/scene-template.tsx`, not included here) 中 ForceDiagramScene 的 SVG 飞机插画作为具象插画的最低质量标准
 
 **Color rules (critical for Phase 5 style-scan compliance):**
 - All colors **must** be referenced via the `COLORS` object from `constants.ts` (e.g., `COLORS.accent.rose`) — never write hex values directly in TSX files
 - The only exception is `rgba()` for opacity variations (e.g., `rgba(0, 0, 0, 0.7)` for subtitle backgrounds)
 - This prevents the common issue where style-scan reports dozens of "color not in approved palette" warnings
 
-See [design-tokens.ts](assets/design-tokens.ts) Section 3 for the complete constants.ts structure (COLORS, SCENES, NARRATION, AUDIO_SEGMENTS, font loading).
-See [svg-components.md](references/svg-components.md) for component patterns.
-See [animation-guide.md](references/animation-guide.md) for timing and easing.
+See design-tokens.ts (upstream file `assets/design-tokens.ts`, not included here) Section 3 for the complete constants.ts structure (COLORS, SCENES, NARRATION, AUDIO_SEGMENTS, font loading).
+See svg-components.md (upstream file `references/svg-components.md`, not included here) for component patterns.
+See animation-guide.md (upstream file `references/animation-guide.md`, not included here) for timing and easing.
 
 ### Phase 4.5: Audio Generation
 
@@ -297,7 +297,7 @@ See [animation-guide.md](references/animation-guide.md) for timing and easing.
 5. **创建 AudioLayer** — 播放旁白 + BGM 的组件
 6. **集成并验证** — AudioLayer 必须在 TransitionSeries **外部**
 
-详细步骤、命令参数、AudioLayer 模板见 [audio-guide.md](references/audio-guide.md)。
+详细步骤、命令参数、AudioLayer 模板见 audio-guide.md (upstream file `references/audio-guide.md`, not included here)。
 
 ### Phase 5: Quality Assurance
 
@@ -310,7 +310,7 @@ See [animation-guide.md](references/animation-guide.md) for timing and easing.
 3. **自动修复** → 根据检查报告修复问题，循环直到通过
 4. **启动项目** → 所有检查通过后，自动启动 Remotion 预览
 
-详细检查步骤和规则见 [quality-checklist.md](references/quality-checklist.md)。
+详细检查步骤和规则见 quality-checklist.md (upstream file `references/quality-checklist.md`, not included here)。
 
 ### Phase 6: Final Export
 
@@ -341,7 +341,7 @@ Standard educational video structure:
 5. Outro (5-10s)     - Call to action or closing
 ```
 
-See [script-and-narration.md](references/script-and-narration.md) Part 1 for detailed structure templates.
+See script-and-narration.md (upstream file `references/script-and-narration.md`, not included here) Part 1 for detailed structure templates.
 
 ## Key Principles
 
@@ -364,22 +364,22 @@ See [script-and-narration.md](references/script-and-narration.md) Part 1 for det
 
 | File | When to Use |
 |------|-------------|
-| [requirements-guide.md](references/requirements-guide.md) | Starting a new video project (Phase 1) |
-| [script-and-narration.md](references/script-and-narration.md) | Video structure, script writing, narration, subtitle/TTS (Phase 1.5 + 2) |
-| [storyboard-template.md](references/storyboard-template.md) | Converting script into visual scenes (Phase 2) |
-| [style-guide.md](references/style-guide.md) | Designing visual elements (Phase 3 + 4) |
-| [visual-principles.md](references/visual-principles.md) | Layout and composition decisions (Phase 3 + 4) |
-| [animation-guide.md](references/animation-guide.md) | Implementing animations (Phase 4) |
-| [svg-components.md](references/svg-components.md) | Creating reusable components (Phase 4) |
-| [audio-guide.md](references/audio-guide.md) | TTS 生成、时间线重建、AudioLayer 集成详细步骤 (Phase 4.5) |
-| [quality-checklist.md](references/quality-checklist.md) | Quality assurance + style check rules (Phase 5) |
-| [design-tokens.ts](assets/design-tokens.ts) | Color palettes, typography presets, constants.ts template (Phase 3) |
-| [progress-template.md](assets/progress-template.md) | 执行进度跟踪模板 (全流程) |
-| [scene-template.tsx](assets/scene-template.tsx) | 场景组件模板 (Phase 4) |
-| [subtitle-sequence-template.tsx](assets/subtitle-sequence-template.tsx) | 字幕序列组件模板 (Phase 4) |
-| [common-icons.tsx](assets/common-icons.tsx) | 通用 SVG 图标组件 (Phase 4) |
-| [generate-tts.ts](scripts/generate-tts.ts) | 字幕提取 + TTS 音频生成脚本 (Phase 4.5) |
-| [rebuild-timeline.ts](scripts/rebuild-timeline.ts) | 音频时长测量 + 时间线重建脚本 (Phase 4.5) |
-| [style-scan.ts](scripts/style-scan.ts) | 代码样式扫描脚本 (Phase 5) |
-| [render-keyframes.ts](scripts/render-keyframes.ts) | 关键帧批量截图脚本 (Phase 5) |
-| [shared.ts](scripts/shared.ts) | 脚本共享函数（内部依赖，无需直接调用） |
+| requirements-guide.md (upstream file `references/requirements-guide.md`, not included here) | Starting a new video project (Phase 1) |
+| script-and-narration.md (upstream file `references/script-and-narration.md`, not included here) | Video structure, script writing, narration, subtitle/TTS (Phase 1.5 + 2) |
+| storyboard-template.md (upstream file `references/storyboard-template.md`, not included here) | Converting script into visual scenes (Phase 2) |
+| style-guide.md (upstream file `references/style-guide.md`, not included here) | Designing visual elements (Phase 3 + 4) |
+| visual-principles.md (upstream file `references/visual-principles.md`, not included here) | Layout and composition decisions (Phase 3 + 4) |
+| animation-guide.md (upstream file `references/animation-guide.md`, not included here) | Implementing animations (Phase 4) |
+| svg-components.md (upstream file `references/svg-components.md`, not included here) | Creating reusable components (Phase 4) |
+| audio-guide.md (upstream file `references/audio-guide.md`, not included here) | TTS 生成、时间线重建、AudioLayer 集成详细步骤 (Phase 4.5) |
+| quality-checklist.md (upstream file `references/quality-checklist.md`, not included here) | Quality assurance + style check rules (Phase 5) |
+| design-tokens.ts (upstream file `assets/design-tokens.ts`, not included here) | Color palettes, typography presets, constants.ts template (Phase 3) |
+| progress-template.md (upstream file `assets/progress-template.md`, not included here) | 执行进度跟踪模板 (全流程) |
+| scene-template.tsx (upstream file `assets/scene-template.tsx`, not included here) | 场景组件模板 (Phase 4) |
+| subtitle-sequence-template.tsx (upstream file `assets/subtitle-sequence-template.tsx`, not included here) | 字幕序列组件模板 (Phase 4) |
+| common-icons.tsx (upstream file `assets/common-icons.tsx`, not included here) | 通用 SVG 图标组件 (Phase 4) |
+| generate-tts.ts (upstream file `scripts/generate-tts.ts`, not included here) | 字幕提取 + TTS 音频生成脚本 (Phase 4.5) |
+| rebuild-timeline.ts (upstream file `scripts/rebuild-timeline.ts`, not included here) | 音频时长测量 + 时间线重建脚本 (Phase 4.5) |
+| style-scan.ts (upstream file `scripts/style-scan.ts`, not included here) | 代码样式扫描脚本 (Phase 5) |
+| render-keyframes.ts (upstream file `scripts/render-keyframes.ts`, not included here) | 关键帧批量截图脚本 (Phase 5) |
+| shared.ts (upstream file `scripts/shared.ts`, not included here) | 脚本共享函数（内部依赖，无需直接调用） |

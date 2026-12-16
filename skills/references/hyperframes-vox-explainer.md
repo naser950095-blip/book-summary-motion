@@ -42,22 +42,22 @@ Do not use Vox logos or imply that Vox produced the result.
 
 Read only the references needed for the current stage:
 
-- Topic selection: [plain-sight-topics.md](references/plain-sight-topics.md)
-- Script and captions: [plain-sight-script.md](references/plain-sight-script.md)
-- Layout and assets: [vox-collage-layout.md](references/vox-collage-layout.md)
-- Text and highlights: [vox-text-overlays.md](references/vox-text-overlays.md)
-- Collage motion: [vox-collage-motion.md](references/vox-collage-motion.md)
-- Motion law and seam gate: [motion-continuity.md](references/motion-continuity.md)
-- Transition catalog and code: [velocity-matched-transitions.md](references/velocity-matched-transitions.md)
-  and [velocity-matched-transitions-gsap.md](references/velocity-matched-transitions-gsap.md)
-- Multi-stage element motion: [animation-overlap.md](references/animation-overlap.md)
-- Render-safe seam mechanics: [render-safe-seams.md](references/render-safe-seams.md)
-- Seam ledger and script usage: [seam-gate.md](references/seam-gate.md)
+- Topic selection: plain-sight-topics.md (upstream file `references/plain-sight-topics.md`, not included here)
+- Script and captions: plain-sight-script.md (upstream file `references/plain-sight-script.md`, not included here)
+- Layout and assets: vox-collage-layout.md (upstream file `references/vox-collage-layout.md`, not included here)
+- Text and highlights: vox-text-overlays.md (upstream file `references/vox-text-overlays.md`, not included here)
+- Collage motion: vox-collage-motion.md (upstream file `references/vox-collage-motion.md`, not included here)
+- Motion law and seam gate: motion-continuity.md (upstream file `references/motion-continuity.md`, not included here)
+- Transition catalog and code: velocity-matched-transitions.md (upstream file `references/velocity-matched-transitions.md`, not included here)
+  and velocity-matched-transitions-gsap.md (upstream file `references/velocity-matched-transitions-gsap.md`, not included here)
+- Multi-stage element motion: animation-overlap.md (upstream file `references/animation-overlap.md`, not included here)
+- Render-safe seam mechanics: render-safe-seams.md (upstream file `references/render-safe-seams.md`, not included here)
+- Seam ledger and script usage: seam-gate.md (upstream file `references/seam-gate.md`, not included here)
 
 ## Pipeline (run in order; each gate blocks the next)
 
 1. **Entry router — two modes, one gate.** Read
-   [plain-sight-topics.md](references/plain-sight-topics.md).
+   plain-sight-topics.md (upstream file `references/plain-sight-topics.md`, not included here).
    - **Topic mode** (the user names a subject, or asks for ideas): the
      four-part filter governs IDEATION and tie-breaking only. If a
      user-chosen topic fails it, name which part fails and what the film
@@ -75,7 +75,7 @@ Read only the references needed for the current stage:
      waived; the mechanism beat is not. The audience is the
      source's INTENDED audience, not "any viewer" — the FAMILIAR beat
      calibrates to what they see daily. The VO never mentions the source —
-     see [plain-sight-script.md](references/plain-sight-script.md).
+     see plain-sight-script.md (upstream file `references/plain-sight-script.md`, not included here).
 
    **The storyline mine (source mode).** The source is ore, not an
    outline — never film it section by section. Extract five things:
@@ -98,12 +98,12 @@ Read only the references needed for the current stage:
    several candidate storylines — mine each, then pick ONE spine: a film
    gets one storyline; everything else demotes to receipts. Deliver the
    beat map for approval before drafting script.
-2. **Script** — read [plain-sight-script.md](references/plain-sight-script.md).
+2. **Script** — read plain-sight-script.md (upstream file `references/plain-sight-script.md`, not included here).
    Draft VO + beat map. GATE: every line passes the deletion test;
    opener/closer rules hold. If ghost-writing for a specific person, their
    voice skill outranks this one.
 3. **Design pass** — read
-   [vox-collage-layout.md](references/vox-collage-layout.md). Build a contact
+   vox-collage-layout.md (upstream file `references/vox-collage-layout.md`, not included here). Build a contact
    sheet (one frame per beat, 960×540 tiles, HTML → headless-Chrome screenshot)
    from REAL assets. Deliver the sheet BEFORE building any comp. Iterate here
    — it is 10x cheaper than comp notes.
@@ -139,8 +139,8 @@ Read only the references needed for the current stage:
    timestamps are the clock regardless of the engine.
 5. **Build** — one HyperFrames comp, one clip group per beat, quiet caption
    rail (suppress cues wherever promoted on-screen text carries the words).
-   Read [vox-text-overlays.md](references/vox-text-overlays.md) and
-   [vox-collage-motion.md](references/vox-collage-motion.md) before writing timelines.
+   Read vox-text-overlays.md (upstream file `references/vox-text-overlays.md`, not included here) and
+   vox-collage-motion.md (upstream file `references/vox-collage-motion.md`, not included here) before writing timelines.
 6. **QC gates (all numeric, all mandatory)**
    - lint/check: 0 errors.
    - Dead-time sweep: MAD every consecutive frame pair of the RENDER; any
@@ -223,7 +223,7 @@ the open 10%.
 
 ## Non-negotiables inherited from the motion layer
 
-- [motion-continuity.md](references/motion-continuity.md) governs seams. Make
+- motion-continuity.md (upstream file `references/motion-continuity.md`, not included here) governs seams. Make
   hard-looking swaps land inside a verified continuation seam; a literal
   static-to-static cut is not exempt from the seam gate.
 - Real assets only — PD archives (Wikimedia Commons API, LOC), flagged

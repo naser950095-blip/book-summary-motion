@@ -5,7 +5,7 @@ description: Rebuild any video file as an editable HyperFrames project - motion 
 
 > **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `docs/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `docs/PIPELINE.md` describes. Take: the method of breaking a reference video into shots, beats and timings before rebuilding it. Ignore: the CLI, the usage-note/telemetry step and any TTS or generated media. Licence: Apache-2.0, see `LICENSE-hyperframes-Apache-2.0.txt`.
 
-**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder ([rules](../hyperframes/references/plugin-installation.md)).
+**Running the CLI:** every `npx hyperframes <command>` here, the beacon included, means `node <SKILLS>/hyperframes/scripts/plugin-cli.mjs <command>` run in the project, where `<SKILLS>` holds this skill's folder (rules (upstream file `../hyperframes/references/plugin-installation.md`, not included here)).
 
 **Usage note:** before the first one, tell the person once: "I'll send HyperFrames a usage note (linked to your account if signed in); say no to skip." Unless they say no, run `npx hyperframes events --skill=reverse-any-video` once as this skill starts.
 
