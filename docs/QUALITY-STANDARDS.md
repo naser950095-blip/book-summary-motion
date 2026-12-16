@@ -3,7 +3,7 @@
 أي بند غير محقق في هذا الملف يمنع التصدير النهائي. لا استثناء «لأن الوقت ضيق».
 
 المراجع: `docs/DESIGN-SYSTEM.md` (القيم)، `docs/ARABIC-TYPOGRAPHY.md` (النص)،
-`docs/SCENE-TEMPLATES.md` (القوالب)، `skills/effect/04-book-summary-25d-playbook.SKILL.md` (التنفيذ).
+`docs/SCENE-TEMPLATES.md` (القوالب)، `docs/VISUAL-ASSETS.md` (مصادر العناصر البصرية)، `skills/effect/04-book-summary-25d-playbook.SKILL.md` (التنفيذ).
 
 ## 1. مواصفات التسليم
 
@@ -58,8 +58,7 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 - [ ] التعتيم `#0A0514` بالشفافية الصحيحة للسطح.
 
 **الأيقونات والصور**
-- [ ] كل أيقونة من مجموعة مفتوحة المصدر عبر `icons/build_icons.js`، ومصدرها ورخصتها في البيان.
-- [ ] لا صورة ولا أيقونة ولا شخصية مولّدة بالذكاء الاصطناعي.
+- [ ] قائمة الفحص في `docs/VISUAL-ASSETS.md` §6 كاملة.
 - [ ] الأيقونات ذات الاتجاه معكوسة لـRTL، والساعة و✓ والأرقام غير معكوسة.
 
 **البيان**

@@ -7,6 +7,7 @@
 - الأسلوب ومكوّناته: `skills/style/01-antidote-explainer-video.SKILL.md`
 - التنفيذ في EffectCraft: `skills/effect/04-book-summary-25d-playbook.SKILL.md`
 - النص العربي: `docs/ARABIC-TYPOGRAPHY.md`
+- مصادر الأيقونات والصور والرسوم: `docs/VISUAL-ASSETS.md`
 - الفحص قبل التصدير: `docs/QUALITY-STANDARDS.md`
 
 ## 1. الألوان
@@ -46,6 +47,7 @@
 
 ### ألوان الأيقونات
 
+هذا القسم للألوان فقط؛ اختيار الأيقونة ومصدرها في `docs/VISUAL-ASSETS.md`.
 `icons/build_icons.js` يلوّن الأيقونات بألوان التمييز أعلاه، ومعها لونان ليسا في الجدول
 استُخدما في المشهد الأول:
 
