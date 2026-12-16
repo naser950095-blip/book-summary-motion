@@ -1,0 +1,13 @@
+# Rendered output and regenerable binaries stay out of Git
+*.mp4
+*.mov
+*.webm
+*.gif
+*.png
+*.jpg
+*.jpeg
+*.ecproj
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
