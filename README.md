@@ -13,12 +13,15 @@
 5. موسيقى ومؤثرات صوتية (اختيارية) تُمزج خارج EffectCraft.
 6. فحص الجودة ثم التصدير 1920×1080 بـ30 إطارًا.
 
+الخطوات 3–6 تتكرر في جولات لكل مشهد حتى أقصى احترافية ممكنة قبل التصدير (`docs/SCENE-WORKFLOW.md`).
+
 ## بنية المستودع
 
 ```
 README.md                         هذا الملف
 docs/
   STATUS.md                       حالة المشروع والقرارات والأسئلة المفتوحة
+  SCENE-WORKFLOW.md               قاعدة العمل الملزمة على المشهد: جولات متكررة والأسئلة الثلاثة
   DESIGN-SYSTEM.md                المصدر الوحيد للألوان والتعتيم والحركة والعمق
   ARABIC-TYPOGRAPHY.md            قواعد النص العربي وزمن القراءة
   SCENE-TEMPLATES.md              قوالب المشاهد T1–T6 وخريطة الفيديو وبيان الطبقات
@@ -41,7 +44,7 @@ icons/
 
 ## ترتيب القراءة قبل أي مشهد جديد
 
-1. `docs/STATUS.md`
+1. `docs/STATUS.md` ثم `docs/SCENE-WORKFLOW.md`
 2. `skills/style/01-antidote-explainer-video.SKILL.md` (جدول «Project adaptation» أولًا)
 3. `docs/SCENE-TEMPLATES.md` و`docs/VISUAL-EDITING.md` و`docs/VISUAL-ASSETS.md`، ثم `docs/DESIGN-SYSTEM.md` و`docs/ARABIC-TYPOGRAPHY.md`
 4. `skills/effect/04-book-summary-25d-playbook.SKILL.md`
@@ -58,6 +61,7 @@ icons/
   وليست مولّدة بالذكاء الاصطناعي.
   النص على الشاشة يحمل المعنى، والفيديو يُفهم والصوت مغلق.
 - مدة الفيديو 8–18 دقيقة.
+- العمل على أي مشهد في جولات متكررة، ولا تصدير قبل الاحترافية القصوى الممكنة (`docs/SCENE-WORKFLOW.md`).
 - الأيقونات والصور والرسوم والشخصيات: ترتيب البحث وشرط المصدر في `docs/VISUAL-ASSETS.md`.
 - الأرقام على الشاشة غربية (0–9).
 - النص العربي يُشكَّل في Pillow مع libraqm ويدخل EffectCraft طبقات PNG،
