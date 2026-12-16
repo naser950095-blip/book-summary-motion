@@ -4,7 +4,7 @@
 > project runs 0.26.0, so confirm every command first. Recipe 1 (`layer.newText`) and recipe 3 (per-character
 > text animator) are **not** used for Arabic: Arabic is never split into letters and native EffectCraft text
 > waits for its shaping test (`docs/ARABIC-TYPOGRAPHY.md` §7 and §10). Animated Arabic comes from Remotion as a
-> plane (`skills/core/effectcraft-handoff/SKILL.md`). The camera, glow, alpha-render and template recipes apply
+> plane (`skills/core/effectcraft-handoff/SKILL.md`). The glow (logo sting), render, transparent-overlay and template recipes apply
 > as written, with the values of `docs/DESIGN-SYSTEM.md`.
 
 Snippets are `{command, params}` for the `batch` tool (atomic; `"$N"` = result of step N, 1-based) or
