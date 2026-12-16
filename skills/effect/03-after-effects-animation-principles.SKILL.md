@@ -1,9 +1,14 @@
 ---
-name: after-effects
+name: after-effects-animation-principles
 description: Use when implementing Disney's 12 animation principles in Adobe After Effects
 ---
 
 # After Effects Animation Principles
+
+> **Project note.** Renamed from `after-effects` (2026-12-16) because `02-after-effects-automation.SKILL.md`
+> uses the same skill name, and two skills with one name cannot both load. Content unchanged.
+> In this series: squash/stretch and exaggeration apply to props and the character, never to Arabic
+> text layers; the overshoot and bounce expressions below are for pop-ins, not for settled titles.
 
 Implement all 12 Disney animation principles using After Effects' powerful animation tools.
 

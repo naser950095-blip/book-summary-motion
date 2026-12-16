@@ -9,6 +9,15 @@ metadata:
 
 # EffectCraft motion graphics
 
+> **Project note (book-summary-motion, added 2026-12-16).** This file is an upstream snapshot written
+> against EffectCraft 0.18; the project runs **0.26.0**. Where it disagrees with
+> `04-book-summary-25d-playbook.SKILL.md`, the playbook wins, because its commands were run on 0.26.0.
+> Known differences: the playbook drives batches with `effectcraft-cli run --commands file.json`
+> (this file documents `run <id> <json> ...`); the series renders with `--audio off`; the
+> "Motion tests / Show and approve" phases apply to the finishing stage only, since layout and Arabic
+> text come from the Python/Pillow build. Section 3 "Text" (`layer.newText`) is **not** used for Arabic
+> until RTL shaping is verified in EffectCraft (see `docs/ARABIC-TYPOGRAPHY.md`).
+
 EffectCraft is an open-source, After Effects-class compositor (alpha, v0.18): compositions made of
 layers (solid, shape, text, footage, null, adjustment, camera, light, 3D primitives, nested comps),
 keyframes and expressions, 307 effects, masks, roto, tracking, text animators, 3D, Essential
@@ -23,10 +32,11 @@ curtain drags), obeys a rule that bans the reflex move, is chosen by the user fr
 move differently, and is judged by someone who did not keyframe it. Brand motion guidelines and the
 user's direction win.
 
-- Command ids and params by area: `references/command-catalog.md`
-- Recipes (title card, lower third, kinetic type, logo sting, keying, tracking, Lottie, alpha render): `references/recipes.md`
+- Command ids and params by area: `01a-effectcraft-command-catalog.md` (upstream: `references/command-catalog.md`)
+- Recipes (title card, lower third, kinetic type, logo sting, keying, tracking, Lottie, alpha render): `01b-effectcraft-recipes.md` (upstream: `references/recipes.md`)
 - Siblings: `filmcraft-video` (cut/assemble/grade/mix/export a video; it can place EffectCraft renders),
   `soundcraft-audio` (audio only), `photocraft-images` (stills), `vectorcraft-illustration` (static vector art).
+  These sibling skills are **not** vendored in this repository.
 
 ## 0. Ground rules for the tools
 
@@ -258,7 +268,7 @@ work until it is saved and the real app is opened on it.
    summary of the composition (size, fps, duration, layers, effects), and state clearly **"awaiting user
    approval"**. The orchestrator asks the user and relays changes; final render/handoff waits for acceptance.
 
-## 9. Top gotchas (more in `references/command-catalog.md`)
+## 9. Top gotchas (more in `01a-effectcraft-command-catalog.md`)
 
 - Confined MCP (`--automation-*-root`): scripting is refused and paths outside the roots fail; do not retry, change path.
 - `comp` omitted = active comp; after `open_project` or `file.newProject` the active comp may be null: `comp.open`/`comp.new` first.
