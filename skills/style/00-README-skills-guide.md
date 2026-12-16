@@ -46,16 +46,16 @@
 | `03-hyperframes-cli.SKILL.md` | `heygen-com/hyperframes` | فكرة الفحص الآلي للتباين والجمود | يتضمن أوامر تعليق صوتي آلي (`tts`) وتوليد وسائط |
 | `04-hyperframes-registry.SKILL.md` | `heygen-com/hyperframes` | أسماء أنماط انتقالات وحركات كاميرا | قوالب HTML لا تُنقل كما هي؛ يُعاد بناء الفكرة في Remotion أو EffectCraft |
 | `05-hyperframes-media-use.SKILL.md` | `heygen-com/hyperframes` | فكرة مزامنة المؤثر مع الحدث البصري | التعليق الصوتي الآلي ليس الآن؛ توليد الموسيقى والمؤثرات **ممنوع** (`docs/SOUND.md`)؛ الصور والأيقونات حسب `docs/VISUAL-ASSETS.md` |
-| `06-hyperframes-explainer-and-motion-ref.md` | `heygen-com/hyperframes` | الأهم بين المراجع: قواعد الحركة، الانتقالات ذات السبب، منع التحريك حرفًا حرفًا للعربي، ثبات العنوان بعد استقراره | أجزاء «Narrated» لا تنطبق حتى يُضاف التعليق الصوتي |
-| `07-hyperframes-reverse-any-video.SKILL.md` | `heygen-com/hyperframes` | منهج قياس فيديو مرجعي إطارًا بإطار | إعادة صنع فيديو شخص آخر كما هو ليست هدفنا |
+| `skills/references/hyperframes-explainer-and-motion.md` | `heygen-com/hyperframes` | الأهم بين المراجع: قواعد الحركة، الانتقالات ذات السبب، منع التحريك حرفًا حرفًا للعربي، ثبات العنوان بعد استقراره | أجزاء «Narrated» لا تنطبق حتى يُضاف التعليق الصوتي |
+| `skills/references/hyperframes-reverse-any-video.md` | `heygen-com/hyperframes` | منهج قياس فيديو مرجعي إطارًا بإطار | إعادة صنع فيديو شخص آخر كما هو ليست هدفنا |
 | `08-hyperframes-style-sampling.SKILL.md` | `heygen-com/hyperframes` | لا شيء أساسي | كل الأساليب فيه مبنية على صوت أو وجه مقدم |
 | `09-hyperframes-vox-explainer.SKILL.md` | `heygen-com/hyperframes-community-skills` | لوحة اللقطات (Contact Sheet) وبوابات الجودة | مبني على تعليق صوتي |
 | `10-video-explainer-pipeline.SKILL.md` | `petergyang/video-explainer` | وضع `Voice: none` وفحوصات الجودة العشرة | جلب الوسائط وتوليد الصور فيه يخضع لـ`docs/VISUAL-ASSETS.md` |
-| `11-kurzgesagt-flat-vector.SKILL.md` | `artemnovitckii/claude-animation-skills` | أسلوب الإضاءة المسطحة من جهة واحدة | مشهد فضاء محدد بصيغة 9:16 |
-| `12-dan-koe-minimal-line-art.SKILL.md` | `artemnovitckii/claude-animation-skills` | فكرة الخط الواحد الذي ينمو | أبيض وأسود، 9:16، أسلوب مختلف |
+| `skills/references/kurzgesagt-flat-vector.md` | `artemnovitckii/claude-animation-skills` | أسلوب الإضاءة المسطحة من جهة واحدة | مشهد فضاء محدد بصيغة 9:16 |
+| `skills/references/dan-koe-minimal-line-art.md` | `artemnovitckii/claude-animation-skills` | فكرة الخط الواحد الذي ينمو | أبيض وأسود، 9:16، أسلوب مختلف |
 | `13-stick-figure-narrated-explainer.SKILL.md` | `artemnovitckii/claude-animation-skills` | لا شيء الآن | مبني بالكامل على تعليق صوتي آلي |
-| `14-reference-to-motion.SKILL.md` | `charlie947/motion-graphics-skills` | فصل مرجع الحركة (MOVES) عن مرجع الشكل (LOOK) | يكتب أوامر لأداة أخرى |
-| `15-educational-video-creator-remotion.SKILL.md` | `skindhu/skind-skills` | ترتيب المراحل: اسكربت ← لوحة قصة ← مكونات ← فحص، وبنية الفيديو الطويل، وتنظيم مشروع Remotion للفيديو الطويل | التعليق الصوتي بـ edge-tts ليس الآن |
+| `skills/references/reference-to-motion.md` | `charlie947/motion-graphics-skills` | فصل مرجع الحركة (MOVES) عن مرجع الشكل (LOOK) | يكتب أوامر لأداة أخرى |
+| `skills/references/educational-video-creator-remotion.md` | `skindhu/skind-skills` | ترتيب المراحل: اسكربت ← لوحة قصة ← مكونات ← فحص، وبنية الفيديو الطويل، وتنظيم مشروع Remotion للفيديو الطويل | التعليق الصوتي بـ edge-tts ليس الآن |
 | `skills/tools/remotion-best-practices/SKILL.md` | `remotion-dev/skills` (4.0.550) | قواعد Remotion العامة لشق Remotion من خط الإنتاج: التحريك والانتقالات والقوالب والوسائط | ملفاتها الفرعية غير منسوخة هنا؛ تطبيقها على العربي في `skills/core/remotion-arabic-motion/SKILL.md` |
 
 ### قواعد ثابتة عند الأخذ من أي مرجع

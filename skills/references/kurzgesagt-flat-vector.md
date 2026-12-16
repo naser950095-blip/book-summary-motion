@@ -3,6 +3,8 @@ name: kurzgesagt
 description: Makes a Kurzgesagt style flat-vector space explainer shot for a reel. Deep navy-purple space with twinkling stars, flat planets lit from one side with a dark crescent and a soft glow, bright rounded label tags and a white caption low in the frame. The built-in scene stacks all seven planets, to scale, between Earth and the Moon at its farthest. Use when the user runs /kurzgesagt or asks for a Kurzgesagt-style animation, a flat vector space or science explainer shot, or a planets-to-scale visual.
 ---
 
+> **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `docs/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `docs/PIPELINE.md` describes. Take: the flat-vector look (one light direction, dark crescent, soft halo, rounded tags) and the rule to check every number. Our colours and Arabic fonts come from `docs/DESIGN-SYSTEM.md` and `docs/ARABIC-TYPOGRAPHY.md`. Licence of the upstream copy: unverified.
+
 # /kurzgesagt
 
 ```

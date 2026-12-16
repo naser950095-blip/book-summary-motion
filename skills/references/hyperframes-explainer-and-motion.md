@@ -1,5 +1,7 @@
 <!-- Source: https://github.com/heygen-com/hyperframes/tree/main/skills/hyperframes/references (Apache-2.0) -->
 
+> **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `docs/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `docs/PIPELINE.md` describes. Take: the explainer spine, transitions with a cause, spring and blur values, rhythm. Override: an Arabic line holds at least 0.5 s + 0.45 s a word (`docs/ARABIC-TYPOGRAPHY.md` §8), not 0.5 s + 0.3 s; Arabic is never revealed per letter; ignore the HTML/GSAP specifics. Licence: Apache-2.0, see `LICENSE-hyperframes-Apache-2.0.txt`.
+
 # Explainers, tutorials and "how it works"
 
 One idea the viewer understands by the end (`../story.md` §1). The spine is one concrete example worked through, start to finish, not a tour of facts. Usually 30–90 s.
