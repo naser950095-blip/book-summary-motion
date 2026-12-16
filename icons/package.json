@@ -2,7 +2,7 @@
   "name": "book-summary-motion-icons",
   "version": "1.0.0",
   "private": true,
-  "description": "Renders open-source SVG icons (Lucide first) to tinted transparent PNGs for the Pillow pipeline. Never AI-generated.",
+  "description": "Renders SVG icons from Lucide, Tabler, Phosphor and Heroicons to tinted transparent PNGs for the Pillow pipeline. Selection policy: docs/VISUAL-ASSETS.md.",
   "scripts": {
     "build": "node build_icons.js"
   },
