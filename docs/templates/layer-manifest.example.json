@@ -1,0 +1,88 @@
+{
+  "_comment": "Proposed layer manifest for one scene. Field names must be aligned with the Pillow build script (kept outside this repo) before use. Values are an illustration, not scene data.",
+  "scene": "s02_pain_is_part_of_life",
+  "book": "fan-allamobalah",
+  "design_size": [1920, 1080],
+  "fps": 30,
+  "duration_sec": 18.0,
+  "audio": "none",
+  "camera": { "lens_mm": 35, "zoom": 1866.67, "position_z": -1866.67 },
+  "build": { "pillow": "<version>", "raqm": true },
+  "layers": [
+    {
+      "id": "bg_cream",
+      "file": "bg_cream.png",
+      "kind": "background",
+      "center": [960, 540],
+      "scale": 100,
+      "rotation": 0,
+      "z": 480,
+      "in": 0.0,
+      "out": 18.0
+    },
+    {
+      "id": "character_thinking",
+      "file": "character_thinking.png",
+      "kind": "character",
+      "center": [1500, 640],
+      "scale": 100,
+      "rotation": 0,
+      "z": 0,
+      "in": 0.4,
+      "out": 18.0
+    },
+    {
+      "id": "card_night",
+      "file": "card_night.png",
+      "kind": "card",
+      "center": [620, 470],
+      "scale": 100,
+      "rotation": -3,
+      "z": -45,
+      "in": 1.4,
+      "out": 9.0
+    },
+    {
+      "id": "line_01",
+      "file": "line_01.png",
+      "kind": "text",
+      "center": [960, 880],
+      "scale": 100,
+      "rotation": 0,
+      "z": -135,
+      "in": 1.8,
+      "out": 6.0,
+      "text": "<Arabic line exactly as rendered>",
+      "font_file": "<family-weight.ttf>",
+      "font_size": 56,
+      "words": 6,
+      "hold_sec": 3.2
+    },
+    {
+      "id": "icon_clock",
+      "file": "clock.png",
+      "kind": "icon",
+      "center": [540, 360],
+      "scale": 100,
+      "rotation": 0,
+      "z": -60,
+      "in": 2.2,
+      "out": 9.0,
+      "icon_source": "lucide",
+      "icon_name": "clock",
+      "license": "ISC"
+    },
+    {
+      "id": "scrim",
+      "file": "scrim_0A0514.png",
+      "kind": "scrim",
+      "center": [960, 540],
+      "scale": 100,
+      "rotation": 0,
+      "z": -165,
+      "in": 12.0,
+      "out": 17.0,
+      "opacity": 88
+    }
+  ]
+}
