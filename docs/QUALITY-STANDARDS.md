@@ -73,7 +73,7 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 
 **مستويات Remotion الشفافة**
 - [ ] قناة الألفا حقيقية (0–255) وحواف النص الأبيض لا تغمق.
-- [ ] عدد إطارات كل مستوى = (`out` − `in`) × 30، ويبدأ من إطار دخول العنصر.
+- [ ] يُقرَّب `in` و`out` كلٌّ على حدة إلى رقم إطار حسب `docs/PIPELINE.md` §5؛ عدد الإطارات = `out_frame − in_frame`، والخروج حد غير مشمول. يبدأ إطار المستوى 0 عند `in_frame`.
 - [ ] لا مستوى نصي يحتاج حجمًا فوق 100% في EffectCraft.
 - [ ] قيم z كلها ≤ 0 ما عدا الخلفيات.
 
@@ -85,7 +85,7 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 - [ ] لا طبقة أمامية مختفية خلف الخلفية أو الشخصية.
 - [ ] نقاط دخول وخروج كل طبقة مقصوصة على إيقاعها.
 - [ ] العدادات والمؤشرات تتحرك فعلًا، لا تقفز من قيمة إلى أخرى (مستوى Remotion متحرك، لا PNG ثابت).
-- [ ] مستويات Remotion مستوردة بتفسير ألفا `straight` ومتزامنة مع الكاميرا (`skills/core/effectcraft-handoff/SKILL.md`).
+- [ ] مستويات Remotion مستوردة بتفسير ألفا `straight` ومتزامنة مع الكاميرا (`skills/core/effectcraft-handoff/SKILL.md`). قبل اعتماد المسار للإنتاج، أرفق نتيجة [فحص التسليم](templates/effectcraft-handoff-check.md) الناجحة لنفس إصدار EffectCraft ومسار الاستيراد؛ لا يكفي نجاح إخراج الألفا من Remotion.
 - [ ] النص المستقر لا يطفو؛ الطفو على الشخصية والأغراض فقط.
 - [ ] لا طبقات اختبار متبقية، وأسماء الطبقات مطابقة لـ`id` في البيان.
 
@@ -107,10 +107,10 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 
 **المونتاج على مستوى الفصل والفيديو** (`docs/VISUAL-EDITING.md`)
 
-لوحة لقطات للمسودة كلها، إطار كل ثانيتين، تكشف التكرار بنظرة واحدة:
+لوحات لقطات للمسودة كلها، إطار كل ثانيتين، تكشف التكرار بنظرة واحدة. لا تتوقف عند اللوحة الأولى (100 لقطة)؛ افحص اللوحة الأخيرة أيضًا:
 
 ```bash
-ffmpeg -i draft.mp4 -vf "fps=1/2,scale=320:-1,tile=10x10" -frames:v 1 contact_%02d.png
+ffmpeg -i draft.mp4 -vf "fps=1/2,scale=320:-1,tile=10x10" -fps_mode vfr contact_%02d.png
 ```
 
 - [ ] كل انتقال من الأنواع السبعة المسموحة، ومسجل بسببه في بطاقة المشهد (§2.1).

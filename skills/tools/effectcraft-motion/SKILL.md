@@ -286,6 +286,6 @@ work until it is saved and the real app is opened on it.
 - Renders write beside `--out`; a relative path is relative to the working directory: use absolute paths.
 - `help.*`, `view.*`, `window.*`, `shortcuts.*` commands are UI-only in headless; they do nothing useful.
 - Roto/face models are optional downloads (`roto.model.download`, `face.model.download` use curl and the network): ask first.
-- Alpha status: some effects/parity gaps exist (`docs/gaps.md` in the app repo); if an effect misbehaves, try the
+- Alpha status: some effects/parity gaps exist (the upstream app's gaps documentation, not a file in this repository); if an effect misbehaves, try the
   Legacy/Obsolete variant or another route and note it for the user.
 - Cleanup: close nothing the user opened; delete only scratch files you created.

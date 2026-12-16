@@ -97,7 +97,9 @@ plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`docs/AR
 - Assembly of scenes with music and effects: Remotion `<Series>` + `<Audio>`, or ffmpeg
   (`docs/PIPELINE.md` §4, `docs/SOUND.md`).
 
-## 7. Trial checklist (run once, then mark verified above)
+## 7. Trial checklist
+
+Record evidence in [the handoff check](../../../docs/templates/effectcraft-handoff-check.md) before marking this workflow verified. A Remotion export alone is not proof of import. Requalify when the app version, importer, or media format changes.
 
 - [ ] Remotion PNG sequence imports at 30 fps, frame 0 lands on the manifest `in`.
 - [ ] `alpha: straight` gives clean edges on white and yellow Arabic text over `hub_dark` and `daylight_cream`.
