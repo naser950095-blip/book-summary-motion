@@ -11,7 +11,7 @@ Build high-retention animated book summaries and concept explainers driven by de
 
 - Producing animated book summaries, philosophy or psychology explainers, or productivity breakdowns by code.
 - Converting a topic, book, or long-form script into a structured JSON beat-sheet and programmatic 2D animation scenes.
-- Generating Antidote-style explainer scenes in Remotion, HTML5/SVG + Playwright, Motion Canvas, EffectCraft, or custom Python/JS video compilers in Arabic (RTL) or English (LTR).
+- Generating Antidote-style explainer scenes with Python/Pillow, Remotion and EffectCraft together (`docs/PIPELINE.md`), in Arabic (RTL) or English (LTR).
 
 
 ## Project adaptation (book-summary-motion) — read first
@@ -209,17 +209,12 @@ When `"direction": "rtl"` is active:
 
 ### Step 3: Rendering Stack Execution
 
-This series uses three tools together, each at full strength; who makes which element and the hand-off contracts are in `docs/PIPELINE.md`:
+This series uses three tools together, each at full strength. Who makes which element, the flow per scene and the hand-off contracts are in `docs/PIPELINE.md` §3–§5 and are not restated here. Points specific to this style:
 
-1. **Python/Pillow** makes the static plates (banding-free backgrounds, cards, ribbons, icons, cut-outs, character poses, Arabic baked into images) as trimmed transparent PNGs and writes the layer manifest (position, scale, rotation, depth, in/out times, `tool`, `source`). `skills/core/pillow-asset-factory/SKILL.md`; manifest fields in `docs/SCENE-TEMPLATES.md`.
-2. **Remotion** reads the same manifest and builds everything timed in code: each animated Arabic line (mask or word reveal), meters, counters, charts and repeated templates; it renders them as transparent planes and renders a fast 2D draft for timing. `skills/core/remotion-arabic-motion/SKILL.md`.
-3. **EffectCraft 0.26.0** imports plates and planes as 3D layers and adds the 2.5D camera, transitions, motion blur, depth of field, lights, shadows and glow, following `skills/core/book-summary-25d-playbook/SKILL.md` and `skills/core/effectcraft-handoff/SKILL.md`.
-4. **QA**: Pillow measures every draft (shaping, contrast, alpha, frozen frames, banding, digits) with `skills/core/pillow-frame-qa/SKILL.md`, in every round of `docs/SCENE-WORKFLOW.md`.
-5. **Render** drafts locally at 720p; finals at 1920×1080, 30 fps, with audio off in EffectCraft. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`).
-6. **Assembly and sound** (sound optional): scenes in order with music and sound effects, in Remotion (`<Series>` + `<Audio>`) or ffmpeg (`docs/SOUND.md`).
-7. **Delivery encode** from the master: commands in `docs/QUALITY-STANDARDS.md` §1.
-
-Not used by this series: an HTML5/SVG scene captured with Playwright, and Motion Canvas. The determinism rule (§4) applies to all motion code, Remotion included.
+- Character pose states (§3) are Pillow plates; swap poses rather than puppeteer limbs (§6).
+- Every animated Arabic line is a Remotion plane (mask or word reveal); never native EffectCraft text.
+- Drafts render locally at 720p; finals at 1920×1080, 30 fps, with audio off in EffectCraft. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`). Delivery encode commands: `docs/QUALITY-STANDARDS.md` §1.
+- Not used by this series: an HTML5/SVG scene captured with Playwright, and Motion Canvas. The determinism rule (§4) applies to all motion code, Remotion included.
 
 ### Step 4: Automated Visual and Timing QA Gate
 
