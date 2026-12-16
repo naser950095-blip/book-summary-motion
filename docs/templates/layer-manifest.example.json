@@ -5,7 +5,8 @@
   "design_size": [1920, 1080],
   "fps": 30,
   "duration_sec": 18.0,
-  "audio": "none",
+  "voiceover": "none",
+  "sound": { "music": null, "sfx": [], "note": "music/effects are mixed outside EffectCraft; see docs/SOUND.md" },
   "camera": { "lens_mm": 35, "zoom": 1866.67, "position_z": -1866.67 },
   "build": { "pillow": "<version>", "raqm": true },
   "layers": [

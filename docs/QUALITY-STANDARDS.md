@@ -11,12 +11,19 @@
 |---|---|
 | الدقة | 1920×1080، بكسل مربع |
 | معدل الإطارات | 30 إطارًا في الثانية، ثابت |
-| الصوت | لا يوجد مسار صوت إطلاقًا |
+| الصوت | بلا تعليق صوتي. موسيقى ومؤثرات اختيارية: AAC ستيريو 48 kHz، −14 LUFS، ذروة ≤ −1 dBTP (`docs/SOUND.md`) |
+| المدة | 8–18 دقيقة |
 | النسخة الأم (Master) | ProRes 422 HQ من EffectCraft (يُتحقق أن الصيغة متاحة في 0.26.0 بـ`renderQueue.formats`) |
 | نسخة النشر | H.264، `yuv420p`، CRF 18، `faststart` |
 | المسودات | 1280×720، `--quality draft`، محليًا |
 
-أمر نسخة النشر من النسخة الأم:
+أمر نسخة النشر من النسخة الأم، مع الموسيقى والمؤثرات (`mix.wav` بطول الصورة نفسه):
+
+```bash
+ffmpeg -i master.mov -i mix.wav -map 0:v:0 -map 1:a:0 -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart out.mp4
+```
+
+وبلا صوت إطلاقًا:
 
 ```bash
 ffmpeg -i master.mov -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart out.mp4
@@ -28,15 +35,17 @@ ffmpeg -i master.mov -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -mov
 ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,pix_fmt,nb_frames -of compact out.mp4
 ```
 
-النتيجة المقبولة: مسار واحد فقط من نوع `video`، `h264`، `1920`×`1080`، `30/1`، `yuv420p`،
-وعدد الإطارات = المدة × 30. أي مسار `audio` يعني أن الملف مرفوض.
+النتيجة المقبولة: مسار `video` واحد، `h264`، `1920`×`1080`، `30/1`، `yuv420p`، وعدد الإطارات = المدة × 30.
+ومسار `audio` واحد على الأكثر، `aac`، 48000 Hz، ستيريو، وطوله يساوي طول الصورة.
+مسار صوت ثانٍ، أو صوت أقصر أو أطول من الصورة، يعني أن الملف مرفوض.
 
 ## 2. فحص المشهد (قبل إدخاله EffectCraft)
 
 **المحتوى**
 - [ ] بطاقة المشهد (`docs/templates/scene-brief.md`) مكتملة.
 - [ ] كل سطر نصي مأخوذ من الاسكربت المعتمد، بلا تعديل غير مسجل.
-- [ ] المشهد يُفهم كاملًا بلا صوت.
+- [ ] المشهد يُفهم كاملًا والصوت مغلق.
+- [ ] أي موسيقى أو مؤثر مسجل في بطاقة المشهد مع مصدره ورخصته.
 
 **النص العربي**
 - [ ] `features.check("raqm")` صحيح في بيئة التوليد.

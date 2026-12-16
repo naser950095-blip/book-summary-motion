@@ -38,7 +38,9 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
    **to verify** — no Colab render has run yet, so the flag position, GPU
    support in that build and the speed are unconfirmed. Until it runs, plan a
-   local 1080p render as the fallback. No audio in this series (`--audio off`).
+   local 1080p render as the fallback. Render the picture with `--audio off`;
+   music and sound effects, when used, are mixed outside and muxed at
+   delivery (`docs/SOUND.md`).
    Master: ProRes 422 HQ (listed on 0.18; confirm with `renderQueue.formats`
    on 0.26.0); delivery H.264 encoded from the master (command in
    `docs/QUALITY-STANDARDS.md`).
@@ -101,4 +103,5 @@ yellow `#F6C927`, ink `#1C1421`, and the accents). Tilted yellow ribbon tags,
 white polaroid cards, RTL layout with the protagonist on the right, cards
 revealed right-to-left, a visual beat every 2.5–4.5s without cutting any text
 short of its reading time, open-source icons only (Lucide first; never
-AI-generated), no voiceover and no audio — on-screen text carries the meaning.
+AI-generated), no voiceover for now (music and effects allowed per
+`docs/SOUND.md`) — on-screen text carries the meaning. Length 8–18 minutes.

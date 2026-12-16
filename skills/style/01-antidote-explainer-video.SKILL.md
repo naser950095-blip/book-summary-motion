@@ -1,6 +1,6 @@
 ---
 name: antidote-explainer-video
-description: Produce animated book-summary and concept-explainer videos in the Antidote visual storytelling style using code. In this repository the series is silent (no voiceover, no audio), about 3 minutes, built as Python/Pillow layers and finished in EffectCraft 2.5D; other renderers (HTML/SVG + Playwright, Remotion, Motion Canvas) are reference only. Use whenever the user asks to script, storyboard, compile, or render an educational explainer, book summary, psychology or productivity breakdown, or chapter-based animated video using flat vector props, a spatial hub roadmap, dim-behind typography scrims, and virtual 2D camera choreography in Arabic (RTL) or English (LTR).
+description: Produce animated book-summary and concept-explainer videos in the Antidote visual storytelling style using code. In this repository the series has no voiceover for now (music and sound effects are allowed), runs 8-18 minutes, built as Python/Pillow layers and finished in EffectCraft 2.5D; other renderers (HTML/SVG + Playwright, Remotion, Motion Canvas) are reference only. Use whenever the user asks to script, storyboard, compile, or render an educational explainer, book summary, psychology or productivity breakdown, or chapter-based animated video using flat vector props, a spatial hub roadmap, dim-behind typography scrims, and virtual 2D camera choreography in Arabic (RTL) or English (LTR).
 ---
 
 # Antidote Explainer Video
@@ -21,8 +21,8 @@ differs, and these points override anything below:
 
 | Topic | This series |
 |---|---|
-| Sound | **No voiceover and no audio track at all.** On-screen Arabic text carries the meaning. |
-| Length | About **3 minutes** per book, built as scenes of roughly 15–20 s. |
+| Sound | **No voiceover for now** (planned later). Music and sound effects are allowed; rules in `docs/SOUND.md`. On-screen Arabic text carries the meaning and the video must work with sound off. |
+| Length | **8–18 minutes** per book: the long-form structure in §1, built as scenes of roughly 15–60 s. |
 | Clock | **Reading time**, not speech: hold ≥ 0.5 s + 0.45 s × words (`docs/ARABIC-TYPOGRAPHY.md` §8). |
 | Build | Python/Pillow renders every element as a transparent PNG with a layer manifest; EffectCraft assembles, adds the 2.5D camera, transitions and effects (`skills/effect/04-book-summary-25d-playbook.SKILL.md`). |
 | Arabic text | Shaped by Pillow + libraqm only; never native EffectCraft text until the shaping test passes. |
@@ -34,16 +34,7 @@ differs, and these points override anything below:
 
 Write the on-screen text in a calm, empathetic, second-person ("أنت") mentor voice, in accessible Modern Standard Arabic. Avoid academic stiffness and hyperactive hype. Because nothing is spoken, every line must be short enough to read in its hold time (see the adaptation table above) and must make sense without sound.
 
-**3-minute version used by this series** (proportions of the long form below):
-
-| Phase | Time | Content |
-|---|---|---|
-| Hook | 0:00–0:20 | Book cover or core visual on frame 1, the central claim, a 3–4 card everyday micro-story |
-| Mantra + roadmap | 0:20–0:40 | 2–4 word mantra and a hub of 3–4 nodes (one per idea) |
-| Ideas | 0:40–2:40 | 3–4 ideas, about 30–40 s each, each a compressed chapter loop (B, C, D, E below; A is a 1 s hub glance) |
-| Synthesis | 2:40–3:00 | Checkmarks on the hub, one callback card, closing question held ≥ 2 s |
-
-The long-form structure (8-18 minutes) below is kept as the reference it was drawn from:
+This series uses the long-form structure below (8-18 minutes): 3–6 chapters of 2–3 minutes each. A chapter is several scenes, not one. Scene templates for each phase: `docs/SCENE-TEMPLATES.md`.
 
 1. **Zero-Delay Hook (0:00-0:50)**
    - Enter on Frame 1 with the core visual diagram or book cover. Never add a channel logo bumper.
@@ -168,7 +159,7 @@ Never hold a completely static frame longer than **4.5 seconds**. When a base co
 
 ### Step 1: Text-First Beat-Sheet Compilation
 
-There is no audio to align to. Write the approved Arabic script as on-screen lines first, count the words in each line, and give each line its reading-time hold (`docs/ARABIC-TYPOGRAPHY.md` §8). Beat start and end times come from those holds plus transition times. Compile the result into a declarative `beats.json` spec per scene:
+There is no voiceover to align to (music and effects follow the picture, `docs/SOUND.md`). Write the approved Arabic script as on-screen lines first, count the words in each line, and give each line its reading-time hold (`docs/ARABIC-TYPOGRAPHY.md` §8). Beat start and end times come from those holds plus transition times. Compile the result into a declarative `beats.json` spec per scene:
 
 ```json
 {
@@ -176,7 +167,7 @@ There is no audio to align to. Write the approved Arabic script as on-screen lin
   "width": 1920,
   "height": 1080,
   "direction": "rtl",
-  "audio": "none",
+  "voiceover": "none",
   "scene": "s02_pain_is_part_of_life",
   "beats": [
     {
@@ -220,8 +211,9 @@ This series uses one stack, in this order:
 
 1. **Python/Pillow** renders every element (backgrounds, cards, ribbons, each Arabic text line, icons, character poses, meters) as a transparent PNG and writes a layer manifest (position, scale, rotation, depth, in/out times). See `docs/SCENE-TEMPLATES.md` for the manifest fields.
 2. **EffectCraft 0.26.0** assembles the layers, adds the 2.5D camera, transitions, motion blur, depth of field, shadows and glow, following `skills/effect/04-book-summary-25d-playbook.SKILL.md`.
-3. **Render** drafts locally at 720p; finals at 1920×1080, 30 fps, with audio off. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`).
-4. **Delivery encode** from the master: `ffmpeg -i master.mov -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart out.mp4` (no audio stream).
+3. **Render** drafts locally at 720p; finals at 1920×1080, 30 fps, with audio off in EffectCraft. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`).
+4. **Sound** (optional): music and sound effects mixed outside EffectCraft to `mix.wav` at the master's exact length (`docs/SOUND.md`).
+5. **Delivery encode** from the master, muxing `mix.wav` if there is one: commands in `docs/QUALITY-STANDARDS.md` §1.
 
 Reference only (not used by this series): an HTML5/SVG scene with `window.seekToFrame(frameIndex)`, Playwright frame capture piped into FFmpeg. Its determinism rule (§4) still applies to any code that computes motion.
 
@@ -243,4 +235,4 @@ Before delivering any rendered video or scene package, run these checks across s
 - **Cluttering secondary characters:** Drawing full facial details and multi-color outfits on crowd members steals focus from the protagonist. Render secondary crowds as crisp single-color flat silhouettes.
 - **Monotone dark background:** Staying on `#0F071C` for 15 minutes induces viewer fatigue. Alternate deliberately between `hub_dark`, `daylight_cream`, and soft duotone gradients at chapter/mode boundaries.
 - **Fixed beat timers:** A flat `5.0s` per beat makes short lines drag and long lines unreadable. Derive every hold from the word count of its text (reading-time formula), then place sub-beats inside it.
-- **Adding sound by habit:** This series ships with no voiceover, music or sound effects. Do not add an audio track or narration-driven timing.
+- **Letting sound drive the picture:** There is no voiceover yet. Music and effects are cut to the picture; never shorten a line below its reading time to hit a music cue, and never add an effect to every word (`docs/SOUND.md`).
