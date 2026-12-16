@@ -34,6 +34,7 @@ docs/
     scene-brief.md                بطاقة المشهد (تُنسخ لكل مشهد)
     video-map.md                  خريطة الفيديو (تُنسخ لكل كتاب قبل بطاقات المشاهد)
     layer-manifest.example.json   مثال مقترح لبيان الطبقات
+    effectcraft-handoff-check.md  قالب إثبات التوقيت والألفا وRTL بعد التركيب
 skills/
   README.md                       فهرس المهارات كلها: الطبقات، ومتى يُفتح كل ملف، والمصادر والتراخيص
   core/                           ست مهارات كتبها المشروع: الأسلوب، Pillow، Remotion، EffectCraft، التسليم، الفحص
@@ -45,6 +46,13 @@ icons/
   package.json                    اعتماديات npm (lucide-static وTabler وPhosphor وHeroicons وresvg)
   *-LICENSE.txt                   رخص مكتبات الأيقونات
 ```
+
+## من الخريطة إلى ملف النشر
+
+1. افتح [الحالة والقرارات](docs/STATUS.md) واعتمد النص قبل البناء.
+2. انسخ [خريطة الفيديو](docs/templates/video-map.md) ثم [بطاقة لكل مشهد](docs/templates/scene-brief.md). خريطة الفصول ليست صفوف تصدير جاهزة؛ طبّق سقف كل مشهد وسقف الداكن على النسخة المجمّعة.
+3. نفّذ [خط الأدوات الثلاث](docs/PIPELINE.md)، وراجع الرسم والنص بلا صوت في كل جولة. لا تعليق صوتي ولا أيقونات مولّدة؛ راجع [قواعد الأصول](docs/VISUAL-ASSETS.md) و[العربية](docs/ARABIC-TYPOGRAPHY.md).
+4. أغلق [تأهيل تسليم EffectCraft](docs/templates/effectcraft-handoff-check.md) ثم [بوابة الجودة](docs/QUALITY-STANDARDS.md) قبل اعتماد 1920×1080. هذا المستودع يوثّق المسار ولا يحتوي مشاهدة نهائية أو اختبارًا ناجحًا بدلًا منك.
 
 ## ترتيب القراءة
 
