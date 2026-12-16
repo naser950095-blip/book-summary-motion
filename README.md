@@ -23,6 +23,7 @@ docs/
   ARABIC-TYPOGRAPHY.md            قواعد النص العربي وزمن القراءة
   SCENE-TEMPLATES.md              قوالب المشاهد T1–T6 وخريطة الفيديو وبيان الطبقات
   SOUND.md                        الموسيقى والمؤثرات، والاستعداد للتعليق الصوتي لاحقًا
+  VISUAL-EDITING.md               قواعد المونتاج البصري التي تتجاوز المراجع: القطع، الكاميرا، العمق، الإيقاع
   QUALITY-STANDARDS.md            مواصفات التسليم وقوائم الفحص قبل التصدير
   EXTERNAL-REVIEW-PROMPT.md       موجّه لمراجعة خارجية للمستودع
   templates/
@@ -41,7 +42,7 @@ icons/
 
 1. `docs/STATUS.md`
 2. `skills/style/01-antidote-explainer-video.SKILL.md` (جدول «Project adaptation» أولًا)
-3. `docs/SCENE-TEMPLATES.md` ثم `docs/DESIGN-SYSTEM.md` و`docs/ARABIC-TYPOGRAPHY.md`
+3. `docs/SCENE-TEMPLATES.md` و`docs/VISUAL-EDITING.md`، ثم `docs/DESIGN-SYSTEM.md` و`docs/ARABIC-TYPOGRAPHY.md`
 4. `skills/effect/04-book-summary-25d-playbook.SKILL.md`
 5. `docs/SOUND.md` إن كان في المشهد صوت
 6. `docs/QUALITY-STANDARDS.md` قبل أي تصدير
@@ -50,6 +51,8 @@ icons/
 
 ## قواعد المشروع
 
+- قناة Antidote والقنوات المشابهة خط أساس لا هدف: نأخذ وضوحها ونتفوق عليها في المونتاج البصري
+  (`docs/VISUAL-EDITING.md`).
 - **لا تعليق صوتي الآن** (مخطط لاحقًا). الموسيقى والمؤثرات مسموحة حسب `docs/SOUND.md`،
   وليست مولّدة بالذكاء الاصطناعي.
   النص على الشاشة يحمل المعنى، والفيديو يُفهم والصوت مغلق.

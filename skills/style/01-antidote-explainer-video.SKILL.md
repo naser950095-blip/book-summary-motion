@@ -21,7 +21,8 @@ differs, and these points override anything below:
 
 | Topic | This series |
 |---|---|
-| Sound | **No voiceover for now** (planned later). Music and sound effects are allowed; rules in `docs/SOUND.md`. On-screen Arabic text carries the meaning and the video must work with sound off. |
+| Reference role | **Antidote is the baseline, not the target.** Keep its clarity, calm and hub map; beat it in visual editing (cuts, transitions, 2.5D camera, depth, Arabic kinetic type, pacing over 8–18 min) per `docs/VISUAL-EDITING.md`. Where this skill and that file differ on editing, that file wins. |
+| Sound | **No voiceover for now** (planned later). Music and sound effects are allowed, never AI-generated; rules in `docs/SOUND.md`. On-screen Arabic text carries the meaning and the video must work with sound off. |
 | Length | **8–18 minutes** per book: the long-form structure in §1, built as scenes of roughly 15–60 s. |
 | Clock | **Reading time**, not speech: hold ≥ 0.5 s + 0.45 s × words (`docs/ARABIC-TYPOGRAPHY.md` §8). |
 | Build | Python/Pillow renders every element as a transparent PNG with a layer manifest; EffectCraft assembles, adds the 2.5D camera, transitions and effects (`skills/effect/04-book-summary-25d-playbook.SKILL.md`). |
