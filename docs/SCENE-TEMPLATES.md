@@ -7,7 +7,8 @@
 
 - القيم (ألوان، تعتيم، حركة، عمق): `docs/DESIGN-SYSTEM.md`
 - النص العربي وزمن القراءة: `docs/ARABIC-TYPOGRAPHY.md`
-- التنفيذ في EffectCraft: `skills/effect/04-book-summary-25d-playbook.SKILL.md`
+- توزيع العمل بين Pillow وRemotion وEffectCraft: `docs/PIPELINE.md`
+- التنفيذ: `skills/pillow/01-pillow-asset-factory.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md` و`skills/effect/04-book-summary-25d-playbook.SKILL.md`
 - المكونات (SpatialHubRing، PolaroidVignetteCard...): `skills/style/01-antidote-explainer-video.SKILL.md` §3
 - قواعد المونتاج البصري (القطع، الكاميرا، العمق، الإيقاع): `docs/VISUAL-EDITING.md`
 - الفحص: `docs/QUALITY-STANDARDS.md`
@@ -29,7 +30,9 @@
 
 الطول يحدده عدد الفصول: 3 فصول قرب 9 دقائق، و6 فصول قرب 17 دقيقة.
 الفصل الواحد يُبنى من عدة مشاهد (كل مشهد 15–60 ث)، لا مشهد واحد طويل، حتى يبقى كل
-مشروع EffectCraft صغيرًا ويمكن إعادة تصديره وحده.
+مشروع EffectCraft وكل تركيبة Remotion صغيرين ويمكن إعادة تصدير المشهد وحده.
+كل قالب T1–T6 يُبنى قالبًا واحدًا يُعاد استخدامه: محتواه النصي والرقمي تركيبة Remotion تأخذ قيمها
+من البيان، وتكوينه ثلاثي الأبعاد قالب EffectCraft (`.ectemplate`) حين يتكرر (`docs/PIPELINE.md` §3).
 الجملة المفتاحية بالتعتيم (T-KEY) ليست مشهدًا مستقلًا؛ هي إيقاع داخل أي مشهد.
 في فيديو بهذا الطول يتبدل السطح بين `hub_dark` و`daylight_cream` عند حدود الفصول على الأقل،
 حتى لا تتعب العين من لون واحد.
@@ -137,7 +140,8 @@
 
 ## بيان الطبقات (Layer Manifest)
 
-خط Pillow يصدّر مع كل مشهد ملف JSON يصف كل طبقة PNG، وEffectCraft يُبنى منه.
+Pillow يكتب مع كل مشهد ملف JSON يصف كل طبقة، وهو المصدر الوحيد للمواضع والأزمنة والنصوص:
+Remotion يقرأ منه قيم تركيباته، وEffectCraft يُبنى منه (`docs/PIPELINE.md` §5).
 المثال الكامل: `docs/templates/layer-manifest.example.json`.
 
 الحقول الإلزامية لكل طبقة:
@@ -145,7 +149,8 @@
 | الحقل | المعنى |
 |---|---|
 | `id` | اسم فريد يُستخدم اسمًا للطبقة في EffectCraft |
-| `file` | اسم ملف PNG |
+| `file` | اسم ملف PNG، أو مجلد تسلسل PNG، أو ملف ProRes 4444 |
+| `tool` | الأداة التي صنعت الطبقة: `pillow` أو `remotion` أو `effectcraft` |
 | `kind` | `background`، `card`، `text`، `icon`، `image`، `character`، `scrim`، `meter`، `prop` |
 | `center` | مركز الطبقة بالبكسل في إطار التصميم (قبل تعويض المنظور) |
 | `scale`, `rotation` | الحجم والدوران المصمَّمان |
@@ -156,5 +161,5 @@
 حقول إضافية للأيقونات: `icon_source`، `icon_name`، `license`.
 وللصور والرسوم والصور المولّدة: `source`، `source_ref` (`docs/VISUAL-ASSETS.md` §5).
 
-صيغة البيان هنا **مقترحة**: سكربتات Pillow الحالية خارج المستودع، ولم تُطابَق بعد
+صيغة البيان هنا **مقترحة**: سكربتات Pillow ومشروع Remotion خارج المستودع، ولم تُطابَق بعد
 مع الصيغة التي كتبها بناء المشهد الأول فعليًا. تُوحَّد الأسماء مع السكربت قبل اعتمادها.
