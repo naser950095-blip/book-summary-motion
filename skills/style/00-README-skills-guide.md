@@ -48,14 +48,14 @@
 | `13-stick-figure-narrated-explainer.SKILL.md` | `artemnovitckii/claude-animation-skills` | لا شيء الآن | مبني بالكامل على تعليق صوتي آلي |
 | `14-reference-to-motion.SKILL.md` | `charlie947/motion-graphics-skills` | فصل مرجع الحركة (MOVES) عن مرجع الشكل (LOOK) | يكتب أوامر لأداة أخرى |
 | `15-educational-video-creator-remotion.SKILL.md` | `skindhu/skind-skills` | ترتيب المراحل: اسكربت ← لوحة قصة ← مكونات ← فحص، وبنية الفيديو الطويل | Remotion وتعليق صوتي بـ edge-tts |
-| `16-remotion-best-practices.SKILL.md` | `remotion-dev/skills` | لا شيء أساسي لخط إنتاجنا | موجّه لملفات Remotion غير موجودة هنا |
+| `16-remotion-best-practices.SKILL.md` | `remotion-dev/skills` | مهارة أساسية لشق Remotion من خط الإنتاج: التحريك والانتقالات والقوالب | — |
 
 ### قواعد ثابتة عند الأخذ من أي مرجع
 
 - لا تعليق صوتي الآن (يُضاف لاحقًا). الموسيقى والمؤثرات حسب `docs/SOUND.md`.
 - الأيقونات والصور والرسوم والشخصيات حسب `docs/VISUAL-ASSETS.md`.
 - العمل على أي مشهد حسب `docs/SCENE-WORKFLOW.md`، أيًّا كانت المهارة أو الأداة.
-- لا محرك عرض غير خط Pillow + EffectCraft.
+- خط الإنتاج الأداتان معًا بأقصى ما عندهما: Pillow للنص العربي والطبقات، وRemotion للتحريك والانتقالات والقوالب، ثم EffectCraft للتشطيب. مهارات الأداتين أساسية وفعّالة، لا مرجع جانبي.
 - إذا تعارض مرجع مع مهارة المشروع أو ملفات `docs/`، فالمشروع هو المعتمد.
 - المراجع خط أساس لا هدف: لا يُنسخ أسلوب قناة أو حلقة كما هو، بل يُقاس عليه ويُتجاوز (`docs/VISUAL-EDITING.md`).
 
