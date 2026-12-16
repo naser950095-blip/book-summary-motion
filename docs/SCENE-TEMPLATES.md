@@ -8,8 +8,8 @@
 - القيم (ألوان، تعتيم، حركة، عمق): `docs/DESIGN-SYSTEM.md`
 - النص العربي وزمن القراءة: `docs/ARABIC-TYPOGRAPHY.md`
 - توزيع العمل بين Pillow وRemotion وEffectCraft: `docs/PIPELINE.md`
-- التنفيذ: `skills/pillow/01-pillow-asset-factory.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md` و`skills/effect/04-book-summary-25d-playbook.SKILL.md`
-- المكونات (SpatialHubRing، PolaroidVignetteCard...): `skills/style/01-antidote-explainer-video.SKILL.md` §3
+- التنفيذ: `skills/core/pillow-asset-factory/SKILL.md` و`skills/core/remotion-arabic-motion/SKILL.md` و`skills/core/book-summary-25d-playbook/SKILL.md`
+- المكونات (SpatialHubRing، PolaroidVignetteCard...): `skills/core/antidote-explainer-video/SKILL.md` §3
 - قواعد المونتاج البصري (القطع، الكاميرا، العمق، الإيقاع): `docs/VISUAL-EDITING.md`
 - الفحص: `docs/QUALITY-STANDARDS.md`
 - طريقة العمل على المشهد (جولات حتى الاحترافية القصوى): `docs/SCENE-WORKFLOW.md`

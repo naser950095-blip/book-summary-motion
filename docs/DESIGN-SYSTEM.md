@@ -4,9 +4,9 @@
 إذا اختلفت قيمة هنا عن قيمة في مهارة أخرى، فالقيمة هنا هي المعتمدة،
 وتُصحَّح المهارة الأخرى.
 
-- الأسلوب ومكوّناته: `skills/style/01-antidote-explainer-video.SKILL.md`
+- الأسلوب ومكوّناته: `skills/core/antidote-explainer-video/SKILL.md`
 - الأدوات الثلاث وتوزيع العمل: `docs/PIPELINE.md`
-- التنفيذ: `skills/pillow/01-pillow-asset-factory.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md` و`skills/effect/04-book-summary-25d-playbook.SKILL.md`
+- التنفيذ: `skills/core/pillow-asset-factory/SKILL.md` و`skills/core/remotion-arabic-motion/SKILL.md` و`skills/core/book-summary-25d-playbook/SKILL.md`
 - النص العربي: `docs/ARABIC-TYPOGRAPHY.md`
 - مصادر الأيقونات والصور والرسوم: `docs/VISUAL-ASSETS.md`
 - الفحص قبل التصدير: `docs/QUALITY-STANDARDS.md`
@@ -30,7 +30,7 @@
 
 تنبيه تقني: التدرجات الخطية الكاملة على الخلفيات الداكنة تظهر فيها خطوط (Banding)
 بعد ضغط H.264. ارسم التدرج في Pillow بقيم عشرية ثم أضف Dither وحبيبات خفيفة جدًا
-(`skills/pillow/01-pillow-asset-factory.SKILL.md` §3، مُجرَّب 2026-12-16)، وافحص إطارًا من الملف المضغوط النهائي لا من PNG.
+(`skills/core/pillow-asset-factory/SKILL.md` §3، مُجرَّب 2026-12-16)، وافحص إطارًا من الملف المضغوط النهائي لا من PNG.
 
 ### ألوان التمييز
 
