@@ -11,6 +11,7 @@
 - المكونات (SpatialHubRing، PolaroidVignetteCard...): `skills/style/01-antidote-explainer-video.SKILL.md` §3
 - قواعد المونتاج البصري (القطع، الكاميرا، العمق، الإيقاع): `docs/VISUAL-EDITING.md`
 - الفحص: `docs/QUALITY-STANDARDS.md`
+- طريقة العمل على المشهد (جولات حتى الاحترافية القصوى): `docs/SCENE-WORKFLOW.md`
 
 القوالب تحدد **ماذا** يحدث في المشهد. **كيف** يُقطع ويُصوَّر يأتي من `docs/VISUAL-EDITING.md`،
 والقالب لا يُنفَّذ بانتقال أو حركة كاميرا خارج ما فيه.
