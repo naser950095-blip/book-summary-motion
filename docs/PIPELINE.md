@@ -46,7 +46,7 @@
 | النص العربي المتحرك (عناوين، أسطر، اقتباسات) | Remotion | Remotion (كشف بقناع أو كلمة كلمة) ثم مستوى شفاف إلى EffectCraft | `skills/core/remotion-arabic-motion/SKILL.md` |
 | نص عربي ثابت داخل صورة (غلاف كتاب، لافتة في رسم) | Pillow | — | يبقى جزءًا من الصورة |
 | الأرقام والعدّادات والرسوم البيانية | Remotion | Remotion | أرقام غربية بأعمدة متساوية |
-| القوالب المتكررة (بطاقة فكرة، قائمة، مقارنة) | Remotion (من البيانات) أو EffectCraft (`.ectemplate`) | حسب القالب | قالب Remotion للمحتوى النصي، وقالب EffectCraft للتكوين ثلاثي الأبعاد |
+| القوالب المتكررة (قوالب `docs/SCENE-TEMPLATES.md`: مقارنة، خطوات، شاشة هاتف، سلسلة سبب...) | Remotion (من البيانات) أو EffectCraft (`.ectemplate`) | حسب القالب | قالب Remotion للمحتوى النصي، وقالب EffectCraft للتكوين ثلاثي الأبعاد |
 | الكاميرا 2.5D وعمق الميدان والإضاءة وMotion Blur والتوهج والحبيبات | — | EffectCraft | `skills/core/book-summary-25d-playbook/SKILL.md` |
 | الانتقال بين المشاهد | EffectCraft (داخل الفضاء الثلاثي) أو Remotion (`@remotion/transitions`) | — | الانتقال ذو السبب، `docs/VISUAL-EDITING.md` |
 | الموسيقى والمؤثرات وتجميع الفصول | Remotion (`<Audio>` و`<Series>`) أو ffmpeg | — | حقوق عامة وغير مولّدة، `docs/SOUND.md` |
@@ -54,7 +54,7 @@
 
 ## 4. التدفق لكل مشهد
 
-1. **بطاقة المشهد** (`docs/templates/scene-brief.md`) على قالب من `docs/SCENE-TEMPLATES.md`، وفيها عمود «الأداة» لكل عنصر.
+1. **بطاقة المشهد** (`docs/templates/scene-brief.md`) على القالب المكتوب للمشهد في خريطة الفيديو (`docs/SCENE-TEMPLATES.md` §2)، وفيها عمود «الأداة» لكل عنصر.
 2. **Pillow**: يصنع الأصول الثابتة ويكتب بيان الطبقات (`docs/templates/layer-manifest.example.json`).
 3. **Remotion**: يقرأ البيان نفسه، ويصنع النص المتحرك والعدّادات، ويصدّر مستويات العمق الشفافة، ومسودة 2D سريعة للتوقيت.
 4. **فحص Pillow** على مسودة Remotion: تباين النص، زمن القراءة، الأرقام، مطابقة التشكيل.

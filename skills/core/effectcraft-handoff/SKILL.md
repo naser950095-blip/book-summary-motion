@@ -83,7 +83,7 @@ Rules that cross tools:
 
 ## 5. Templates for repeated scenes
 
-A scene shape that repeats (idea card, list, comparison) can be an Essential Graphics template:
+A scene template that repeats (`docs/SCENE-TEMPLATES.md`: comparison, steps, causal chain, flipped card...) can be an Essential Graphics template:
 `essential.exportTemplate` once, then `effectcraft-cli render --template T.ectemplate --values V.json`
 per instance, with values generated from the manifest. Text inside such a template stays a Remotion
 plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`docs/ARABIC-TYPOGRAPHY.md` §10).

@@ -31,6 +31,7 @@ differs, and these points override anything below:
 | Work method | Every scene is worked in repeated rounds with a written self-check at the end of each and frame-based visual verification, per `docs/SCENE-WORKFLOW.md`; no export before that file allows it. That file wins. |
 | Tokens | Colours, scrim, motion and depth values live in `docs/DESIGN-SYSTEM.md`; that file wins. |
 | Output | 1920×1080, 30 fps; checks in `docs/QUALITY-STANDARDS.md`; scene shapes in `docs/SCENE-TEMPLATES.md`. |
+| Templates | Every scene takes one template from the library in `docs/SCENE-TEMPLATES.md` (structural T1, T2, T6; visual T4, T5, T7–T24), chosen in the video map before any scene brief. No template in two consecutive scenes; the map rules are in §2 of that file. That file wins over the component list in §3 below. |
 
 ## 1. Narrative and Script Architecture
 
@@ -89,7 +90,7 @@ Strict on-screen text budgets (word counts apply to Arabic too):
 
 ## 3. Signature Visual Components (Code Primitives)
 
-Implement scenes by composing these nine reusable parameterized components rather than inventing ad-hoc layouts:
+Implement scenes by composing these nine reusable parameterized components rather than inventing ad-hoc layouts. The components are building blocks; which composition a scene uses comes from its template in `docs/SCENE-TEMPLATES.md`, and many templates there add elements beyond these nine:
 
 1. **`SpatialHubRing`**
    - Place `N` circular nodes (`radius: 95px`, fill `#6E35AE`, stroke `3px solid #FFFFFF`) around an ellipse (`cx: 960, cy: 520, rx: 520, ry: 310` on `1920x1080`) connected by an SVG dashed ellipse (`stroke: #F6C927`, `stroke-width: 5`, `stroke-dasharray: "18 14"`).
