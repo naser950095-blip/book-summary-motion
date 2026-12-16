@@ -8,7 +8,7 @@ Remotion إحدى الأدوات الثلاث في خط الإنتاج، تعم�
 | الملف | متى يُقرأ |
 |---|---|
 | `skills/core/remotion-arabic-motion/SKILL.md` | قبل أي نص عربي متحرك أو رقم أو عدّاد أو قالب متكرر، وقبل تصدير أي مستوى لـEffectCraft |
-| `../style/16-remotion-best-practices.SKILL.md` | قواعد Remotion العامة من مستودعه الرسمي `remotion-dev/skills` (نسخة الموجّه فقط، بلا ملفاته الفرعية) |
+| `skills/tools/remotion-best-practices/SKILL.md` | قواعد Remotion العامة من مستودعه الرسمي `remotion-dev/skills` (نسخة الموجّه فقط، بلا ملفاته الفرعية) |
 
 `01-remotion-arabic-motion` من كتابة المشروع (2026-12-16)، وكُتبت من تجربة فعلية على Remotion 4.0.550
 مع Chromium 158: التشكيل العربي طابق Pillow مع libraqm، والمستويات الشفافة صُدّرت بقناة ألفا حقيقية.

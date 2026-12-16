@@ -13,7 +13,7 @@ transparent planes for EffectCraft, and the long-form assembly with music and ef
 Checked on Remotion 4.0.550 with Chromium 158, 1920×1080, 30 fps (sandbox, 2026-12-16).
 Status tags: **verified** = run in that trial; **practice** = from Remotion's docs or common
 practice, not run here. For general Remotion API rules read the upstream router
-`skills/style/16-remotion-best-practices.SKILL.md` (its linked sub-files are not in this repo;
+`skills/tools/remotion-best-practices/SKILL.md` (its linked sub-files are not in this repo;
 install the full set with `npx skills add remotion-dev/skills` in your own environment).
 
 Values come from `docs/DESIGN-SYSTEM.md`; text rules from `docs/ARABIC-TYPOGRAPHY.md`.

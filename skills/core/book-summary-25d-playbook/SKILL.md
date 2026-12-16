@@ -7,7 +7,7 @@ description: Build Arabic book-summary explainer scenes (Antidote flat-vector st
 
 Written from the verified scene-1 build of «فن اللامبالاة» (2026-12-16,
 EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
-`skills/core/antidote-explainer-video/SKILL.md` (style) and `01-effectcraft-motion.SKILL.md`
+`skills/core/antidote-explainer-video/SKILL.md` (style) and `skills/tools/effectcraft-motion/SKILL.md`
 (tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
 also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
 `docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
@@ -38,7 +38,7 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
    (`skills/core/effectcraft-handoff/SKILL.md`, **to verify** for Remotion sequences).
    Comp: 1920×1080 final / 1280×720 test,
    30fps, classic3D, motion blur on (comp + every layer). **Verified** at 720p.
-   This batch syntax is the one proven on 0.26.0; `01-effectcraft-motion.SKILL.md`
+   This batch syntax is the one proven on 0.26.0; `skills/tools/effectcraft-motion/SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
 4. **QA with snapshots** (`render-frame` at each beat + transitions, measured with
    `skills/core/pillow-frame-qa/SKILL.md`) before any full render, in every round of `docs/SCENE-WORKFLOW.md`.

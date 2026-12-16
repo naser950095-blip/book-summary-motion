@@ -1,5 +1,12 @@
 # EffectCraft recipes
 
+> **Project note (book-summary-motion, 2026-12-16).** Upstream recipes written against EffectCraft 0.18; the
+> project runs 0.26.0, so confirm every command first. Recipe 1 (`layer.newText`) and recipe 3 (per-character
+> text animator) are **not** used for Arabic: Arabic is never split into letters and native EffectCraft text
+> waits for its shaping test (`docs/ARABIC-TYPOGRAPHY.md` §7 and §10). Animated Arabic comes from Remotion as a
+> plane (`skills/core/effectcraft-handoff/SKILL.md`). The camera, glow, alpha-render and template recipes apply
+> as written, with the values of `docs/DESIGN-SYSTEM.md`.
+
 Snippets are `{command, params}` for the `batch` tool (atomic; `"$N"` = result of step N, 1-based) or
 `command_run`. Param names are from the installed docs; confirm with `command_list {filter}` if one is
 rejected. Preview after each block with `render_frame`. Work on a saved `.ecproj`, never touch source media.

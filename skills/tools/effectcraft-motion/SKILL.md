@@ -34,8 +34,8 @@ curtain drags), obeys a rule that bans the reflex move, is chosen by the user fr
 move differently, and is judged by someone who did not keyframe it. Brand motion guidelines and the
 user's direction win.
 
-- Command ids and params by area: `01a-effectcraft-command-catalog.md` (upstream: `references/command-catalog.md`)
-- Recipes (title card, lower third, kinetic type, logo sting, keying, tracking, Lottie, alpha render): `01b-effectcraft-recipes.md` (upstream: `references/recipes.md`)
+- Command ids and params by area: `references/command-catalog.md` (same layout as upstream: `skills/tools/effectcraft-motion/references/command-catalog.md`)
+- Recipes (title card, lower third, kinetic type, logo sting, keying, tracking, Lottie, alpha render): `references/recipes.md` (`skills/tools/effectcraft-motion/references/recipes.md`)
 - Siblings: `filmcraft-video` (cut/assemble/grade/mix/export a video; it can place EffectCraft renders),
   `soundcraft-audio` (audio only), `photocraft-images` (stills), `vectorcraft-illustration` (static vector art).
   These sibling skills are **not** vendored in this repository.
@@ -270,7 +270,7 @@ work until it is saved and the real app is opened on it.
    summary of the composition (size, fps, duration, layers, effects), and state clearly **"awaiting user
    approval"**. The orchestrator asks the user and relays changes; final render/handoff waits for acceptance.
 
-## 9. Top gotchas (more in `01a-effectcraft-command-catalog.md`)
+## 9. Top gotchas (more in `skills/tools/effectcraft-motion/references/command-catalog.md`)
 
 - Confined MCP (`--automation-*-root`): scripting is refused and paths outside the roots fail; do not retry, change path.
 - `comp` omitted = active comp; after `open_project` or `file.newProject` the active comp may be null: `comp.open`/`comp.new` first.

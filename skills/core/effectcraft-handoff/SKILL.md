@@ -10,7 +10,7 @@ static plates, Remotion makes the timed planes (animated Arabic text, counters, 
 EffectCraft places both in 2.5D space and adds camera, light, depth of field, motion blur and
 finishing. This skill is the joint between them. Camera, depth and effect values:
 `docs/DESIGN-SYSTEM.md` §3 and `skills/core/book-summary-25d-playbook/SKILL.md`. Commands:
-`01a-effectcraft-command-catalog.md`.
+`skills/tools/effectcraft-motion/references/command-catalog.md`.
 
 **Status: needs a real trial.** EffectCraft was not run in the 2026-12-16 trial. The commands below
 are from the catalog of this folder and EffectCraft's footage documentation; the inputs (Remotion
