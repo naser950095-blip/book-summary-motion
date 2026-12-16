@@ -1,5 +1,5 @@
 ---
-name: after-effects
+name: after-effects-automation
 description: >-
   Automate Adobe After Effects workflows. Use when a user asks to script After
   Effects with ExtendScript or CEP, batch render compositions, automate motion
