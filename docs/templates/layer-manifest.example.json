@@ -2,6 +2,8 @@
   "_comment": "Proposed layer manifest for one scene, read by Remotion (calculateMetadata props) and used to build the EffectCraft composition (docs/PIPELINE.md section 5). Field names must be aligned with the Pillow build script and the Remotion project (both kept outside this repo) before use. Values are an illustration, not scene data.",
   "scene": "s02_pain_is_part_of_life",
   "book": "fan-allamobalah",
+  "template": "T7",
+  "map_index": 4,
   "design_size": [
     1920,
     1080

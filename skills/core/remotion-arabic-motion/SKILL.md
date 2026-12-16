@@ -85,7 +85,7 @@ const v = interpolate(frame, [a, b], [82, 16], {extrapolateLeft: 'clamp', extrap
 
 ## 4. Data-driven templates from the manifest
 
-- One composition per template (idea card, list, comparison, quote), fed by props.
+- One composition per template in `docs/SCENE-TEMPLATES.md` (comparison, steps, phone screen, causal chain, quote poster...), fed by props.
 - Read `manifest.json` in `calculateMetadata` to set `durationInFrames` and pass layer props, so
   times and strings live in one place (`docs/PIPELINE.md` §5). **practice**
 - Seconds → frames with `Math.round(sec * fps)`; never hard-code frame numbers that the manifest
