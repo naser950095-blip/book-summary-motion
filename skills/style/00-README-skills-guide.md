@@ -1,38 +1,66 @@
-# دليل مهارات إنتاج ملخصات الكتب والفيديوهات الشارحة بالكود (Book Summary & Explainer Video Skills)
+# دليل مهارات الأسلوب
 
-تجمع هذه الحزمة ملفات المهارات (`SKILL.md`) المصممة لوكلاء البرمجة بالذكاء الاصطناعي (Claude Code, Gemini CLI, Codex, Cursor, أو خطوط الإنتاج المخصصة مثل HTML/SVG + Playwright و HyperFrames و Remotion) لإنتاج فيديوهات ملخصات الكتب والشروحات البصرية بالكود بالكامل.
+هذا المجلد فيه مهارة أسلوب أساسية واحدة يعمل بها المشروع، ومهارات خارجية محفوظة
+**مرجعًا فقط**. خط إنتاج السلسلة واحد ولا يتغير بحسب المهارة المحمّلة:
 
-## 1. المهارة الأساسية المخصصة لأسلوب Antidote
+> اسكربت عربي معتمد ← بطاقة المشهد ← طبقات PNG من Python/Pillow مع بيان الطبقات ←
+> تجميع وتشطيب في EffectCraft بكاميرا 2.5D ← موسيقى ومؤثرات (اختيارية) ← فحص الجودة ←
+> تصدير 1920×1080.
 
-- **`01-antidote-explainer-video.SKILL.md`**: المهارة المستخرجة من تحليل فيديو *Essentialism* لقناة **Antidote**. تحدد البنية السردية ذات الفصول، الخريطة المكانية الدائرية (`SpatialHubRing`)، الأسطح اللونية الأربعة المتبدلة، تقنية تعتيم الخلفية للتركيز النصي (`DimBehindScrim`)، المكونات البرمجية التسعة، ساعة الإيقاع البصري (`2.5s-4.5s`)، وقواعد التعريب الكامل (`RTL`).
+## 1. ما يُحمَّل لكل مشهد
 
-## 2. حزمة مهارات HyperFrames الرسمية (HTML إلى MP4 بدون React)
+| الملف | الدور |
+|---|---|
+| `01-antidote-explainer-video.SKILL.md` | الأسلوب: البنية السردية، المكونات التسعة، الإيقاع. اقرأ جدول «Project adaptation» في أوله أولًا |
+| `../effect/04-book-summary-25d-playbook.SKILL.md` | التنفيذ في EffectCraft |
+| `../../docs/DESIGN-SYSTEM.md` | القيم المعتمدة للألوان والحركة والعمق |
+| `../../docs/ARABIC-TYPOGRAPHY.md` | قواعد النص العربي وزمن القراءة |
+| `../../docs/SCENE-TEMPLATES.md` | قوالب المشاهد وبيان الطبقات |
+| `../../docs/SOUND.md` | الموسيقى والمؤثرات |
+| `../../docs/QUALITY-STANDARDS.md` | الفحص قبل التصدير |
 
-المستودع الرسمي: `https://github.com/heygen-com/hyperframes` (رخصة Apache-2.0)
-أمر التثبيت المباشر في المشاريع: `npx skills add heygen-com/hyperframes`
+`01-antidote-explainer-video.SKILL.md` من كتابة المشروع، مستخرجة من تحليل فيديو
+*Essentialism* لقناة Antidote.
 
-- **`02-hyperframes-core.SKILL.md`**: العقد البرمجي الأساسي لتحويل HTML/CSS/SVG/GSAP إلى فيديو MP4 حتمي (Deterministic frame-by-frame timeline seeking).
-- **`03-hyperframes-cli.SKILL.md`**: دليل أوامر سطر الأوامر (`init`, `lint`, `check --json` لفحص التباين والتخطيط والجمود البصري، `snapshot`، وتحرير الخط الزمني، والتصدير `render`).
-- **`04-hyperframes-registry.SKILL.md`**: البحث في مكتبة تضم ~450 قالباً ومكوناً حركياً مفتوح المصدر (انتقالات، حركات كاميرا، نصوص حركية، رسوم بيانية).
-- **`05-hyperframes-media-use.SKILL.md`**: توليد الصوت والمؤثرات والموسيقى ومزامنة النصوص مع الكلمات محلياً مجاناً عبر `Kokoro TTS` و `Parakeet / Whisper` أو سحابياً.
-- **`06-hyperframes-explainer-and-motion-ref.md`**: المرجع الهندسي المدمج من HyperFrames لبناء الفيديوهات الشارحة (`explainer.md`)، وضبط الهوية البصرية (`look.md`)، وفيزياء الحركة والتمويه الحركي (`motion.md`).
-- **`07-hyperframes-reverse-any-video.SKILL.md`**: تفكيك أي فيديو مرجعي إطاراً بإطار (`measure cuts`, `measure frames`, `diff`) وإعادة بنائه كمشروع كود قابل للتعديل.
-- **`08-hyperframes-style-sampling.SKILL.md`**: إنتاج حلقات جديدة على غرار قوالب الشروحات المعتمدة (Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Explainer).
-- **`09-hyperframes-vox-explainer.SKILL.md`**: مهارة مجتمع HyperFrames الرسمية (`heygen-com/hyperframes-community-skills`) لتحويل الوثائق والكتب إلى فيديو كولاج شارح مع فحص لوحة اللقطات (`Contact Sheet`) وبوابات جودة رقمية صارمة.
+## 2. المهارات الخارجية (مرجع فقط)
 
-## 3. مهارات مفتوحة المصدر لأنماط ملخصات الكتب والأنيميشن الشارح
+هذه الملفات نسخ من ملف `SKILL.md` الرئيسي لكل مهارة، **بلا مجلداتها المساعدة**
+(`references/`، `scripts/`، `assets/`). الروابط الداخلية فيها تشير إلى ملفات في مستودعاتها
+الأصلية لا في هذا المستودع، والأوامر فيها لا تعمل من هنا. تُقرأ لأخذ أفكار الحركة
+والتكوين، ولا تُتبع خطواتها كما هي.
 
-- **`10-video-explainer-pipeline.SKILL.md`** (`petergyang/video-explainer`): خط إنتاج متكامل يحول أي موضوع أو مقال أو ملخص إلى فيديو شارح (أسلوب Illustrated أو Motion) مبني فوق HyperFrames مع 10 فحوصات جودة آلية.
-- **`11-kurzgesagt-flat-vector.SKILL.md`** (`artemnovitckii/claude-animation-skills`): أسلوب الرسوم المتجهة المسطحة (Flat-Vector) على غرار Kurzgesagt باستخدام GSAP + HyperFrames.
-- **`12-dan-koe-minimal-line-art.SKILL.md`** (`artemnovitckii/claude-animation-skills`): أسلوب الرسوم الخطية البسيطة (أبيض وأسود عالي التباين) المثالي لشرح الأفكار الفلسفية والعادات وملخصات تطوير الذات على غرار Dan Koe.
-- **`13-stick-figure-narrated-explainer.SKILL.md`** (`artemnovitckii/claude-animation-skills`): إنتاج فيديو شارح كامل بشخصيات كرتونية مبسطة مع تعليق صوتي آلي ومزامنة كلمة بكلمة وحركة كاميرا مستمرة.
-- **`14-reference-to-motion.SKILL.md`** (`charlie947/motion-graphics-skills`): فصل مرجع الحركة والإيقاع (MOVES) عن مرجع الألوان والخطوط (LOOK) لتحويل أي فيديو يعجبك إلى موجه مشاهد برمجي دقيق بالتوقيت.
-- **`15-educational-video-creator-remotion.SKILL.md`** (`skindhu/skind-skills`): خط إنتاج من 6 مراحل لبناء الفيديوهات التعليمية الطويلة عبر React/Remotion (كتابة السكربت -> القصة المصورة -> مكونات SVG -> مزامنة الصوت وإعادة بناء الخط الزمني آلياً -> فحص الجودة).
-- **`16-remotion-best-practices.SKILL.md`** (`remotion-dev/skills`): المهارة الرسمية لأفضل ممارسات إطار عمل Remotion.
+| الملف | المصدر | ما يفيدنا منه | ما يتعارض مع قواعد المشروع |
+|---|---|---|---|
+| `02-hyperframes-core.SKILL.md` | `heygen-com/hyperframes` | مبادئ البناء الحتمي إطارًا بإطار | محرك HTML ليس محركنا؛ يطلب إرسال «ملاحظة استخدام» إلى HeyGen قبل التشغيل |
+| `03-hyperframes-cli.SKILL.md` | `heygen-com/hyperframes` | فكرة الفحص الآلي للتباين والجمود | يتضمن أوامر تعليق صوتي آلي (`tts`) وتوليد وسائط |
+| `04-hyperframes-registry.SKILL.md` | `heygen-com/hyperframes` | أسماء أنماط انتقالات وحركات كاميرا | قوالب HTML لا تُنقل إلى EffectCraft مباشرة |
+| `05-hyperframes-media-use.SKILL.md` | `heygen-com/hyperframes` | أجزاء الموسيقى والمؤثرات قد تفيد في المزج | التعليق الصوتي الآلي ليس الآن؛ توليد الصور والأيقونات بالذكاء الاصطناعي **ممنوع** |
+| `06-hyperframes-explainer-and-motion-ref.md` | `heygen-com/hyperframes` | الأهم بين المراجع: قواعد الحركة، الانتقالات ذات السبب، منع التحريك حرفًا حرفًا للعربي، ثبات العنوان بعد استقراره | أجزاء «Narrated» لا تنطبق حتى يُضاف التعليق الصوتي |
+| `07-hyperframes-reverse-any-video.SKILL.md` | `heygen-com/hyperframes` | منهج قياس فيديو مرجعي إطارًا بإطار | إعادة صنع فيديو شخص آخر كما هو ليست هدفنا |
+| `08-hyperframes-style-sampling.SKILL.md` | `heygen-com/hyperframes` | لا شيء أساسي | كل الأساليب فيه مبنية على صوت أو وجه مقدم |
+| `09-hyperframes-vox-explainer.SKILL.md` | `heygen-com/hyperframes-community-skills` | لوحة اللقطات (Contact Sheet) وبوابات الجودة | مبني على تعليق صوتي |
+| `10-video-explainer-pipeline.SKILL.md` | `petergyang/video-explainer` | وضع `Voice: none` وفحوصات الجودة العشرة | يجلب وسائط من الويب ويولّد صورًا اختياريًا |
+| `11-kurzgesagt-flat-vector.SKILL.md` | `artemnovitckii/claude-animation-skills` | أسلوب الإضاءة المسطحة من جهة واحدة | مشهد فضاء محدد بصيغة 9:16 |
+| `12-dan-koe-minimal-line-art.SKILL.md` | `artemnovitckii/claude-animation-skills` | فكرة الخط الواحد الذي ينمو | أبيض وأسود، 9:16، أسلوب مختلف |
+| `13-stick-figure-narrated-explainer.SKILL.md` | `artemnovitckii/claude-animation-skills` | لا شيء الآن | مبني بالكامل على تعليق صوتي آلي |
+| `14-reference-to-motion.SKILL.md` | `charlie947/motion-graphics-skills` | فصل مرجع الحركة (MOVES) عن مرجع الشكل (LOOK) | يكتب أوامر لأداة أخرى |
+| `15-educational-video-creator-remotion.SKILL.md` | `skindhu/skind-skills` | ترتيب المراحل: اسكربت ← لوحة قصة ← مكونات ← فحص، وبنية الفيديو الطويل | Remotion وتعليق صوتي بـ edge-tts |
+| `16-remotion-best-practices.SKILL.md` | `remotion-dev/skills` | لا شيء أساسي لخط إنتاجنا | موجّه لملفات Remotion غير موجودة هنا |
 
-## كيف تدمج هذه المهارات معاً عملياً؟
+### قواعد ثابتة عند الأخذ من أي مرجع
 
-1. **التصميم والأسلوب السردي:** حمّل `01-antidote-explainer-video.SKILL.md` (أو `12-dan-koe` / `09-vox-explainer` حسب السلسلة) لضبط هيكل الفصول، الألوان، الكاميرا، وقواعد العربية `RTL`.
-2. **محرك الرندر والتحقق (اختر مساراً واحداً):**
-   - **مسار HTML/GSAP المباشر (الأخف والأسرع على Linux):** حمّل `02-hyperframes-core` + `03-hyperframes-cli` + `05-hyperframes-media-use`.
-   - **مسار React/TypeScript:** حمّل `15-educational-video-creator-remotion` + `16-remotion-best-practices`.
+- لا تعليق صوتي الآن (يُضاف لاحقًا). الموسيقى والمؤثرات حسب `docs/SOUND.md`.
+- لا صور ولا أيقونات ولا شخصيات مولّدة بالذكاء الاصطناعي.
+- لا محرك عرض غير خط Pillow + EffectCraft.
+- إذا تعارض مرجع مع مهارة المشروع أو ملفات `docs/`، فالمشروع هو المعتمد.
+
+لم يُحذف أي ملف. المهارات المبنية على التعليق الصوتي (`08`، `09`، `13`، و`15` جزئيًا) أُبقيت
+لأن التعليق الصوتي مخطط لاحقًا؛ قرار حذفها أو إبقائها لصاحب المشروع.
+
+## 3. التراخيص
+
+- HyperFrames (`02`–`08`): رخصة Apache-2.0 حسب المستودع الأصلي.
+  نص الرخصة **غير محفوظ في هذا المجلد** بعد؛ يجب إضافته (مع ملف NOTICE إن وجد) لأن
+  Apache-2.0 تشترطه عند إعادة التوزيع.
+- `09`–`16`: رخصها **لم يُتحقق منها** ولم تُحفظ هنا. يُتحقق من رخصة كل مستودع قبل إبقاء النسخة.
+- رخص مجلد `effect` محفوظة في المجلد نفسه، ورخص الأيقونات في `icons/`.
