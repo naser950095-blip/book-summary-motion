@@ -122,8 +122,8 @@ font.set_variation_by_axes([700, 0])
 ```
 
   **verified** (passing `[0, 700]` silently set the wrong axis).
-- Canvas margin ≥ 0.35 × font size above and below the ink, so marks and descenders are never
-  cut. Measure with `draw.textbbox(..., anchor=..., direction="rtl", language="ar")`. **verified**
+- Canvas margin ≥ 25% of the font size above and below the ink (`docs/ARABIC-TYPOGRAPHY.md` §4;
+  the trial used 35%), so marks and descenders are never cut. Measure with `draw.textbbox(..., anchor=..., direction="rtl", language="ar")`. **verified**
 - Western digits only (0–9). Mixed runs inside RTL follow the bidi algorithm: logical
   `3 values` displays as `values 3`. Wrap a run that must read as one unit in U+2066 … U+2069
   (LRI … PDI). **verified** (same result in Pillow and Chromium).
