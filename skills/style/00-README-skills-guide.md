@@ -42,9 +42,6 @@
 
 | الملف | المصدر | ما يفيدنا منه | ما يتعارض مع قواعد المشروع |
 |---|---|---|---|
-| `02-hyperframes-core.SKILL.md` | `heygen-com/hyperframes` | مبادئ البناء الحتمي إطارًا بإطار | محرك HTML ليس محركنا؛ يطلب إرسال «ملاحظة استخدام» إلى HeyGen قبل التشغيل |
-| `03-hyperframes-cli.SKILL.md` | `heygen-com/hyperframes` | فكرة الفحص الآلي للتباين والجمود | يتضمن أوامر تعليق صوتي آلي (`tts`) وتوليد وسائط |
-| `04-hyperframes-registry.SKILL.md` | `heygen-com/hyperframes` | أسماء أنماط انتقالات وحركات كاميرا | قوالب HTML لا تُنقل كما هي؛ يُعاد بناء الفكرة في Remotion أو EffectCraft |
 | `skills/archive/hyperframes-media-use.md` | `heygen-com/hyperframes` | فكرة مزامنة المؤثر مع الحدث البصري | التعليق الصوتي الآلي ليس الآن؛ توليد الموسيقى والمؤثرات **ممنوع** (`docs/SOUND.md`)؛ الصور والأيقونات حسب `docs/VISUAL-ASSETS.md` |
 | `skills/references/hyperframes-explainer-and-motion.md` | `heygen-com/hyperframes` | الأهم بين المراجع: قواعد الحركة، الانتقالات ذات السبب، منع التحريك حرفًا حرفًا للعربي، ثبات العنوان بعد استقراره | أجزاء «Narrated» لا تنطبق حتى يُضاف التعليق الصوتي |
 | `skills/references/hyperframes-reverse-any-video.md` | `heygen-com/hyperframes` | منهج قياس فيديو مرجعي إطارًا بإطار | إعادة صنع فيديو شخص آخر كما هو ليست هدفنا |
