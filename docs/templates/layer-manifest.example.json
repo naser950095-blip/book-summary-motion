@@ -1,20 +1,42 @@
 {
-  "_comment": "Proposed layer manifest for one scene. Field names must be aligned with the Pillow build script (kept outside this repo) before use. Values are an illustration, not scene data.",
+  "_comment": "Proposed layer manifest for one scene, read by Remotion (calculateMetadata props) and used to build the EffectCraft composition (docs/PIPELINE.md section 5). Field names must be aligned with the Pillow build script and the Remotion project (both kept outside this repo) before use. Values are an illustration, not scene data.",
   "scene": "s02_pain_is_part_of_life",
   "book": "fan-allamobalah",
-  "design_size": [1920, 1080],
+  "design_size": [
+    1920,
+    1080
+  ],
   "fps": 30,
   "duration_sec": 18.0,
   "voiceover": "none",
-  "sound": { "music": null, "sfx": [], "note": "music/effects are mixed outside EffectCraft; see docs/SOUND.md" },
-  "camera": { "lens_mm": 35, "zoom": 1866.67, "position_z": -1866.67 },
-  "build": { "pillow": "<version>", "raqm": true },
+  "sound": {
+    "music": null,
+    "sfx": [],
+    "note": "music/effects are mixed outside EffectCraft, in Remotion or another mixer; see docs/SOUND.md"
+  },
+  "camera": {
+    "lens_mm": 35,
+    "zoom": 1866.67,
+    "position_z": -1866.67
+  },
+  "build": {
+    "pillow": "<version>",
+    "raqm": "<version>",
+    "remotion": "<version>",
+    "chromium": "<version>",
+    "effectcraft": "0.26.0"
+  },
   "layers": [
     {
       "id": "bg_cream",
+      "tool": "pillow",
       "file": "bg_cream.png",
+      "source": "bg_cream.png",
       "kind": "background",
-      "center": [960, 540],
+      "center": [
+        960,
+        540
+      ],
       "scale": 100,
       "rotation": 0,
       "z": 480,
@@ -23,9 +45,14 @@
     },
     {
       "id": "character_thinking",
+      "tool": "pillow",
       "file": "character_thinking.png",
+      "source": "character_thinking.png",
       "kind": "character",
-      "center": [1500, 640],
+      "center": [
+        1500,
+        640
+      ],
       "scale": 100,
       "rotation": 0,
       "z": 0,
@@ -34,9 +61,14 @@
     },
     {
       "id": "card_night",
+      "tool": "pillow",
       "file": "card_night.png",
+      "source": "card_night.png",
       "kind": "card",
-      "center": [620, 470],
+      "center": [
+        620,
+        470
+      ],
       "scale": 100,
       "rotation": -3,
       "z": -45,
@@ -45,9 +77,14 @@
     },
     {
       "id": "line_01",
-      "file": "line_01.png",
+      "tool": "remotion",
+      "file": "planes/line_01/",
+      "source": "planes/line_01/element-0000.png",
       "kind": "text",
-      "center": [960, 880],
+      "center": [
+        960,
+        880
+      ],
       "scale": 100,
       "rotation": 0,
       "z": -135,
@@ -57,13 +94,46 @@
       "font_file": "<family-weight.ttf>",
       "font_size": 56,
       "words": 6,
-      "hold_sec": 3.2
+      "hold_sec": 3.2,
+      "format": "png-sequence",
+      "alpha": "straight",
+      "frames": 126,
+      "reveal": "mask-rtl"
+    },
+    {
+      "id": "meter_energy",
+      "tool": "remotion",
+      "file": "planes/meter_energy/",
+      "source": "planes/meter_energy/element-0000.png",
+      "kind": "meter",
+      "format": "png-sequence",
+      "alpha": "straight",
+      "center": [
+        620,
+        220
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": -60,
+      "in": 2.0,
+      "out": 8.0,
+      "frames": 180,
+      "values": {
+        "from": 82,
+        "to": 16,
+        "unit": "%"
+      }
     },
     {
       "id": "icon_clock",
+      "tool": "pillow",
       "file": "clock.png",
+      "source": "clock.png",
       "kind": "icon",
-      "center": [540, 360],
+      "center": [
+        540,
+        360
+      ],
       "scale": 100,
       "rotation": 0,
       "z": -60,
@@ -75,9 +145,14 @@
     },
     {
       "id": "scrim",
+      "tool": "pillow",
       "file": "scrim_0A0514.png",
+      "source": "scrim_0A0514.png",
       "kind": "scrim",
-      "center": [960, 540],
+      "center": [
+        960,
+        540
+      ],
       "scale": 100,
       "rotation": 0,
       "z": -165,

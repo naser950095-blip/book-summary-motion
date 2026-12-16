@@ -5,7 +5,8 @@
 وتُصحَّح المهارة الأخرى.
 
 - الأسلوب ومكوّناته: `skills/style/01-antidote-explainer-video.SKILL.md`
-- التنفيذ في EffectCraft: `skills/effect/04-book-summary-25d-playbook.SKILL.md`
+- الأدوات الثلاث وتوزيع العمل: `docs/PIPELINE.md`
+- التنفيذ: `skills/pillow/01-pillow-asset-factory.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md` و`skills/effect/04-book-summary-25d-playbook.SKILL.md`
 - النص العربي: `docs/ARABIC-TYPOGRAPHY.md`
 - مصادر الأيقونات والصور والرسوم: `docs/VISUAL-ASSETS.md`
 - الفحص قبل التصدير: `docs/QUALITY-STANDARDS.md`
@@ -28,8 +29,8 @@
 لا عشوائيًا.
 
 تنبيه تقني: التدرجات الخطية الكاملة على الخلفيات الداكنة تظهر فيها خطوط (Banding)
-بعد ضغط H.264. ارسم التدرج في خط Pillow بعمق 16 بت أو أضف حبيبات خفيفة جدًا،
-وافحص إطارًا من الملف المضغوط النهائي لا من PNG.
+بعد ضغط H.264. ارسم التدرج في Pillow بقيم عشرية ثم أضف Dither وحبيبات خفيفة جدًا
+(`skills/pillow/01-pillow-asset-factory.SKILL.md` §3، مُجرَّب 2026-12-16)، وافحص إطارًا من الملف المضغوط النهائي لا من PNG.
 
 ### ألوان التمييز
 
@@ -112,7 +113,12 @@
 
 ## 2. الحركة
 
-القيم المرجعية من تحليل أسلوب Antidote، مع طريقة نقلها إلى EffectCraft.
+القيم المرجعية من تحليل أسلوب Antidote، مع طريقة نقلها إلى Remotion وEffectCraft.
+
+في Remotion يُكتب المنحنى بأرقامه الأربعة كما هي: `Easing.bezier(x1, y1, x2, y2)` داخل `interpolate`،
+فلا تحويل ولا تقريب (مُجرَّب 2026-12-16). الحركة التي تُصنع في Remotion (كشف النص، العدّادات، دخول البطاقات
+المسطحة) تأخذ المنحنى مباشرة؛ والحركة في EffectCraft (الكاميرا والطبقات في الفضاء) تحتاج التحويل أدناه.
+
 في EffectCraft يُضبط التسارع بـ`keys.setEase {layer, path, time, side, speed, influence}`.
 التحويل من منحنى CSS `cubic-bezier(x1, y1, x2, y2)`:
 
@@ -123,7 +129,7 @@
 هذا تحويل تقريبي لخاصية ذات بُعد واحد؛ يُتحقق منه بإطارات متتالية (`render-frame`
 كل 0.1 ثانية)، لا بالأرقام وحدها.
 
-| الحركة | المدة | المنحنى | في EffectCraft (تقريبي) |
+| الحركة | المدة | المنحنى (يُنسخ كما هو في Remotion) | في EffectCraft (تقريبي) |
 |---|---|---|---|
 | حركة الكاميرا (Pan/Dolly) | 0.55–0.75 ث | `cubic-bezier(0.22, 1, 0.36, 1)` | خارج 22% بسرعة عالية، داخل 64% بسرعة 0 |
 | ظهور بطاقة | 0.35–0.42 ث | `cubic-bezier(0.16, 1, 0.3, 1)` | خارج 16%، داخل 70% بسرعة 0 |
