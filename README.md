@@ -13,16 +13,20 @@
 5. موسيقى ومؤثرات صوتية (اختيارية) تُمزج خارج EffectCraft.
 6. فحص الجودة ثم التصدير 1920×1080 بـ30 إطارًا.
 
+الخطوات 3–6 تتكرر في جولات لكل مشهد حتى أقصى احترافية ممكنة قبل التصدير (`docs/SCENE-WORKFLOW.md`).
+
 ## بنية المستودع
 
 ```
 README.md                         هذا الملف
 docs/
   STATUS.md                       حالة المشروع والقرارات والأسئلة المفتوحة
+  SCENE-WORKFLOW.md               قاعدة العمل الملزمة على المشهد: جولات متكررة والأسئلة الثلاثة
   DESIGN-SYSTEM.md                المصدر الوحيد للألوان والتعتيم والحركة والعمق
   ARABIC-TYPOGRAPHY.md            قواعد النص العربي وزمن القراءة
   SCENE-TEMPLATES.md              قوالب المشاهد T1–T6 وخريطة الفيديو وبيان الطبقات
   SOUND.md                        الموسيقى والمؤثرات، والاستعداد للتعليق الصوتي لاحقًا
+  VISUAL-ASSETS.md                مصادر الأيقونات والصور والرسوم: ترتيب البحث وشرط المصدر
   VISUAL-EDITING.md               قواعد المونتاج البصري التي تتجاوز المراجع: القطع، الكاميرا، العمق، الإيقاع
   QUALITY-STANDARDS.md            مواصفات التسليم وقوائم الفحص قبل التصدير
   EXTERNAL-REVIEW-PROMPT.md       موجّه لمراجعة خارجية للمستودع
@@ -33,16 +37,16 @@ skills/
   style/                          مهارة الأسلوب (Antidote) ومراجع خارجية، انظر 00-README
   effect/                         مهارات EffectCraft ودليل 2.5D، انظر 00-README
 icons/
-  build_icons.js                  تحويل أيقونات SVG مفتوحة المصدر إلى PNG ملونة
+  build_icons.js                  تحويل أيقونات SVG من المكتبات الأربع إلى PNG ملونة
   package.json                    اعتماديات npm (lucide-static وTabler وPhosphor وHeroicons وresvg)
   *-LICENSE.txt                   رخص مكتبات الأيقونات
 ```
 
 ## ترتيب القراءة قبل أي مشهد جديد
 
-1. `docs/STATUS.md`
+1. `docs/STATUS.md` ثم `docs/SCENE-WORKFLOW.md`
 2. `skills/style/01-antidote-explainer-video.SKILL.md` (جدول «Project adaptation» أولًا)
-3. `docs/SCENE-TEMPLATES.md` و`docs/VISUAL-EDITING.md`، ثم `docs/DESIGN-SYSTEM.md` و`docs/ARABIC-TYPOGRAPHY.md`
+3. `docs/SCENE-TEMPLATES.md` و`docs/VISUAL-EDITING.md` و`docs/VISUAL-ASSETS.md`، ثم `docs/DESIGN-SYSTEM.md` و`docs/ARABIC-TYPOGRAPHY.md`
 4. `skills/effect/04-book-summary-25d-playbook.SKILL.md`
 5. `docs/SOUND.md` إن كان في المشهد صوت
 6. `docs/QUALITY-STANDARDS.md` قبل أي تصدير
@@ -57,10 +61,9 @@ icons/
   وليست مولّدة بالذكاء الاصطناعي.
   النص على الشاشة يحمل المعنى، والفيديو يُفهم والصوت مغلق.
 - مدة الفيديو 8–18 دقيقة.
-- لا صور ولا أيقونات ولا شخصيات ولا موسيقى ولا مؤثرات مولّدة بالذكاء الاصطناعي.
+- العمل على أي مشهد في جولات متكررة، ولا تصدير قبل الاحترافية القصوى الممكنة (`docs/SCENE-WORKFLOW.md`).
+- الأيقونات والصور والرسوم والشخصيات: ترتيب البحث وشرط المصدر في `docs/VISUAL-ASSETS.md`.
 - الأرقام على الشاشة غربية (0–9).
-- الأيقونات من مكتبات مفتوحة المصدر عبر `icons/build_icons.js`: Lucide أولًا (ISC)،
-  وTabler وPhosphor وHeroicons (MIT) فقط حين لا يوجد بديل في Lucide.
 - النص العربي يُشكَّل في Pillow مع libraqm ويدخل EffectCraft طبقات PNG،
   حتى ينجح اختبار التشكيل داخل EffectCraft (`docs/ARABIC-TYPOGRAPHY.md`).
 - اتجاه التكوين من اليمين إلى اليسار (RTL).

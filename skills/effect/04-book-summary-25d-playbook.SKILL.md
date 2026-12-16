@@ -11,7 +11,8 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
 (tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
 also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
 `docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
-Checks before any render: `docs/QUALITY-STANDARDS.md`.
+Checks before any render: `docs/QUALITY-STANDARDS.md`. How every scene is worked (repeated rounds,
+no export before the round log allows it): `docs/SCENE-WORKFLOW.md`.
 
 Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 build;
 **to verify** means it is planned or computed and has not been run yet.
@@ -19,8 +20,8 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
 ## Pipeline
 
 1. **Build in code first.** The Python/Pillow pipeline owns layout, Arabic
-   shaping (libraqm, RTL), icons (open-source sets via `icons/build_icons.js`,
-   Lucide first), and timing. It is fast and stable.
+   shaping (libraqm, RTL), icons and images (sourced per `docs/VISUAL-ASSETS.md`;
+   library icons via `icons/build_icons.js`), and timing. It is fast and stable.
 2. **Export transparent layers**, one PNG per element (background, ribbon,
    each text line, each card, character, book cover, checks, meters),
    plus a manifest with centre position, base scale, rotation, depth.
@@ -33,7 +34,8 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
    This batch syntax is the one proven on 0.26.0; `01-effectcraft-motion.SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
 4. **QA with snapshots** (`render-frame` at each beat + transitions)
-   before any full render. Never render blind.
+   before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
+   Never render blind.
 5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
    **to verify** — no Colab render has run yet, so the flag position, GPU
@@ -102,6 +104,6 @@ Colour tokens: `docs/DESIGN-SYSTEM.md` §1 (hub `#0F071C`, cream `#F2DEC8`,
 yellow `#F6C927`, ink `#1C1421`, and the accents). Tilted yellow ribbon tags,
 white polaroid cards, RTL layout with the protagonist on the right, cards
 revealed right-to-left, a visual beat every 2.5–4.5s without cutting any text
-short of its reading time, open-source icons only (Lucide first; never
-AI-generated), no voiceover for now (music and effects allowed per
+short of its reading time, icons and images per `docs/VISUAL-ASSETS.md`,
+no voiceover for now (music and effects allowed per
 `docs/SOUND.md`) — on-screen text carries the meaning. Length 8–18 minutes.

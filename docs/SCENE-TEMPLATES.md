@@ -11,6 +11,7 @@
 - المكونات (SpatialHubRing، PolaroidVignetteCard...): `skills/style/01-antidote-explainer-video.SKILL.md` §3
 - قواعد المونتاج البصري (القطع، الكاميرا، العمق، الإيقاع): `docs/VISUAL-EDITING.md`
 - الفحص: `docs/QUALITY-STANDARDS.md`
+- طريقة العمل على المشهد (جولات حتى الاحترافية القصوى): `docs/SCENE-WORKFLOW.md`
 
 القوالب تحدد **ماذا** يحدث في المشهد. **كيف** يُقطع ويُصوَّر يأتي من `docs/VISUAL-EDITING.md`،
 والقالب لا يُنفَّذ بانتقال أو حركة كاميرا خارج ما فيه.
@@ -145,7 +146,7 @@
 |---|---|
 | `id` | اسم فريد يُستخدم اسمًا للطبقة في EffectCraft |
 | `file` | اسم ملف PNG |
-| `kind` | `background`، `card`، `text`، `icon`، `character`، `scrim`، `meter`، `prop` |
+| `kind` | `background`، `card`، `text`، `icon`، `image`، `character`، `scrim`، `meter`، `prop` |
 | `center` | مركز الطبقة بالبكسل في إطار التصميم (قبل تعويض المنظور) |
 | `scale`, `rotation` | الحجم والدوران المصمَّمان |
 | `z` | العمق حسب جدول العمق |
@@ -153,6 +154,7 @@
 
 حقول إضافية للنص: `text`، `font_file`، `font_size`، `words`، `hold_sec`.
 حقول إضافية للأيقونات: `icon_source`، `icon_name`، `license`.
+وللصور والرسوم والصور المولّدة: `source`، `source_ref` (`docs/VISUAL-ASSETS.md` §5).
 
 صيغة البيان هنا **مقترحة**: سكربتات Pillow الحالية خارج المستودع، ولم تُطابَق بعد
 مع الصيغة التي كتبها بناء المشهد الأول فعليًا. تُوحَّد الأسماء مع السكربت قبل اعتمادها.
