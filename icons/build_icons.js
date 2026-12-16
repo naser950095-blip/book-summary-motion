@@ -1,4 +1,10 @@
 // Render open-source SVG icons to tinted transparent PNGs for the PIL pipeline.
+// Policy (book-summary-motion): Lucide first; Tabler, Phosphor and Heroicons only
+// when Lucide has no fitting icon. Never AI-generated icons. Keep the copied
+// LICENSE files next to this script. Colours must be tokens from
+// docs/DESIGN-SYSTEM.md (see "ألوان الأيقونات" for allowed surfaces).
+// Setup: npm install (in this folder), then npm run build. png/ and
+// node_modules/ are build output and are not committed.
 // Sources (all fetched from npm, never generated):
 //   lucide    lucide-static        ISC   node_modules/lucide-static/icons/<name>.svg
 //   tabler    @tabler/icons        MIT   node_modules/@tabler/icons/icons/outline/<name>.svg
