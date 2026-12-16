@@ -14,9 +14,11 @@ metadata:
 > `04-book-summary-25d-playbook.SKILL.md`, the playbook wins, because its commands were run on 0.26.0.
 > Known differences: the playbook drives batches with `effectcraft-cli run --commands file.json`
 > (this file documents `run <id> <json> ...`); the series renders the picture with `--audio off` and mixes music/effects outside (`docs/SOUND.md`); the
-> "Motion tests / Show and approve" phases apply to the finishing stage only, since layout and Arabic
-> text come from the Python/Pillow build. Section 3 "Text" (`layer.newText`) is **not** used for Arabic
-> until RTL shaping is verified in EffectCraft (see `docs/ARABIC-TYPOGRAPHY.md`).
+> "Motion tests / Show and approve" phases apply to the EffectCraft part of each scene: the series uses
+> Pillow, Remotion and EffectCraft together (`docs/PIPELINE.md`), with static plates from Pillow and
+> animated Arabic text and counters from Remotion, imported as described in `05-effectcraft-handoff.SKILL.md`.
+> Section 3 "Text" (`layer.newText`) is **not** used for Arabic until RTL shaping is verified in
+> EffectCraft (see `docs/ARABIC-TYPOGRAPHY.md`).
 
 EffectCraft is an open-source, After Effects-class compositor (alpha, v0.18): compositions made of
 layers (solid, shape, text, footage, null, adjustment, camera, light, 3D primitives, nested comps),

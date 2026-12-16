@@ -1,0 +1,106 @@
+---
+name: effectcraft-handoff
+description: Bring Pillow plates and Remotion transparent planes into an EffectCraft 0.26 composition as 3D layers, keep frames, alpha and depth in sync with the layer manifest, and send finished scenes back out for assembly. Use whenever a book-summary scene moves between Pillow, Remotion and EffectCraft, in either direction.
+---
+
+# EffectCraft hand-off (Pillow + Remotion → EffectCraft → assembly)
+
+The three tools work together, each at full strength (`docs/PIPELINE.md`). Pillow makes the
+static plates, Remotion makes the timed planes (animated Arabic text, counters, charts),
+EffectCraft places both in 2.5D space and adds camera, light, depth of field, motion blur and
+finishing. This skill is the joint between them. Camera, depth and effect values:
+`docs/DESIGN-SYSTEM.md` §3 and `04-book-summary-25d-playbook.SKILL.md`. Commands:
+`01a-effectcraft-command-catalog.md`.
+
+**Status: needs a real trial.** EffectCraft was not run in the 2026-12-16 trial. The commands below
+are from the catalog of this folder and EffectCraft's footage documentation; the inputs (Remotion
+PNG sequences and ProRes 4444 with alpha) were verified on the Remotion side only. Mark each step
+verified in this file once it runs on 0.26.0.
+
+## 1. Inputs
+
+| From | What | Format |
+|---|---|---|
+| Pillow | backgrounds, cards, icons, cut-outs, Arabic baked into images | PNG, RGBA, straight alpha, trimmed (`skills/pillow/01-pillow-asset-factory.SKILL.md`) |
+| Remotion | animated Arabic text, meters, counters, charts, template blocks | PNG sequence `planes/<id>/element-0000.png …` (first choice) or ProRes 4444 `.mov` (`skills/remotion/01-remotion-arabic-motion.SKILL.md` §6) |
+| Manifest | centre, scale, z, in/out, `tool`, `source` per layer | `manifest.json` (`docs/templates/layer-manifest.example.json`) |
+
+## 2. Import
+
+Commands are written as `command {arguments}`, as in the catalog; put them in the batch file in
+the same entry format the scene-1 build used with `run --commands`.
+
+Pillow plate:
+
+```
+file.import {"paths": ["plates/card_night.png"]}
+```
+
+Remotion plane as an image sequence (pass the first frame):
+
+```
+file.import {"paths": ["planes/line_01/element-0000.png"], "sequence": true, "frameRate": 30}
+```
+
+Then set the alpha interpretation explicitly, never `guess`:
+
+```
+file.interpretFootage {"items": ["<item id>"], "alpha": "straight", "frameRate": 30}
+```
+
+PNG from Pillow and Remotion is straight alpha. A dark halo around white Arabic text means the
+interpretation is wrong. ProRes 4444 from Remotion: import is **not documented** for EffectCraft;
+try one file, inspect the edges with `render-frame`, and record the right `alpha` value here.
+
+## 3. Place as 3D layers
+
+1. `layer.addItem {item, time: <in>}` with `time` = the layer's `in` from the manifest, so the
+   plane's frame 0 lands on its first visible frame.
+2. `layer.setSwitch {layers, switch: "threeD", value: true}`, and the same for `motionBlur`.
+3. Position and scale with the perspective compensation of `docs/DESIGN-SYSTEM.md` §3
+   (`(Z + z) / Z`), z from the manifest.
+4. Name the layer exactly as the manifest `id` (checked by `docs/QUALITY-STANDARDS.md` §3).
+5. A Remotion plane must not need scale above 100% for text; if it does, re-render it larger in
+   Remotion instead of scaling up here.
+
+Build a whole scene this way from one `run --commands scene.json` file generated from the manifest.
+
+## 4. What EffectCraft adds on top
+
+Camera moves and depth of field, lights and shadows, motion blur, glow on the key word only,
+adjustment layers, grain, expressions for secondary motion, and transitions inside 3D space.
+Recipes: `04-book-summary-25d-playbook.SKILL.md` and `docs/VISUAL-EDITING.md`. Do not re-animate in
+EffectCraft what Remotion already animated (text reveals, counters): move the plane, not its
+contents.
+
+Rules that cross tools:
+
+- Depth of field must not soften a line that is being read; keep the text plane at the focus
+  distance while its reading time runs (`docs/QUALITY-STANDARDS.md` §4).
+- The camera is still or near-still during a line's reading time (`docs/VISUAL-EDITING.md`).
+- Glow and DoF change real contrast: run `skills/pillow/02-pillow-frame-qa.SKILL.md` §4 on the
+  EffectCraft draft, not only on the Remotion plane.
+
+## 5. Templates for repeated scenes
+
+A scene shape that repeats (idea card, list, comparison) can be an Essential Graphics template:
+`essential.exportTemplate` once, then `effectcraft-cli render --template T.ectemplate --values V.json`
+per instance, with values generated from the manifest. Text inside such a template stays a Remotion
+plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`docs/ARABIC-TYPOGRAPHY.md` §10).
+
+## 6. Output and assembly
+
+- Master per scene: ProRes 422 HQ, picture only (`--audio off`); availability in 0.26.0 is still
+  to be checked (`docs/QUALITY-STANDARDS.md` §1).
+- Planes going back to Remotion (for example a 3D shot used inside a 2D template): ProRes 4444 or a
+  PNG sequence with alpha (`channels: "rgba"`).
+- Assembly of scenes with music and effects: Remotion `<Series>` + `<Audio>`, or ffmpeg
+  (`docs/PIPELINE.md` §4, `docs/SOUND.md`).
+
+## 7. Trial checklist (run once, then mark verified above)
+
+- [ ] Remotion PNG sequence imports at 30 fps, frame 0 lands on the manifest `in`.
+- [ ] `alpha: straight` gives clean edges on white and yellow Arabic text over `hub_dark` and `daylight_cream`.
+- [ ] ProRes 4444 from Remotion imports, and which `alpha` value is right.
+- [ ] A 10 s scene with a camera push keeps text sharp at 100% scale.
+- [ ] Render time of a mixed scene at 720p draft and 1080p final.
