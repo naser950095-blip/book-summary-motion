@@ -1,6 +1,6 @@
 ---
 name: antidote-explainer-video
-description: Produce animated book-summary and concept-explainer videos in the Antidote visual storytelling style using code. In this repository the series has no voiceover for now (music and sound effects are allowed), runs 8-18 minutes, built as Python/Pillow layers and finished in EffectCraft 2.5D; other renderers (HTML/SVG + Playwright, Remotion, Motion Canvas) are reference only. Use whenever the user asks to script, storyboard, compile, or render an educational explainer, book summary, psychology or productivity breakdown, or chapter-based animated video using flat vector props, a spatial hub roadmap, dim-behind typography scrims, and virtual 2D camera choreography in Arabic (RTL) or English (LTR).
+description: Produce animated book-summary and concept-explainer videos in the Antidote visual storytelling style using code. In this repository the series has no voiceover for now (music and sound effects are allowed), runs 8-18 minutes, built with Python/Pillow, Remotion and EffectCraft together, each at full strength (Pillow plates and QA, Remotion animated Arabic type and data-driven timing, EffectCraft 2.5D camera and finishing); HTML/SVG + Playwright and Motion Canvas are not used. Use whenever the user asks to script, storyboard, compile, or render an educational explainer, book summary, psychology or productivity breakdown, or chapter-based animated video using flat vector props, a spatial hub roadmap, dim-behind typography scrims, and virtual 2D camera choreography in Arabic (RTL) or English (LTR).
 ---
 
 # Antidote Explainer Video
@@ -25,8 +25,8 @@ differs, and these points override anything below:
 | Sound | **No voiceover for now** (planned later). Music and sound effects are allowed, never AI-generated; rules in `docs/SOUND.md`. On-screen Arabic text carries the meaning and the video must work with sound off. |
 | Length | **8–18 minutes** per book: the long-form structure in §1, built as scenes of roughly 15–60 s. |
 | Clock | **Reading time**, not speech: hold ≥ 0.5 s + 0.45 s × words (`docs/ARABIC-TYPOGRAPHY.md` §8). |
-| Build | Python/Pillow renders every element as a transparent PNG with a layer manifest; EffectCraft assembles, adds the 2.5D camera, transitions and effects (`skills/effect/04-book-summary-25d-playbook.SKILL.md`). |
-| Arabic text | Shaped by Pillow + libraqm only; never native EffectCraft text until the shaping test passes. |
+| Build | Three tools together, each at full strength (`docs/PIPELINE.md`): Python/Pillow makes the static plates and the layer manifest and runs frame QA (`skills/pillow/`); Remotion animates Arabic text, counters, charts and data-driven templates and renders transparent planes and fast drafts (`skills/remotion/`); EffectCraft places both in 2.5D, adds camera, depth, light, transitions and effects and renders the master (`skills/effect/04-book-summary-25d-playbook.SKILL.md`, `skills/effect/05-effectcraft-handoff.SKILL.md`). |
+| Arabic text | Shaped by Remotion (Chromium/HarfBuzz) for animated text and by Pillow + libraqm for text baked into images; the two matched in the 2026-12-16 shaping test. Never native EffectCraft text until its own shaping test passes. Never split into letters. |
 | Icons and images | Sourced per `docs/VISUAL-ASSETS.md` (the four icon sets with no preferred set, built via `icons/build_icons.js`; a specific subject gets a real photo, drawing or generated image, never a generic icon). That file wins. |
 | Work method | Every scene is worked in repeated rounds with a written self-check at the end of each and frame-based visual verification, per `docs/SCENE-WORKFLOW.md`; no export before that file allows it. That file wins. |
 | Tokens | Colours, scrim, motion and depth values live in `docs/DESIGN-SYSTEM.md`; that file wins. |
@@ -138,14 +138,14 @@ Drive every animation purely as a pure function of `frame` and `fps` (`t = frame
 
 | Motion Type | Duration | Easing / Spring | Parameters |
 | :--- | :--- | :--- | :--- |
-| **Virtual Camera Pan / Zoom** | `550ms-750ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | In this series: EffectCraft 3D camera dolly/pan (see playbook); in pure-code renderers, interpolate `(camX, camY, camScale)` over a persistent scene |
+| **Virtual Camera Pan / Zoom** | `550ms-750ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | In this series: EffectCraft 3D camera dolly/pan (see playbook); in Remotion 2D drafts and templates, interpolate `(camX, camY, camScale)` over a persistent scene |
 | **Badge / Bubble Pop-In** | `260ms-320ms` | Spring overshoot | `scale: 0 -> 1.12 -> 1.0`, `opacity: 0 -> 1` |
 | **Card Entrance** | `350ms-420ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `translateY(48px -> 0)`, `rotate(0deg -> targetTilt)` |
 | **Character Slide-In** | `380ms-450ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `translateY(80px -> 0)` from bottom frame edge |
 | **SVG Arrow / Strike Draw** | `320ms-450ms` | Ease-out cubic | Animate `stroke-dashoffset` from `pathLength` to `0` |
 | **Dim-Behind Scrim Fade** | `280ms-350ms` | Linear / Ease-out | `opacity: 0 -> 0.78` (0.88 over cream) while freezing or slowing background props |
 
-EffectCraft equivalents of these curves (`keys.setEase` influence and speed) are in `docs/DESIGN-SYSTEM.md` §2.
+EffectCraft equivalents of these curves (`keys.setEase` influence and speed) are in `docs/DESIGN-SYSTEM.md` §2; in Remotion the same four numbers go straight into `Easing.bezier(x1, y1, x2, y2)`.
 
 ### Micro-Cadence Rule (2.5s to 4.5s Beat Clock)
 
@@ -203,21 +203,23 @@ The field names above are the reference shape; the build script that consumes th
 
 When `"direction": "rtl"` is active:
 
-1. Shape Arabic with Pillow + libraqm (`direction="rtl"`, `language="ar"`) and export it as PNG layers; in HTML renderers set `dir="rtl"` and explicit Arabic font stacks. Either way verify connected glyphs, never disconnected isolated letters.
+1. Animated Arabic: set it in Remotion with `lang="ar"`, `direction: 'rtl'`, letter spacing 0 and the same font file as Pillow (`skills/remotion/01-remotion-arabic-motion.SKILL.md`). Arabic inside an image: Pillow + libraqm (`direction="rtl"`, `language="ar"`). Either way verify connected glyphs, never disconnected isolated letters, and run the shaping parity check when a font, weight or size is new.
 2. Mirror spatial flow right-to-left: place the protagonist or `AuthorityCutout` on the **right** third and checklists/cards on the **left** two-thirds; reveal `Move 1..4` tiles and `ComicSplitPanel` slices from **right to left**; traverse the `SpatialHubRing` counter-clockwise or clockwise starting from `12 o'clock` toward `2 o'clock` / `10 o'clock` consistently.
 3. Mirror causal horizontal arrows so cause sits on the right and the arrow points left to the effect. Do not mirror clock hands, checkmarks `✓`, digits or logos. Use the Arabic question mark `؟` (U+061F) as its own character; never mirror a Latin `?`. Full rules: `docs/ARABIC-TYPOGRAPHY.md` §6 and §9.
 
 ### Step 3: Rendering Stack Execution
 
-This series uses one stack, in this order:
+This series uses three tools together, each at full strength; who makes which element and the hand-off contracts are in `docs/PIPELINE.md`:
 
-1. **Python/Pillow** renders every element (backgrounds, cards, ribbons, each Arabic text line, icons, character poses, meters) as a transparent PNG and writes a layer manifest (position, scale, rotation, depth, in/out times). See `docs/SCENE-TEMPLATES.md` for the manifest fields.
-2. **EffectCraft 0.26.0** assembles the layers, adds the 2.5D camera, transitions, motion blur, depth of field, shadows and glow, following `skills/effect/04-book-summary-25d-playbook.SKILL.md`.
-3. **Render** drafts locally at 720p; finals at 1920×1080, 30 fps, with audio off in EffectCraft. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`).
-4. **Sound** (optional): music and sound effects mixed outside EffectCraft to `mix.wav` at the master's exact length (`docs/SOUND.md`).
-5. **Delivery encode** from the master, muxing `mix.wav` if there is one: commands in `docs/QUALITY-STANDARDS.md` §1.
+1. **Python/Pillow** makes the static plates (banding-free backgrounds, cards, ribbons, icons, cut-outs, character poses, Arabic baked into images) as trimmed transparent PNGs and writes the layer manifest (position, scale, rotation, depth, in/out times, `tool`, `source`). `skills/pillow/01-pillow-asset-factory.SKILL.md`; manifest fields in `docs/SCENE-TEMPLATES.md`.
+2. **Remotion** reads the same manifest and builds everything timed in code: each animated Arabic line (mask or word reveal), meters, counters, charts and repeated templates; it renders them as transparent planes and renders a fast 2D draft for timing. `skills/remotion/01-remotion-arabic-motion.SKILL.md`.
+3. **EffectCraft 0.26.0** imports plates and planes as 3D layers and adds the 2.5D camera, transitions, motion blur, depth of field, lights, shadows and glow, following `skills/effect/04-book-summary-25d-playbook.SKILL.md` and `skills/effect/05-effectcraft-handoff.SKILL.md`.
+4. **QA**: Pillow measures every draft (shaping, contrast, alpha, frozen frames, banding, digits) with `skills/pillow/02-pillow-frame-qa.SKILL.md`, in every round of `docs/SCENE-WORKFLOW.md`.
+5. **Render** drafts locally at 720p; finals at 1920×1080, 30 fps, with audio off in EffectCraft. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`).
+6. **Assembly and sound** (sound optional): scenes in order with music and sound effects, in Remotion (`<Series>` + `<Audio>`) or ffmpeg (`docs/SOUND.md`).
+7. **Delivery encode** from the master: commands in `docs/QUALITY-STANDARDS.md` §1.
 
-Reference only (not used by this series): an HTML5/SVG scene with `window.seekToFrame(frameIndex)`, Playwright frame capture piped into FFmpeg. Its determinism rule (§4) still applies to any code that computes motion.
+Not used by this series: an HTML5/SVG scene captured with Playwright, and Motion Canvas. The determinism rule (§4) applies to all motion code, Remotion included.
 
 ### Step 4: Automated Visual and Timing QA Gate
 

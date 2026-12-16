@@ -1,9 +1,9 @@
 ---
 name: book-summary-25d-playbook
-description: Build Arabic book-summary explainer scenes (Antidote flat-vector style) as layered 2.5D EffectCraft compositions — layer export, camera, transitions, effects, and render strategy including Colab GPU. Use for every scene of the book-summary series after the Antidote style skill.
+description: Build Arabic book-summary explainer scenes (Antidote flat-vector style) as layered 2.5D EffectCraft compositions from Pillow plates and Remotion planes — camera, depth, transitions, effects, and render strategy including Colab GPU. Use for every scene of the book-summary series, together with the Pillow and Remotion skills, after the Antidote style skill.
 ---
 
-# Book-summary 2.5D playbook (EffectCraft finishing stage)
+# Book-summary 2.5D playbook (EffectCraft part of the three-tool pipeline)
 
 Written from the verified scene-1 build of «فن اللامبالاة» (2026-12-16,
 EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
@@ -19,22 +19,29 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
 
 ## Pipeline
 
-1. **Build in code first.** The Python/Pillow pipeline owns layout, Arabic
-   shaping (libraqm, RTL), icons and images (sourced per `docs/VISUAL-ASSETS.md`;
-   library icons via `icons/build_icons.js`), and timing. It is fast and stable.
-2. **Export transparent layers**, one PNG per element (background, ribbon,
-   each text line, each card, character, book cover, checks, meters),
-   plus a manifest with centre position, base scale, rotation, depth.
-   Arabic text stays as ready PNG layers — RTL shaping inside EffectCraft
-   is unverified, do not use native text layers for Arabic yet.
+Pillow, Remotion and EffectCraft work together on every scene, each at full strength; the split
+and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the EffectCraft part:
+2.5D assembly, camera, depth, light and finishing.
+
+1. **Pillow makes the static plates** (`skills/pillow/01-pillow-asset-factory.SKILL.md`):
+   backgrounds, cards, icons (sourced per `docs/VISUAL-ASSETS.md`; library icons via
+   `icons/build_icons.js`), cut-outs, Arabic baked into images, and the layer manifest with
+   centre, base scale, rotation, depth, in/out, `tool` and `source` for every layer.
+2. **Remotion makes the timed planes** (`skills/remotion/01-remotion-arabic-motion.SKILL.md`):
+   every animated Arabic line (mask or word reveal), meters, counters, charts, template blocks,
+   rendered as transparent PNG sequences. Arabic shaping in Remotion matched Pillow + libraqm in
+   the 2026-12-16 trial. Native EffectCraft text layers are still **not** used for Arabic: RTL
+   shaping inside EffectCraft is unverified.
 3. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
    (hundreds of commands in one session; each CLI call is its own session,
-   always finish with `--save-as`). Comp: 1920×1080 final / 1280×720 test,
+   always finish with `--save-as`). Plates and planes come in as 3D layers
+   (`05-effectcraft-handoff.SKILL.md`, **to verify** for Remotion sequences).
+   Comp: 1920×1080 final / 1280×720 test,
    30fps, classic3D, motion blur on (comp + every layer). **Verified** at 720p.
    This batch syntax is the one proven on 0.26.0; `01-effectcraft-motion.SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
-4. **QA with snapshots** (`render-frame` at each beat + transitions)
-   before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
+4. **QA with snapshots** (`render-frame` at each beat + transitions, measured with
+   `skills/pillow/02-pillow-frame-qa.SKILL.md`) before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
    Never render blind.
 5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
@@ -91,8 +98,11 @@ locking them.
 ## Known losses to fix in finals
 
 - Animated counters/meters exported as static layers freeze (the energy
-  meter sat at 82 then jumped to 16). Export meter states and crossfade
-  in small steps, or keyframe a mask/clip so the level drains gradually.
+  meter sat at 82 then jumped to 16). Fix: build the meter in Remotion
+  (value interpolated per frame, Western digits, colour from the value) and
+  import it as a plane; it drained smoothly from 82 to 16 in the 2026-12-16
+  Remotion trial (**verified** on the Remotion side, import **to verify**).
+  Inside EffectCraft alone, keyframe a mask/clip so the level drains gradually.
 - Character micro-motion (bobbing, floating cards) must be re-keyframed
   per layer; add gentle float keys (amplitude in `docs/DESIGN-SYSTEM.md` §2)
   to the character and props so nothing sits dead still. **Never float text
