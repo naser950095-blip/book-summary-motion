@@ -57,7 +57,7 @@ This series uses the long-form structure below (8-18 minutes): 3–6 chapters of
    - **Beat D (Concrete Moves and Scripts):** Present numbered tiles (`Move 1..4` or `Habit 1..4`), quantitative threshold sliders (`90% Rule`), side-by-side comparison cards, or exact word-for-word speech-bubble replies.
    - **Beat E (Causal Cliffhanger Bridge):** Link the current chapter's requirement to the next chapter's resource ("Answering that question takes energy, and when you are exhausted saying yes is easier...") before zooming back to the Spatial Hub.
 
-4. **Synthesis Callback Finale (Final 60-90 seconds)**
+4. **Synthesis Callback Finale (timed on the video map; see `docs/SCENE-TEMPLATES.md` §2)**
    - Return to the full Spatial Hub, pop green checkmarks (`✓`) onto every node sequentially, then swap them for tilted yellow concept badges.
    - **Callback Montage:** Replay the exact 4 everyday trigger cards from the 0:15 hook alongside the protagonist's calm, upgraded responses.
    - Close on a single distilled question over the dimmed hub.
