@@ -36,11 +36,11 @@
 
 ## 4. الأيقونات والصور
 
-| العنصر | المصدر (lucide / tabler / phosphor / heroicons / رسم متجهي يدوي) | الاسم | اللون |
+| العنصر | المصدر (lucide / tabler / phosphor / heroicons / photo / drawn / generated) | اسم الأيقونة أو مرجع الصورة | اللون |
 |---|---|---|---|
 | | | | |
 
-لا صور ولا أيقونات مولّدة بالذكاء الاصطناعي.
+ترتيب البحث وشرط المصدر والتسجيل: `docs/VISUAL-ASSETS.md`.
 
 ## 5. المونتاج البصري (`docs/VISUAL-EDITING.md`)
 
