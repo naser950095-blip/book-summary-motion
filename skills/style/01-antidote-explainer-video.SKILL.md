@@ -1,6 +1,6 @@
 ---
 name: antidote-explainer-video
-description: Produce animated book-summary and concept-explainer videos in the Antidote visual storytelling style using code (HTML/CSS/SVG with Playwright/Chromium, Remotion, Motion Canvas, or programmatic 2D scene graphs with FFmpeg). Use whenever the user asks to script, storyboard, compile, or render an educational explainer, book summary, psychology or productivity breakdown, or chapter-based animated video using flat vector props, a spatial hub roadmap, dim-behind typography scrims, and virtual 2D camera choreography in Arabic (RTL) or English (LTR).
+description: Produce animated book-summary and concept-explainer videos in the Antidote visual storytelling style using code. In this repository the series is silent (no voiceover, no audio), about 3 minutes, built as Python/Pillow layers and finished in EffectCraft 2.5D; other renderers (HTML/SVG + Playwright, Remotion, Motion Canvas) are reference only. Use whenever the user asks to script, storyboard, compile, or render an educational explainer, book summary, psychology or productivity breakdown, or chapter-based animated video using flat vector props, a spatial hub roadmap, dim-behind typography scrims, and virtual 2D camera choreography in Arabic (RTL) or English (LTR).
 ---
 
 # Antidote Explainer Video
@@ -13,16 +13,42 @@ Build high-retention animated book summaries and concept explainers driven by de
 - Converting a topic, book, or long-form script into a structured JSON beat-sheet and programmatic 2D animation scenes.
 - Generating Antidote-style explainer scenes in Remotion, HTML5/SVG + Playwright, Motion Canvas, EffectCraft, or custom Python/JS video compilers in Arabic (RTL) or English (LTR).
 
+
+## Project adaptation (book-summary-motion) — read first
+
+This skill was written from a narrated long-form Antidote episode. The series in this repository
+differs, and these points override anything below:
+
+| Topic | This series |
+|---|---|
+| Sound | **No voiceover and no audio track at all.** On-screen Arabic text carries the meaning. |
+| Length | About **3 minutes** per book, built as scenes of roughly 15–20 s. |
+| Clock | **Reading time**, not speech: hold ≥ 0.5 s + 0.45 s × words (`docs/ARABIC-TYPOGRAPHY.md` §8). |
+| Build | Python/Pillow renders every element as a transparent PNG with a layer manifest; EffectCraft assembles, adds the 2.5D camera, transitions and effects (`skills/effect/04-book-summary-25d-playbook.SKILL.md`). |
+| Arabic text | Shaped by Pillow + libraqm only; never native EffectCraft text until the shaping test passes. |
+| Icons | Open-source icon sets via `icons/build_icons.js`; never AI-generated images or icons. |
+| Tokens | Colours, scrim, motion and depth values live in `docs/DESIGN-SYSTEM.md`; that file wins. |
+| Output | 1920×1080, 30 fps; checks in `docs/QUALITY-STANDARDS.md`; scene shapes in `docs/SCENE-TEMPLATES.md`. |
+
 ## 1. Narrative and Script Architecture
 
-Write narration in a calm, empathetic, second-person ("you" / "أنت") mentor voice. Avoid academic stiffness and hyperactive hype. Target **145-155 WPM** in English or **125-135 WPM** in conversational White Arabic (لهجة بيضاء بسيطة) or accessible Modern Standard Arabic.
+Write the on-screen text in a calm, empathetic, second-person ("أنت") mentor voice, in accessible Modern Standard Arabic. Avoid academic stiffness and hyperactive hype. Because nothing is spoken, every line must be short enough to read in its hold time (see the adaptation table above) and must make sense without sound.
 
-Structure every full-length episode (8-18 minutes) into four macro phases:
+**3-minute version used by this series** (proportions of the long form below):
+
+| Phase | Time | Content |
+|---|---|---|
+| Hook | 0:00–0:20 | Book cover or core visual on frame 1, the central claim, a 3–4 card everyday micro-story |
+| Mantra + roadmap | 0:20–0:40 | 2–4 word mantra and a hub of 3–4 nodes (one per idea) |
+| Ideas | 0:40–2:40 | 3–4 ideas, about 30–40 s each, each a compressed chapter loop (B, C, D, E below; A is a 1 s hub glance) |
+| Synthesis | 2:40–3:00 | Checkmarks on the hub, one callback card, closing question held ≥ 2 s |
+
+The long-form structure (8-18 minutes) below is kept as the reference it was drawn from:
 
 1. **Zero-Delay Hook (0:00-0:50)**
    - Enter on Frame 1 with the core visual diagram or book cover. Never add a channel logo bumper.
    - State the central thesis or warning quote within the first 12 seconds.
-   - Drop immediately into a relatable 4-beat everyday micro-story ("Think about your last week: your boss... a friend... the group chat... your phone...").
+   - Drop immediately into a relatable 4-beat everyday micro-story (cards for: your boss... a friend... the group chat... your phone...).
    - Reframe guilt into empathy ("This does not happen because you are weak; it happens because you are reliable"), then show how the problem spills across multiple life domains.
 
 2. **Distilled Mantra and Spatial Hub Roadmap (0:50-2:05)**
@@ -46,33 +72,7 @@ Short-form adaptations (60-90s Reels/Shorts) compress this into: **Frame-1 Hook 
 
 ## 2. Visual Design System and Tokens
 
-Never render an entire video on one flat background. Rotate across **four semantic background surfaces** so viewers feel chapter and cognitive-mode shifts naturally:
-
-```json
-{
-  "surfaces": {
-    "hub_dark": "#0F071C",
-    "hub_clutter_scribble": "#231733",
-    "night_alert_grid": "#240814",
-    "daylight_cream": "#F2DEC8",
-    "twilight_gradient": "linear-gradient(180deg, #4A226D 0%, #F0DEC9 100%)",
-    "experiment_gradient": "linear-gradient(180deg, #E95981 0%, #F2DEC8 100%)",
-    "deep_metaphor_navy": "#091226"
-  },
-  "accents": {
-    "signature_yellow": "#F6C927",
-    "node_purple": "#6E35AE",
-    "emphasis_coral": "#E84A7F",
-    "callout_orange": "#F37324",
-    "action_green": "#2BB673",
-    "battery_critical": "#E85358",
-    "card_white": "#FFFFFF",
-    "ink_dark": "#1C1421",
-    "ink_light": "#FFFDF9",
-    "dim_scrim": "rgba(10, 5, 20, 0.78)"
-  }
-}
-```
+Never render an entire video on one flat background. Rotate across semantic background surfaces so viewers feel chapter and cognitive-mode shifts naturally. The surface and accent tokens (hex values, scrim colour and opacity, and which colours may be used as text on which surface) are defined once in `docs/DESIGN-SYSTEM.md`; do not copy them here.
 
 ### Surface Routing Rules
 
@@ -82,20 +82,17 @@ Never render an entire video on one flat background. Rotate across **four semant
 
 ### Typography Pairing and Density Caps
 
-Pair an approachable, rounded humanist/marker font (for UI cards, speech bubbles, checklists, and node labels) with a heavy geometric display font (for thesis mantras and dim-behind quotes):
+Arabic fonts, sizes, line height, spacing, line breaking and text animation follow `docs/ARABIC-TYPOGRAPHY.md`; Arabic needs larger sizes than the English values below.
 
-- **English (LTR):**
+- **English (LTR), reference only:**
   - UI / Marker role: `'Shantell Sans', 'Comic Neue', 'Fredoka', sans-serif` (`600-700` weight).
-  - Display / Mantra role: `'Montserrat', 'Rubik', sans-serif` (`800-900` weight; optionally pair italic serif for small contrast words like `LESS` *`but`* `BETTER`).
-- **Arabic (RTL):**
-  - UI / Friendly role: `'Readex Pro', 'Baloo Bhaijaan 2', 'Tajawal', sans-serif` (`600-700` weight).
-  - Display / Mantra role: `'Cairo', 'IBM Plex Sans Arabic', sans-serif` (`800-900` weight, `line-height: 1.38`, `letter-spacing: 0`).
+  - Display / Mantra role: `'Montserrat', 'Rubik', sans-serif` (`800-900` weight).
 
-Enforce strict on-screen text budgets:
+Strict on-screen text budgets (word counts apply to Arabic too):
 
-- **Ribbon tags and node titles:** 1 to 4 words (`36px-48px` at `1080p`).
-- **Speech bubbles and card captions:** 3 to 10 words (`32px-42px`).
-- **Full-screen scrim questions or quotes:** Maximum 18 words (`54px-76px`), revealed phrase-by-phrase in sync with speech. Never render paragraph blocks.
+- **Ribbon tags and node titles:** 1 to 4 words.
+- **Speech bubbles and card captions:** 3 to 10 words.
+- **Full-screen scrim questions or quotes:** Maximum 18 words, revealed phrase by phrase, each phrase held for its reading time. Never render paragraph blocks.
 
 ## 3. Signature Visual Components (Code Primitives)
 
@@ -103,11 +100,11 @@ Implement scenes by composing these nine reusable parameterized components rathe
 
 1. **`SpatialHubRing`**
    - Place `N` circular nodes (`radius: 95px`, fill `#6E35AE`, stroke `3px solid #FFFFFF`) around an ellipse (`cx: 960, cy: 520, rx: 520, ry: 310` on `1920x1080`) connected by an SVG dashed ellipse (`stroke: #F6C927`, `stroke-width: 5`, `stroke-dasharray: "18 14"`).
-   - Place lowercase/friendly white node titles directly below each circle.
+   - Place short friendly white node titles directly below each circle (40–52 px Arabic at 1080p).
    - For node callouts, draw an orthogonal `#F37324` leader line (`6px` origin dot on node edge -> `45deg` diagonal segment -> horizontal underline) and reveal bold `#F37324` summary text above the underline.
 
 2. **`DimBehindScrim` (Focus Overlay)**
-   - Never cut to a blank slide for a key question, contrast, or takeaway. Keep the active visual scene visible underneath, fade in a full-frame `rgba(10, 5, 20, 0.78)` scrim over `300ms`, and animate high-contrast `#F6C927`, `#E84A7F`, or `#FFFDF9` text on top.
+   - Never cut to a blank slide for a key question, contrast, or takeaway. Keep the active visual scene visible underneath, fade in a full-frame `#0A0514` scrim (78% over dark surfaces, 88% over cream) over `300ms`, and animate `#F6C927` or `#FFFDF9` text on top. `#E84A7F` on the scrim is for a single large key word only (it fails 4.5:1 over cream; see `docs/DESIGN-SYSTEM.md`).
    - For causal chains or mindset flips, stack statements vertically connected by animated `#F6C927` downward arrows (`What do I have to give up?` -> downward arrow -> `What should I invest in?`).
 
 3. **`PolaroidVignetteCard`**
@@ -118,7 +115,7 @@ Implement scenes by composing these nine reusable parameterized components rathe
    - Rectangular badge (`background: #F6C927`, `color: #1C1421`, `border: 2.5px solid #1C1421`, `padding: 8px 20px`, `transform: rotate(-3deg)`) used to label metaphors (`FAMILY`, `WORK`, `ENDOWMENT EFFECT`, `the big PICTURE`).
 
 5. **`AuthorityCutout`**
-   - When citing an author, scientist, or philosopher, place a clean cutout portrait on the left/right third with a hard solid `#F6C927` offset sticker backing (`drop-shadow(-10px -6px 0px #F6C927)`) and two stacked `-3deg` yellow name ribbons overlapping the shoulder.
+   - When citing an author, scientist, or philosopher, place a clean cutout portrait (a licensed photograph or a hand-built flat-vector drawing; never an AI-generated likeness) on the right third (RTL) with a hard solid `#F6C927` offset sticker backing (`drop-shadow(-10px -6px 0px #F6C927)`) and two stacked `-3deg` yellow name ribbons overlapping the shoulder.
 
 6. **`MoveFlipTile`**
    - Introduce multi-step frameworks as a horizontal row of `3-4` rounded yellow squares (`#F6C927`, `border-radius: 28px`) displaying a white hand-drawn spiral placeholder beneath `move 1..4` headers.
@@ -148,16 +145,18 @@ Drive every animation purely as a pure function of `frame` and `fps` (`t = frame
 
 | Motion Type | Duration | Easing / Spring | Parameters |
 | :--- | :--- | :--- | :--- |
-| **Virtual Camera Pan / Zoom** | `550ms-750ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | Interpolate `(camX, camY, camScale)` over a persistent `3840x2160` or SVG scene |
+| **Virtual Camera Pan / Zoom** | `550ms-750ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | In this series: EffectCraft 3D camera dolly/pan (see playbook); in pure-code renderers, interpolate `(camX, camY, camScale)` over a persistent scene |
 | **Badge / Bubble Pop-In** | `260ms-320ms` | Spring overshoot | `scale: 0 -> 1.12 -> 1.0`, `opacity: 0 -> 1` |
 | **Card Entrance** | `350ms-420ms` | `cubic-bezier(0.16, 1, 0.3, 1)` | `translateY(48px -> 0)`, `rotate(0deg -> targetTilt)` |
 | **Character Slide-In** | `380ms-450ms` | `cubic-bezier(0.22, 1, 0.36, 1)` | `translateY(80px -> 0)` from bottom frame edge |
 | **SVG Arrow / Strike Draw** | `320ms-450ms` | Ease-out cubic | Animate `stroke-dashoffset` from `pathLength` to `0` |
-| **Dim-Behind Scrim Fade** | `280ms-350ms` | Linear / Ease-out | `opacity: 0 -> 0.78` while freezing or slowing background props |
+| **Dim-Behind Scrim Fade** | `280ms-350ms` | Linear / Ease-out | `opacity: 0 -> 0.78` (0.88 over cream) while freezing or slowing background props |
+
+EffectCraft equivalents of these curves (`keys.setEase` influence and speed) are in `docs/DESIGN-SYSTEM.md` §2.
 
 ### Micro-Cadence Rule (2.5s to 4.5s Beat Clock)
 
-Never hold a completely static frame longer than **4.5 seconds**. When a base composition stays on screen for 15-25 seconds, schedule incremental sub-beats every `2.5s-4.5s` locked to spoken trigger words:
+Never hold a completely static frame longer than **4.5 seconds**. When a base composition stays on screen for 15-25 seconds, schedule incremental sub-beats every `2.5s-4.5s`, placed where the viewer has finished reading the previous text (reading time, not speech, sets the clock). A text line still being read is never cut short to hit a beat; the beat comes from the camera or props instead:
 
 - `t+0.0s`: Base card or character enters.
 - `t+2.8s`: Tilted yellow ribbon tag pops onto prop.
@@ -167,9 +166,9 @@ Never hold a completely static frame longer than **4.5 seconds**. When a base co
 
 ## 5. End-to-End Code Production Workflow
 
-### Step 1: Audio-First Beat-Sheet Compilation
+### Step 1: Text-First Beat-Sheet Compilation
 
-Generate or ingest the voiceover audio **before** finalizing frame counts, then extract word-level timestamps (via Whisper/ASR alignment or TTS timepoints). Compile the script into a declarative `beats.json` spec:
+There is no audio to align to. Write the approved Arabic script as on-screen lines first, count the words in each line, and give each line its reading-time hold (`docs/ARABIC-TYPOGRAPHY.md` §8). Beat start and end times come from those holds plus transition times. Compile the result into a declarative `beats.json` spec per scene:
 
 ```json
 {
@@ -177,65 +176,64 @@ Generate or ingest the voiceover audio **before** finalizing frame counts, then 
   "width": 1920,
   "height": 1080,
   "direction": "rtl",
-  "chapters": [
+  "audio": "none",
+  "scene": "s02_pain_is_part_of_life",
+  "beats": [
     {
-      "id": "ch1_mind",
+      "id": "b01_hub_glance",
+      "startSec": 0.0,
+      "endSec": 1.4,
+      "surface": "hub_dark",
+      "camera": { "from": "wide", "to": "node_1", "durationSec": 0.65 },
+      "component": "SpatialHubRing",
+      "props": { "activeNode": "pain", "inactiveOpacity": 0.35 }
+    },
+    {
+      "id": "b02_micro_scenario",
+      "startSec": 1.4,
+      "endSec": 6.0,
       "surface": "daylight_cream",
-      "beats": [
-        {
-          "id": "b01_hub_zoom",
-          "startSec": 125.0,
-          "endSec": 127.4,
-          "surface": "hub_dark",
-          "camera": { "from": [960, 540, 1.0], "to": [960, 220, 2.15] },
-          "component": "SpatialHubRing",
-          "props": { "activeNode": "mind", "inactiveOpacity": 0.35 }
-        },
-        {
-          "id": "b02_todo_overload",
-          "startSec": 127.4,
-          "endSec": 136.0,
-          "surface": "daylight_cream",
-          "component": "CharacterWithChecklist",
-          "subBeats": [
-            { "atSec": 129.2, "action": "popStarsSequential", "count": 9 },
-            { "atSec": 133.5, "action": "movePointerHand", "rows": [0, 4, 2] }
-          ]
-        }
+      "component": "PolaroidVignetteCard",
+      "text": [{ "line": "<Arabic line>", "words": 6, "holdSec": 3.2 }],
+      "subBeats": [
+        { "atSec": 3.0, "action": "ribbonPop" },
+        { "atSec": 4.6, "action": "badgePop" }
       ]
     }
   ]
 }
 ```
 
+The field names above are the reference shape; the build script that consumes them is outside this repository, so align field names with that script before relying on them (see `docs/SCENE-TEMPLATES.md`).
+
 ### Step 2: RTL (Arabic) Adaptation Rules
 
 When `"direction": "rtl"` is active:
 
-1. Set `dir="rtl"` and explicit Arabic font stacks on all SVG `<text>` / HTML containers; verify HarfBuzz/Chromium Arabic shaping (connected glyphs, never disconnected isolated letters).
+1. Shape Arabic with Pillow + libraqm (`direction="rtl"`, `language="ar"`) and export it as PNG layers; in HTML renderers set `dir="rtl"` and explicit Arabic font stacks. Either way verify connected glyphs, never disconnected isolated letters.
 2. Mirror spatial flow right-to-left: place the protagonist or `AuthorityCutout` on the **right** third and checklists/cards on the **left** two-thirds; reveal `Move 1..4` tiles and `ComicSplitPanel` slices from **right to left**; traverse the `SpatialHubRing` counter-clockwise or clockwise starting from `12 o'clock` toward `2 o'clock` / `10 o'clock` consistently.
-3. Mirror causal horizontal arrows (`A <- B` becomes right-to-left `من السبب -> إلى النتيجة` pointing left). Keep universal icons (clock hands, checkmarks `✓`, question marks `؟`) properly oriented for Arabic (`؟` mirrored).
+3. Mirror causal horizontal arrows so cause sits on the right and the arrow points left to the effect. Do not mirror clock hands, checkmarks `✓`, digits or logos. Use the Arabic question mark `؟` (U+061F) as its own character; never mirror a Latin `?`. Full rules: `docs/ARABIC-TYPOGRAPHY.md` §6 and §9.
 
 ### Step 3: Rendering Stack Execution
 
-Use the project's existing renderer if present; otherwise default to **HTML5/SVG Scene Renderer + Playwright Headless Frame Stepping + FFmpeg**:
+This series uses one stack, in this order:
 
-1. Expose `window.seekToFrame(frameIndex)` in the HTML scene harness so every transform, SVG `stroke-dashoffset`, opacity, and camera matrix updates synchronously, then await `document.fonts.ready`.
-2. Capture frames sequentially or across parallel worker shards (`PNG` or raw `RGBA` piped directly into `ffmpeg -f rawvideo -pix_fmt rgba -s 1920x1080 -r 30 -i -`).
-3. Mix audio in FFmpeg with clean loudness hierarchy:
-   - Voiceover normalized to **`-14 LUFS`** (`true peak <= -1.5 dBTP`).
-   - Warm minimalist lo-fi / acoustic background bed ducked to **`-26 LUFS`** under speech.
-   - Subtle tactile UI SFX (`-22 LUFS`, max `150ms` duration): soft felt pop on badges, gentle low-pass whoosh on Hub camera pans, crisp chalk tick on checkmarks.
-   - Encode final output: `-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -c:a aac -b:a 192k -ar 48000 -movflags +faststart`.
+1. **Python/Pillow** renders every element (backgrounds, cards, ribbons, each Arabic text line, icons, character poses, meters) as a transparent PNG and writes a layer manifest (position, scale, rotation, depth, in/out times). See `docs/SCENE-TEMPLATES.md` for the manifest fields.
+2. **EffectCraft 0.26.0** assembles the layers, adds the 2.5D camera, transitions, motion blur, depth of field, shadows and glow, following `skills/effect/04-book-summary-25d-playbook.SKILL.md`.
+3. **Render** drafts locally at 720p; finals at 1920×1080, 30 fps, with audio off. The Colab GPU route for finals is planned but not yet proven (`docs/STATUS.md`).
+4. **Delivery encode** from the master: `ffmpeg -i master.mov -an -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -movflags +faststart out.mp4` (no audio stream).
+
+Reference only (not used by this series): an HTML5/SVG scene with `window.seekToFrame(frameIndex)`, Playwright frame capture piped into FFmpeg. Its determinism rule (§4) still applies to any code that computes motion.
 
 ### Step 4: Automated Visual and Timing QA Gate
 
-Before delivering any rendered video or scene package, run an automated check across sampled midpoint frames of every beat:
+Before delivering any rendered video or scene package, run these checks across sampled midpoint frames of every beat. The full per-scene and pre-export checklist is `docs/QUALITY-STANDARDS.md`:
 
 - [ ] **Safe Margins:** All text and badges stay within `[80px..1840px]` horizontally and `[60px..1020px]` vertically (reserve bottom-left `[40px..180px, 900px..1040px]` if a channel watermark bug is active).
-- [ ] **Zero Collisions:** Bounding boxes (`getBoundingClientRect()`) of active speech bubbles, ribbon tags, and character heads never overlap unintentionally.
-- [ ] **Contrast Floor:** Body and headline text meets WCAG contrast `>= 4.5:1` against its immediate surface or `DimBehindScrim`.
+- [ ] **Zero Collisions:** Bounding boxes of active speech bubbles, ribbon tags, and character heads (from the layer manifest, or `getBoundingClientRect()` in HTML) never overlap unintentionally.
+- [ ] **Contrast Floor:** Body text meets WCAG contrast `>= 4.5:1` against its immediate surface or `DimBehindScrim` (large display words `>= 3:1`); allowed pairs are listed in `docs/DESIGN-SYSTEM.md`.
 - [ ] **Beat Cadence:** Zero consecutive static intervals `> 4.5s` (`mean pixel diff == 0` for `> 135` frames at `30fps` fails validation).
+- [ ] **Reading Time:** Every text line stays fully visible for at least its hold time.
 - [ ] **Arabic Shaping Check (RTL):** Zero `.notdef` tofu glyphs and zero unjoined Arabic characters.
 
 ## 6. Gotchas and Anti-Patterns
@@ -244,4 +242,5 @@ Before delivering any rendered video or scene package, run an automated check ac
 - **Over-animating characters:** Lip-syncing or complex limb puppeteering looks uncanny in code-generated 2D video. Swap clean flat-vector pose states and animate the *camera, props, badges, and metaphors* around the character.
 - **Cluttering secondary characters:** Drawing full facial details and multi-color outfits on crowd members steals focus from the protagonist. Render secondary crowds as crisp single-color flat silhouettes.
 - **Monotone dark background:** Staying on `#0F071C` for 15 minutes induces viewer fatigue. Alternate deliberately between `hub_dark`, `daylight_cream`, and soft duotone gradients at chapter/mode boundaries.
-- **Guessing beat durations without audio timestamps:** Fixed `5.0s` timers drift out of sync with speech immediately. Always align `startSec`, `endSec`, and `subBeats` to measured TTS/voiceover word timestamps.
+- **Fixed beat timers:** A flat `5.0s` per beat makes short lines drag and long lines unreadable. Derive every hold from the word count of its text (reading-time formula), then place sub-beats inside it.
+- **Adding sound by habit:** This series ships with no voiceover, music or sound effects. Do not add an audio track or narration-driven timing.
