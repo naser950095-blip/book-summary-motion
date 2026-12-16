@@ -1,10 +1,10 @@
 {
-  "name": "icons",
+  "name": "book-summary-motion-icons",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Renders open-source SVG icons (Lucide first) to tinted transparent PNGs for the Pillow pipeline. Never AI-generated.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node build_icons.js"
   },
   "keywords": [],
   "author": "",

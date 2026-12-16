@@ -7,13 +7,20 @@ description: Build Arabic book-summary explainer scenes (Antidote flat-vector st
 
 Written from the verified scene-1 build of «فن اللامبالاة» (2026-12-16,
 EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
-`01-antidote-explainer-video.SKILL.md` (style) and `01-effectcraft-motion.SKILL.md`
-(tool operation).
+`skills/style/01-antidote-explainer-video.SKILL.md` (style) and `01-effectcraft-motion.SKILL.md`
+(tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
+also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
+`docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
+Checks before any render: `docs/QUALITY-STANDARDS.md`.
+
+Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 build;
+**to verify** means it is planned or computed and has not been run yet.
 
 ## Pipeline
 
 1. **Build in code first.** The Python/Pillow pipeline owns layout, Arabic
-   shaping (libraqm, RTL), Lucide icons, and timing. It is fast and stable.
+   shaping (libraqm, RTL), icons (open-source sets via `icons/build_icons.js`,
+   Lucide first), and timing. It is fast and stable.
 2. **Export transparent layers**, one PNG per element (background, ribbon,
    each text line, each card, character, book cover, checks, meters),
    plus a manifest with centre position, base scale, rotation, depth.
@@ -22,12 +29,21 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
 3. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
    (hundreds of commands in one session; each CLI call is its own session,
    always finish with `--save-as`). Comp: 1920×1080 final / 1280×720 test,
-   30fps, classic3D, motion blur on (comp + every layer).
+   30fps, classic3D, motion blur on (comp + every layer). **Verified** at 720p.
+   This batch syntax is the one proven on 0.26.0; `01-effectcraft-motion.SKILL.md`
+   documents an older `run <id> <json>` form from 0.18.
 4. **QA with snapshots** (`render-frame` at each beat + transitions)
    before any full render. Never render blind.
-5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU);
-   finals on Colab GPU (`effectcraft-cli --gpu render ...`) when units are
-   available. No audio in this series (`--audio off`).
+5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
+   Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
+   **to verify** — no Colab render has run yet, so the flag position, GPU
+   support in that build and the speed are unconfirmed. Until it runs, plan a
+   local 1080p render as the fallback. Render the picture with `--audio off`;
+   music and sound effects, when used, are mixed outside and muxed at
+   delivery (`docs/SOUND.md`).
+   Master: ProRes 422 HQ (listed on 0.18; confirm with `renderQueue.formats`
+   on 0.26.0); delivery H.264 encoded from the master (command in
+   `docs/QUALITY-STANDARDS.md`).
 
 ## Depth rules (learned the hard way)
 
@@ -36,8 +52,12 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
   character 0, cards −15…−65, text −80…−105, dim scrim −110,
   key phrase −145…−155. Backgrounds alone sit at z +320.
 - Compensate perspective so elements keep their designed size/position at
-  rest: with camera zoom Z (1244.44 for 35mm at 720p), scale factor
-  `(Z + z) / Z` and position pulled from centre by the same factor.
+  rest: with camera zoom Z (1244.44 for 35mm at 720p, **verified**; 1866.67 at
+  1080p, **to verify**), scale factor `(Z + z) / Z` and position pulled from
+  centre by the same factor.
+- Moving from the 720p test to the 1080p final: multiply every z above by 1.5
+  so z/Z stays constant and the parallax looks the same (table in
+  `docs/DESIGN-SYSTEM.md` §3, **to verify** on the first 1080p render).
 - Camera at z = −Z makes the z=0 plane render 1:1. Animate dolly/pan in
   small moves (push in on clutter, settle for the key phrase, pull back
   for resource cards, final push on the book). Enable DOF with a low
@@ -50,10 +70,15 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
   **Crossfade whole groups**: hold-key opacity at the transition start,
   fade the outgoing group to 0 over ~0.5s while the incoming background
   fades/slides in. Trim layer in/out points to each beat to save render time.
-- Dim-behind key phrase: full-frame solid scrim (dark ink, opacity 0→88)
-  in front of the beat, phrase layers in front of the scrim.
+- Dim-behind key phrase: full-frame solid scrim `#0A0514` (opacity 0→78 over
+  dark surfaces, 0→88 over cream; scene 1 used 88) in front of the beat,
+  phrase layers in front of the scrim.
 
 ## Effects that earn their cost
+
+Values below were set at 720p. Pixel-based values (shadow distance and softness,
+glow radius, blur) may need ×1.5 at 1080p: compare one frame at both sizes before
+locking them.
 
 - Drop Shadow on cards and book cover (distance ~14, softness ~22).
 - Gentle Glow on the single keyword line per beat (threshold ~55,
@@ -67,13 +92,16 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
   meter sat at 82 then jumped to 16). Export meter states and crossfade
   in small steps, or keyframe a mask/clip so the level drains gradually.
 - Character micro-motion (bobbing, floating cards) must be re-keyframed
-  per layer; add gentle ±5–9px float keys so nothing sits dead still.
+  per layer; add gentle float keys (amplitude in `docs/DESIGN-SYSTEM.md` §2)
+  to the character and props so nothing sits dead still. **Never float text
+  layers or the key phrase**: settled text stays still until it exits.
 
 ## Style anchors (Antidote)
 
-Dark hub `#0F071C`, cream `#F2DEC8`, yellow `#F6C927`, purple `#6E35AE`,
-coral `#E84A7F`, orange `#F37324`, green `#2BB673`, ink `#1C1421`.
-Tilted yellow ribbon tags, white polaroid cards, RTL layout with the
-protagonist on the right, cards revealed right-to-left, a visual beat
-every 2.5–4.5s, Lucide icons only (ISC), no voiceover — on-screen text
-carries the meaning.
+Colour tokens: `docs/DESIGN-SYSTEM.md` §1 (hub `#0F071C`, cream `#F2DEC8`,
+yellow `#F6C927`, ink `#1C1421`, and the accents). Tilted yellow ribbon tags,
+white polaroid cards, RTL layout with the protagonist on the right, cards
+revealed right-to-left, a visual beat every 2.5–4.5s without cutting any text
+short of its reading time, open-source icons only (Lucide first; never
+AI-generated), no voiceover for now (music and effects allowed per
+`docs/SOUND.md`) — on-screen text carries the meaning. Length 8–18 minutes.

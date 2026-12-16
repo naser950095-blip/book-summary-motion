@@ -1,5 +1,9 @@
 # EffectCraft command catalogue (installed build 0.18.0, 735 commands, 307 effects)
 
+> **Project note.** Counted on 0.18.0; the project runs 0.26.0, so counts and some params may differ.
+> Confirm any command before relying on it. Commands proven on 0.26.0 are listed in
+> `04-book-summary-25d-playbook.SKILL.md`.
+
 Always confirm with `command_list {filter:"<text>"}` (the `params` doc is authoritative; `?` = optional,
 `→` = what it returns). Families by id prefix: layer 122, view 78 (UI), file 61, keys 36, comp 31, edit 27,
 track 22, essential 22, effect 21, renderQueue 20, camera 19, prop 18, mask 17, time 17, roto 14, text 14,
