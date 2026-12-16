@@ -11,7 +11,8 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
 (tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
 also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
 `docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
-Checks before any render: `docs/QUALITY-STANDARDS.md`.
+Checks before any render: `docs/QUALITY-STANDARDS.md`. How every scene is worked (repeated rounds,
+no export before the round log allows it): `docs/SCENE-WORKFLOW.md`.
 
 Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 build;
 **to verify** means it is planned or computed and has not been run yet.
@@ -33,7 +34,8 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
    This batch syntax is the one proven on 0.26.0; `01-effectcraft-motion.SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
 4. **QA with snapshots** (`render-frame` at each beat + transitions)
-   before any full render. Never render blind.
+   before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
+   Never render blind.
 5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
    **to verify** — no Colab render has run yet, so the flag position, GPU

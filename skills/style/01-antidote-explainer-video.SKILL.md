@@ -28,6 +28,7 @@ differs, and these points override anything below:
 | Build | Python/Pillow renders every element as a transparent PNG with a layer manifest; EffectCraft assembles, adds the 2.5D camera, transitions and effects (`skills/effect/04-book-summary-25d-playbook.SKILL.md`). |
 | Arabic text | Shaped by Pillow + libraqm only; never native EffectCraft text until the shaping test passes. |
 | Icons and images | Sourced per `docs/VISUAL-ASSETS.md` (the four icon sets with no preferred set, built via `icons/build_icons.js`; a specific subject gets a real photo, drawing or generated image, never a generic icon). That file wins. |
+| Work method | Every scene is worked in repeated rounds with a written self-check at the end of each and frame-based visual verification, per `docs/SCENE-WORKFLOW.md`; no export before that file allows it. That file wins. |
 | Tokens | Colours, scrim, motion and depth values live in `docs/DESIGN-SYSTEM.md`; that file wins. |
 | Output | 1920×1080, 30 fps; checks in `docs/QUALITY-STANDARDS.md`; scene shapes in `docs/SCENE-TEMPLATES.md`. |
 
