@@ -17,6 +17,7 @@
 | `../../docs/ARABIC-TYPOGRAPHY.md` | قواعد النص العربي وزمن القراءة |
 | `../../docs/SCENE-TEMPLATES.md` | قوالب المشاهد وبيان الطبقات |
 | `../../docs/VISUAL-EDITING.md` | قواعد المونتاج البصري التي تتجاوز المراجع |
+| `../../docs/VISUAL-ASSETS.md` | مصادر الأيقونات والصور والرسوم |
 | `../../docs/SOUND.md` | الموسيقى والمؤثرات |
 | `../../docs/QUALITY-STANDARDS.md` | الفحص قبل التصدير |
 
