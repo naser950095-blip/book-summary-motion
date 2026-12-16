@@ -19,8 +19,8 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
 ## Pipeline
 
 1. **Build in code first.** The Python/Pillow pipeline owns layout, Arabic
-   shaping (libraqm, RTL), icons (open-source sets via `icons/build_icons.js`,
-   Lucide first), and timing. It is fast and stable.
+   shaping (libraqm, RTL), icons and images (sourced per `docs/VISUAL-ASSETS.md`;
+   library icons via `icons/build_icons.js`), and timing. It is fast and stable.
 2. **Export transparent layers**, one PNG per element (background, ribbon,
    each text line, each card, character, book cover, checks, meters),
    plus a manifest with centre position, base scale, rotation, depth.
@@ -102,6 +102,6 @@ Colour tokens: `docs/DESIGN-SYSTEM.md` §1 (hub `#0F071C`, cream `#F2DEC8`,
 yellow `#F6C927`, ink `#1C1421`, and the accents). Tilted yellow ribbon tags,
 white polaroid cards, RTL layout with the protagonist on the right, cards
 revealed right-to-left, a visual beat every 2.5–4.5s without cutting any text
-short of its reading time, open-source icons only (Lucide first; never
-AI-generated), no voiceover for now (music and effects allowed per
+short of its reading time, icons and images per `docs/VISUAL-ASSETS.md`,
+no voiceover for now (music and effects allowed per
 `docs/SOUND.md`) — on-screen text carries the meaning. Length 8–18 minutes.

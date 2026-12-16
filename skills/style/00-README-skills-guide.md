@@ -35,12 +35,12 @@
 | `02-hyperframes-core.SKILL.md` | `heygen-com/hyperframes` | مبادئ البناء الحتمي إطارًا بإطار | محرك HTML ليس محركنا؛ يطلب إرسال «ملاحظة استخدام» إلى HeyGen قبل التشغيل |
 | `03-hyperframes-cli.SKILL.md` | `heygen-com/hyperframes` | فكرة الفحص الآلي للتباين والجمود | يتضمن أوامر تعليق صوتي آلي (`tts`) وتوليد وسائط |
 | `04-hyperframes-registry.SKILL.md` | `heygen-com/hyperframes` | أسماء أنماط انتقالات وحركات كاميرا | قوالب HTML لا تُنقل إلى EffectCraft مباشرة |
-| `05-hyperframes-media-use.SKILL.md` | `heygen-com/hyperframes` | فكرة مزامنة المؤثر مع الحدث البصري | التعليق الصوتي الآلي ليس الآن؛ توليد الصور والأيقونات والموسيقى والمؤثرات بالذكاء الاصطناعي **ممنوع** |
+| `05-hyperframes-media-use.SKILL.md` | `heygen-com/hyperframes` | فكرة مزامنة المؤثر مع الحدث البصري | التعليق الصوتي الآلي ليس الآن؛ توليد الموسيقى والمؤثرات **ممنوع** (`docs/SOUND.md`)؛ الصور والأيقونات حسب `docs/VISUAL-ASSETS.md` |
 | `06-hyperframes-explainer-and-motion-ref.md` | `heygen-com/hyperframes` | الأهم بين المراجع: قواعد الحركة، الانتقالات ذات السبب، منع التحريك حرفًا حرفًا للعربي، ثبات العنوان بعد استقراره | أجزاء «Narrated» لا تنطبق حتى يُضاف التعليق الصوتي |
 | `07-hyperframes-reverse-any-video.SKILL.md` | `heygen-com/hyperframes` | منهج قياس فيديو مرجعي إطارًا بإطار | إعادة صنع فيديو شخص آخر كما هو ليست هدفنا |
 | `08-hyperframes-style-sampling.SKILL.md` | `heygen-com/hyperframes` | لا شيء أساسي | كل الأساليب فيه مبنية على صوت أو وجه مقدم |
 | `09-hyperframes-vox-explainer.SKILL.md` | `heygen-com/hyperframes-community-skills` | لوحة اللقطات (Contact Sheet) وبوابات الجودة | مبني على تعليق صوتي |
-| `10-video-explainer-pipeline.SKILL.md` | `petergyang/video-explainer` | وضع `Voice: none` وفحوصات الجودة العشرة | يجلب وسائط من الويب ويولّد صورًا اختياريًا |
+| `10-video-explainer-pipeline.SKILL.md` | `petergyang/video-explainer` | وضع `Voice: none` وفحوصات الجودة العشرة | جلب الوسائط وتوليد الصور فيه يخضع لـ`docs/VISUAL-ASSETS.md` |
 | `11-kurzgesagt-flat-vector.SKILL.md` | `artemnovitckii/claude-animation-skills` | أسلوب الإضاءة المسطحة من جهة واحدة | مشهد فضاء محدد بصيغة 9:16 |
 | `12-dan-koe-minimal-line-art.SKILL.md` | `artemnovitckii/claude-animation-skills` | فكرة الخط الواحد الذي ينمو | أبيض وأسود، 9:16، أسلوب مختلف |
 | `13-stick-figure-narrated-explainer.SKILL.md` | `artemnovitckii/claude-animation-skills` | لا شيء الآن | مبني بالكامل على تعليق صوتي آلي |
@@ -51,7 +51,7 @@
 ### قواعد ثابتة عند الأخذ من أي مرجع
 
 - لا تعليق صوتي الآن (يُضاف لاحقًا). الموسيقى والمؤثرات حسب `docs/SOUND.md`.
-- لا صور ولا أيقونات ولا شخصيات ولا موسيقى ولا مؤثرات مولّدة بالذكاء الاصطناعي.
+- الأيقونات والصور والرسوم والشخصيات حسب `docs/VISUAL-ASSETS.md`.
 - لا محرك عرض غير خط Pillow + EffectCraft.
 - إذا تعارض مرجع مع مهارة المشروع أو ملفات `docs/`، فالمشروع هو المعتمد.
 - المراجع خط أساس لا هدف: لا يُنسخ أسلوب قناة أو حلقة كما هو، بل يُقاس عليه ويُتجاوز (`docs/VISUAL-EDITING.md`).

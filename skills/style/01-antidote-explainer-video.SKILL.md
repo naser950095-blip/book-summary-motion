@@ -27,7 +27,7 @@ differs, and these points override anything below:
 | Clock | **Reading time**, not speech: hold ≥ 0.5 s + 0.45 s × words (`docs/ARABIC-TYPOGRAPHY.md` §8). |
 | Build | Python/Pillow renders every element as a transparent PNG with a layer manifest; EffectCraft assembles, adds the 2.5D camera, transitions and effects (`skills/effect/04-book-summary-25d-playbook.SKILL.md`). |
 | Arabic text | Shaped by Pillow + libraqm only; never native EffectCraft text until the shaping test passes. |
-| Icons | Open-source icon sets via `icons/build_icons.js`; never AI-generated images or icons. |
+| Icons and images | Sourced per `docs/VISUAL-ASSETS.md` (the four icon sets with no preferred set, built via `icons/build_icons.js`; a specific subject gets a real photo, drawing or generated image, never a generic icon). That file wins. |
 | Tokens | Colours, scrim, motion and depth values live in `docs/DESIGN-SYSTEM.md`; that file wins. |
 | Output | 1920×1080, 30 fps; checks in `docs/QUALITY-STANDARDS.md`; scene shapes in `docs/SCENE-TEMPLATES.md`. |
 
@@ -107,7 +107,7 @@ Implement scenes by composing these nine reusable parameterized components rathe
    - Rectangular badge (`background: #F6C927`, `color: #1C1421`, `border: 2.5px solid #1C1421`, `padding: 8px 20px`, `transform: rotate(-3deg)`) used to label metaphors (`FAMILY`, `WORK`, `ENDOWMENT EFFECT`, `the big PICTURE`).
 
 5. **`AuthorityCutout`**
-   - When citing an author, scientist, or philosopher, place a clean cutout portrait (a licensed photograph or a hand-built flat-vector drawing; never an AI-generated likeness) on the right third (RTL) with a hard solid `#F6C927` offset sticker backing (`drop-shadow(-10px -6px 0px #F6C927)`) and two stacked `-3deg` yellow name ribbons overlapping the shoulder.
+   - When citing an author, scientist, or philosopher, place a clean cutout portrait (sourced per `docs/VISUAL-ASSETS.md`) on the right third (RTL) with a hard solid `#F6C927` offset sticker backing (`drop-shadow(-10px -6px 0px #F6C927)`) and two stacked `-3deg` yellow name ribbons overlapping the shoulder.
 
 6. **`MoveFlipTile`**
    - Introduce multi-step frameworks as a horizontal row of `3-4` rounded yellow squares (`#F6C927`, `border-radius: 28px`) displaying a white hand-drawn spiral placeholder beneath `move 1..4` headers.
