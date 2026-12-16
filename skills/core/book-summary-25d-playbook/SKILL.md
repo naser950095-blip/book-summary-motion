@@ -23,16 +23,12 @@ Pillow, Remotion and EffectCraft work together on every scene, each at full stre
 and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the EffectCraft part:
 2.5D assembly, camera, depth, light and finishing.
 
-1. **Pillow makes the static plates** (`skills/core/pillow-asset-factory/SKILL.md`):
-   backgrounds, cards, icons (sourced per `docs/VISUAL-ASSETS.md`; library icons via
-   `icons/build_icons.js`), cut-outs, Arabic baked into images, and the layer manifest with
-   centre, base scale, rotation, depth, in/out, `tool` and `source` for every layer.
-2. **Remotion makes the timed planes** (`skills/core/remotion-arabic-motion/SKILL.md`):
-   every animated Arabic line (mask or word reveal), meters, counters, charts, template blocks,
-   rendered as transparent PNG sequences. Arabic shaping in Remotion matched Pillow + libraqm in
-   the 2026-12-16 trial. Native EffectCraft text layers are still **not** used for Arabic: RTL
-   shaping inside EffectCraft is unverified.
-3. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
+1. **Inputs**: Pillow plates and the layer manifest (`skills/core/pillow-asset-factory/SKILL.md`)
+   and Remotion transparent PNG-sequence planes for every animated Arabic line, meter, counter and
+   chart (`skills/core/remotion-arabic-motion/SKILL.md`); who makes what is in `docs/PIPELINE.md` §3.
+   Native EffectCraft text layers are still **not** used for Arabic: RTL shaping inside EffectCraft
+   is unverified.
+2. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
    (hundreds of commands in one session; each CLI call is its own session,
    always finish with `--save-as`). Plates and planes come in as 3D layers
    (`skills/core/effectcraft-handoff/SKILL.md`, **to verify** for Remotion sequences).
@@ -40,10 +36,10 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
    30fps, classic3D, motion blur on (comp + every layer). **Verified** at 720p.
    This batch syntax is the one proven on 0.26.0; `skills/tools/effectcraft-motion/SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
-4. **QA with snapshots** (`render-frame` at each beat + transitions, measured with
+3. **QA with snapshots** (`render-frame` at each beat + transitions, measured with
    `skills/core/pillow-frame-qa/SKILL.md`) before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
    Never render blind.
-5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
+4. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
    **to verify** — no Colab render has run yet, so the flag position, GPU
    support in that build and the speed are unconfirmed. Until it runs, plan a

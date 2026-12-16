@@ -13,7 +13,7 @@ finishing. This skill is the joint between them. Camera, depth and effect values
 `skills/tools/effectcraft-motion/references/command-catalog.md`.
 
 **Status: needs a real trial.** EffectCraft was not run in the 2026-12-16 trial. The commands below
-are from the catalog of this folder and EffectCraft's footage documentation; the inputs (Remotion
+are from the EffectCraft command catalog above and EffectCraft's footage documentation; the inputs (Remotion
 PNG sequences and ProRes 4444 with alpha) were verified on the Remotion side only. Mark each step
 verified in this file once it runs on 0.26.0.
 
