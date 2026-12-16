@@ -11,12 +11,12 @@ metadata:
 
 > **Project note (book-summary-motion, added 2026-12-16).** This file is an upstream snapshot written
 > against EffectCraft 0.18; the project runs **0.26.0**. Where it disagrees with
-> `04-book-summary-25d-playbook.SKILL.md`, the playbook wins, because its commands were run on 0.26.0.
+> `skills/core/book-summary-25d-playbook/SKILL.md`, the playbook wins, because its commands were run on 0.26.0.
 > Known differences: the playbook drives batches with `effectcraft-cli run --commands file.json`
 > (this file documents `run <id> <json> ...`); the series renders the picture with `--audio off` and mixes music/effects outside (`docs/SOUND.md`); the
 > "Motion tests / Show and approve" phases apply to the EffectCraft part of each scene: the series uses
 > Pillow, Remotion and EffectCraft together (`docs/PIPELINE.md`), with static plates from Pillow and
-> animated Arabic text and counters from Remotion, imported as described in `05-effectcraft-handoff.SKILL.md`.
+> animated Arabic text and counters from Remotion, imported as described in `skills/core/effectcraft-handoff/SKILL.md`.
 > Section 3 "Text" (`layer.newText`) is **not** used for Arabic until RTL shaping is verified in
 > EffectCraft (see `docs/ARABIC-TYPOGRAPHY.md`).
 

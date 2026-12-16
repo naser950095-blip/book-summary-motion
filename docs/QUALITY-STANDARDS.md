@@ -5,8 +5,8 @@
 
 المراجع: `docs/DESIGN-SYSTEM.md` (القيم)، `docs/ARABIC-TYPOGRAPHY.md` (النص)،
 `docs/SCENE-TEMPLATES.md` (القوالب)، `docs/VISUAL-ASSETS.md` (مصادر العناصر البصرية)، `docs/PIPELINE.md` (الأدوات الثلاث وعقود التسليم)،
-`skills/effect/04-book-summary-25d-playbook.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md` (التنفيذ).
-القياس الآلي لكل بند يمكن قياسه (التشكيل، التباين، الألفا، الجمود، الأرقام، الألوان): `skills/pillow/02-pillow-frame-qa.SKILL.md`.
+`skills/core/book-summary-25d-playbook/SKILL.md` و`skills/core/remotion-arabic-motion/SKILL.md` (التنفيذ).
+القياس الآلي لكل بند يمكن قياسه (التشكيل، التباين، الألفا، الجمود، الأرقام، الألوان): `skills/core/pillow-frame-qa/SKILL.md`.
 
 ## 1. مواصفات التسليم
 
@@ -85,7 +85,7 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 - [ ] لا طبقة أمامية مختفية خلف الخلفية أو الشخصية.
 - [ ] نقاط دخول وخروج كل طبقة مقصوصة على إيقاعها.
 - [ ] العدادات والمؤشرات تتحرك فعلًا، لا تقفز من قيمة إلى أخرى (مستوى Remotion متحرك، لا PNG ثابت).
-- [ ] مستويات Remotion مستوردة بتفسير ألفا `straight` ومتزامنة مع الكاميرا (`skills/effect/05-effectcraft-handoff.SKILL.md`).
+- [ ] مستويات Remotion مستوردة بتفسير ألفا `straight` ومتزامنة مع الكاميرا (`skills/core/effectcraft-handoff/SKILL.md`).
 - [ ] النص المستقر لا يطفو؛ الطفو على الشخصية والأغراض فقط.
 - [ ] لا طبقات اختبار متبقية، وأسماء الطبقات مطابقة لـ`id` في البيان.
 
@@ -93,7 +93,7 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 
 لكل إيقاع: إطار عند البداية، ومنتصف الحركة، والاستقرار، وقبل الخروج،
 ولكل انتقال: الإطار قبله والإطار بعده. بـ`render-frame` في EffectCraft، أو `npx remotion still` لمسودة Remotion،
-أو ffmpeg من المسودة، ثم تُقاس بـ`skills/pillow/02-pillow-frame-qa.SKILL.md`.
+أو ffmpeg من المسودة، ثم تُقاس بـ`skills/core/pillow-frame-qa/SKILL.md`.
 
 - [ ] الهوامش الآمنة: كل نص وشارة داخل [80..1840] أفقيًا و[60..1020] رأسيًا.
 - [ ] لا تداخل غير مقصود بين الفقاعات والشرائط ورأس الشخصية.

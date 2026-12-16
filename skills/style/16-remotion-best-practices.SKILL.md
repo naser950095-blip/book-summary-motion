@@ -4,7 +4,7 @@ description: Router for all Remotion skills
 version: 4.0.550
 ---
 
-> **Project note (book-summary-motion, 2026-12-16).** Upstream copy of the router `SKILL.md` from `remotion-dev/skills` (version 4.0.550) without its linked sub-files, so its links do not resolve here. Install the full set in the working environment with `npx skills add remotion-dev/skills`. How the series applies Remotion to Arabic, Western digits and EffectCraft planes: `skills/remotion/01-remotion-arabic-motion.SKILL.md`. No voiceover and no generated music or effects for now, whatever a linked sub-skill suggests (`docs/SOUND.md`).
+> **Project note (book-summary-motion, 2026-12-16).** Upstream copy of the router `SKILL.md` from `remotion-dev/skills` (version 4.0.550) without its linked sub-files, so its links do not resolve here. Install the full set in the working environment with `npx skills add remotion-dev/skills`. How the series applies Remotion to Arabic, Western digits and EffectCraft planes: `skills/core/remotion-arabic-motion/SKILL.md`. No voiceover and no generated music or effects for now, whatever a linked sub-skill suggests (`docs/SOUND.md`).
 
 
 ## Preserve user changes

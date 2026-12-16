@@ -10,7 +10,7 @@ real rendered frames (Remotion draft, EffectCraft draft, final master), not on s
 The pass/fail lists are in `docs/QUALITY-STANDARDS.md`; this skill is how to measure them.
 QA scripts live outside the repository with the other scene code.
 
-Status tags as in `01-pillow-asset-factory.SKILL.md`.
+Status tags as in `skills/core/pillow-asset-factory/SKILL.md`.
 
 ## 1. Frames to check
 
@@ -55,7 +55,7 @@ For each Remotion plane and Pillow plate:
 - `im.getchannel("A").getextrema()` must be `(0, 255)` (real transparency and solid ink). **verified**
 - Edge test: for white text, edge pixels with alpha 20–235 should stay near white in RGB. Dark
   edges mean the file was premultiplied or interpreted wrongly; fix before EffectCraft (set
-  `interpretFootage` to `straight`, `skills/effect/05-effectcraft-handoff.SKILL.md`). **practice**
+  `interpretFootage` to `straight`, `skills/core/effectcraft-handoff/SKILL.md`). **practice**
 
 ## 6. Frozen frames and dead meters
 
@@ -68,7 +68,7 @@ For each Remotion plane and Pillow plate:
 
 On a frame from the compressed file, take a gradient row and count distinct steps per 100 px and
 the longest flat run. Long flat runs with 1-level jumps = banding; rebuild the background with
-dither and grain (`01-pillow-asset-factory.SKILL.md` §3). **practice**
+dither and grain (`skills/core/pillow-asset-factory/SKILL.md` §3). **practice**
 
 ## 8. Digits and text source
 

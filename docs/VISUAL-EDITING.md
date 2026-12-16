@@ -6,7 +6,7 @@
 
 هذا الملف يُقرأ مع: `docs/SCENE-TEMPLATES.md` (أين تُطبَّق القواعد)، `docs/DESIGN-SYSTEM.md` (القيم)،
 `docs/ARABIC-TYPOGRAPHY.md` (حدود تحريك النص)، `docs/VISUAL-ASSETS.md` (مصدر كل أيقونة وصورة ورسم)، `docs/PIPELINE.md` (أي أداة تنفّذ ماذا)،
-`skills/effect/04-book-summary-25d-playbook.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md` (التنفيذ).
+`skills/core/book-summary-25d-playbook/SKILL.md` و`skills/core/remotion-arabic-motion/SKILL.md` (التنفيذ).
 عند التعارض في قيمة رقمية، `DESIGN-SYSTEM.md` هو المعتمد.
 
 حالة كل تقنية في EffectCraft مذكورة في §9: **مُجرَّب** يعني أنه نُفّذ على 0.26.0 في بناء المشهد الأول،
@@ -15,7 +15,7 @@
 ## 1. أين يضعف المرجع بصريًا
 
 هذه ملاحظات على النمط العام لهذا النوع من القنوات، مأخوذة من تحليل حلقة *Essentialism* المدوّن في
-`skills/style/01-antidote-explainer-video.SKILL.md`. تُراجع على حلقتين أو ثلاث أخرى قبل اعتبارها حكمًا نهائيًا.
+`skills/core/antidote-explainer-video/SKILL.md`. تُراجع على حلقتين أو ثلاث أخرى قبل اعتبارها حكمًا نهائيًا.
 
 | الضعف | أثره على المشاهد | ردّنا (القسم) |
 |---|---|---|
@@ -209,7 +209,7 @@
 - القطع المطابق والعبور خلال جسم: قطع مباشر عند إطار الامتلاء الكامل، ولا يحتاج قناعًا.
 - المسح بالقناع: يُبنى في Remotion (`mask-image` بحافة ناعمة، مُجرَّب على النص 2026-12-16) ويدخل EffectCraft مستوى شفافًا،
   أو تُصدَّر من Pillow طبقات للعنصر بمراحل كشف، أو يتحرك جسم معتم فوقه.
-- الحبيبات: تُرسم في Pillow على الخلفية نفسها (مُجرَّب 2026-12-16، `skills/pillow/01-pillow-asset-factory.SKILL.md` §3).
+- الحبيبات: تُرسم في Pillow على الخلفية نفسها (مُجرَّب 2026-12-16، `skills/core/pillow-asset-factory/SKILL.md` §3).
 - تحريك العدّاد أو المؤشر: في Remotion بقيمة محسوبة لكل إطار (مُجرَّب 2026-12-16).
 
 ### في Remotion

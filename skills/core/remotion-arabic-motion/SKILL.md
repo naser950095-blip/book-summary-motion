@@ -43,7 +43,7 @@ const arabic: React.CSSProperties = {
 - `@remotion/google-fonts` also works per Remotion's docs but needs network at render time;
   prefer a local file so renders are reproducible. **practice**
 - Before animating a new font, weight or line style, run the shaping parity check
-  (`skills/pillow/02-pillow-frame-qa.SKILL.md` §3).
+  (`skills/core/pillow-frame-qa/SKILL.md` §3).
 - Line fitting: `@remotion/layout-utils` `measureText`/`fitText` to choose a size that fits a box;
   never shrink below 40 px at 1080p. **practice**
 
@@ -116,7 +116,7 @@ npx remotion render src/index.ts TextPlane planes/text_01.mov --codec=prores --p
 Both carried real alpha (0–255) in the trial; ProRes 4444 rendered 180 frames in 15.6 s and the
 PNG sequence 60 frames in 5.9 s on 4 CPU cores. **verified** Plane size, start frame and alpha
 interpretation follow the hand-off contract in `docs/PIPELINE.md` §5 and
-`skills/effect/05-effectcraft-handoff.SKILL.md`.
+`skills/core/effectcraft-handoff/SKILL.md`.
 
 ## 7. Drafts and delivery
 
@@ -125,7 +125,7 @@ interpretation follow the hand-off contract in `docs/PIPELINE.md` §5 and
 - Any H.264 meant to be watched or delivered **must** use
   `--codec=h264 --crf=18 --color-space=bt709 --pixel-format=yuv420p`; without the flags the file
   came out full-range `yuvj420p` tagged `bt470bg`. **verified** Check with the ffprobe line in
-  `skills/pillow/02-pillow-frame-qa.SKILL.md` §9.
+  `skills/core/pillow-frame-qa/SKILL.md` §9.
 - `@remotion/motion-blur` (`<CameraMotionBlur>`) can add blur to flat drafts; real camera blur is
   EffectCraft's. **practice**
 

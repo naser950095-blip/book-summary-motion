@@ -8,7 +8,7 @@ description: Build the static assets of a book-summary scene in Python/Pillow at
 Pillow is one of the three tools of the pipeline, used together with Remotion and EffectCraft,
 each at full strength (`docs/PIPELINE.md`). Pillow owns every **static pixel**: what is drawn once
 and then moved, lit or revealed by the other two. It also owns automated QA
-(`02-pillow-frame-qa.SKILL.md`).
+(`skills/core/pillow-frame-qa/SKILL.md`).
 
 Checked on Pillow 13.0.0 with libraqm 0.11.0 (2026-12-16). Status tags: **verified** = run in the
 sandbox trial; **practice** = documented upstream behaviour or common practice, not run here.
@@ -107,7 +107,7 @@ transparent background and no watermark or logo (`docs/VISUAL-ASSETS.md`).
 
 ## 7. Arabic text in Pillow
 
-Animated Arabic text is set in Remotion (`skills/remotion/01-remotion-arabic-motion.SKILL.md`).
+Animated Arabic text is set in Remotion (`skills/core/remotion-arabic-motion/SKILL.md`).
 Pillow sets Arabic that is part of an image (a book cover, a sign inside a drawing) and the
 **reference raster** used to check Remotion's shaping. Rules:
 

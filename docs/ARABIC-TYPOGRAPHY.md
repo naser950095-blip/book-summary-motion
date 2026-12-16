@@ -9,7 +9,7 @@
 
 - **Remotion** (Chromium مع HarfBuzz) يشكّل **كل نص عربي متحرك**: العناوين والأسطر والاقتباسات
   والأرقام والعدّادات، ويصدّرها مستويات شفافة إلى EffectCraft
-  (`skills/remotion/01-remotion-arabic-motion.SKILL.md`). الشروط: `lang="ar"`، `direction: rtl`،
+  (`skills/core/remotion-arabic-motion/SKILL.md`). الشروط: `lang="ar"`، `direction: rtl`،
   تباعد الحروف 0، وملف الخط نفسه المستخدم في Pillow محمّلًا بـ`@remotion/fonts`.
 - **Python/Pillow** يشكّل النص العربي **الثابت داخل صورة** (غلاف كتاب، لافتة في رسم)،
   ويرسم **النسخة المرجعية** لاختبار التشكيل. Pillow يشكّل العربي صحيحًا فقط مع محرك `libraqm`:
@@ -20,7 +20,7 @@
   ثم يُرسم النص بمحرك RAQM مع `direction="rtl"` و`language="ar"`
   (`ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.RAQM)`).
 - الأداتان تطابقتا في اختبار القسم 10 (2026-12-16). أي خط أو وزن أو مقاس جديد يُعاد عليه
-  فحص المطابقة (`skills/pillow/02-pillow-frame-qa.SKILL.md` §3) قبل التحريك.
+  فحص المطابقة (`skills/core/pillow-frame-qa/SKILL.md` §3) قبل التحريك.
 - **ممنوع استخدام طبقات النص الأصلية في EffectCraft للعربي** (`layer.newText`)
   حتى ينجح اختبار التشكيل في القسم 10 داخل EffectCraft نفسه. هذا ليس تفضيلًا؛ تشكيل RTL داخل
   EffectCraft غير متحقق منه. حتى ذلك الحين يدخل النص EffectCraft مستويات من Remotion أو صورًا من Pillow.
@@ -47,7 +47,7 @@
    حتى يتطابق التشكيل والقياس بين الأداتين.
 6. الخطوط المتغيرة (Variable): ترتيب المحاور يُقرأ من الملف ولا يُفترض. في Cairo الترتيب
    الوزن ثم الميل؛ إدخالهما بالعكس يغيّر المحور الخطأ دون أي رسالة خطأ
-   (`skills/pillow/01-pillow-asset-factory.SKILL.md` §7).
+   (`skills/core/pillow-asset-factory/SKILL.md` §7).
 
 ## 3. الأحجام عند 1920×1080
 
@@ -161,7 +161,7 @@
 ينجح الاختبار فقط إذا تطابق الشكل حرفيًا. النتيجة تُسجَّل في `docs/STATUS.md`.
 
 طريقة المقارنة: الخط والوزن والمقاس نفسها، ثم صندوق الحبر والفرق بالبكسل بعد المحاذاة
-(`skills/pillow/02-pillow-frame-qa.SKILL.md` §3). النجاح: صندوقا الحبر متساويان بفارق 2 بكسل
+(`skills/core/pillow-frame-qa/SKILL.md` §3). النجاح: صندوقا الحبر متساويان بفارق 2 بكسل
 على الأكثر، وأقل من 2% من البكسلات مختلفة.
 
 | المحرك | النتيجة |

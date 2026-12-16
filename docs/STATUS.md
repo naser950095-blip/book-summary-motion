@@ -58,7 +58,7 @@
 - دليلا مجلدي `skills/style` و`skills/effect` أعيدت كتابتهما، وصُحّحت الإحالات المكسورة.
 - `icons/package.json` صار خاصًا وفيه أمر `build`.
 - `docs/PIPELINE.md` مرجع واحد للتوليفة وعقود التسليم، ومهارات جديدة في `skills/pillow/` و`skills/remotion/`
-  و`skills/effect/05-effectcraft-handoff.SKILL.md`، وصُحّحت كل صياغة تجعل أداة مرجعًا أو مرحلة جانبية.
+  و`skills/core/effectcraft-handoff/SKILL.md`، وصُحّحت كل صياغة تجعل أداة مرجعًا أو مرحلة جانبية.
 - سياسة المصادر البصرية في ملف مرجعي واحد `docs/VISUAL-ASSETS.md`، وباقي الملفات تحيل إليه.
 - قاعدة الجولات في `docs/SCENE-WORKFLOW.md`، وسجلها في بطاقة المشهد §7.
 
@@ -70,7 +70,7 @@
 - [ ] اسم أمر سرد الأوامر في CLI على 0.26.0.
 - [ ] اختبار تشكيل العربي داخل EffectCraft (السطر في `docs/ARABIC-TYPOGRAPHY.md` §10). Remotion نجح فيه.
 - [ ] استيراد مستويات Remotion في EffectCraft: تسلسل PNG بألفا `straight`، وProRes 4444 (غير موثّق)، والتزامن مع الكاميرا
-  (`skills/effect/05-effectcraft-handoff.SKILL.md` §7).
+  (`skills/core/effectcraft-handoff/SKILL.md` §7).
 - [ ] تجميع المشاهد ومزج الصوت في Remotion عند −14 LUFS، وتصدير فيديو 8–18 دقيقة كاملًا.
 - [ ] `@remotion/transitions` و`@remotion/motion-blur` والمتصفح الرسمي لـRemotion في بيئة العمل الفعلية.
 - [ ] مطابقة صيغة بيان الطبقات المقترحة مع سكربت Pillow ومشروع Remotion الفعليين.

@@ -7,7 +7,7 @@ description: Build Arabic book-summary explainer scenes (Antidote flat-vector st
 
 Written from the verified scene-1 build of «فن اللامبالاة» (2026-12-16,
 EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
-`skills/style/01-antidote-explainer-video.SKILL.md` (style) and `01-effectcraft-motion.SKILL.md`
+`skills/core/antidote-explainer-video/SKILL.md` (style) and `01-effectcraft-motion.SKILL.md`
 (tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
 also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
 `docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
@@ -23,11 +23,11 @@ Pillow, Remotion and EffectCraft work together on every scene, each at full stre
 and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the EffectCraft part:
 2.5D assembly, camera, depth, light and finishing.
 
-1. **Pillow makes the static plates** (`skills/pillow/01-pillow-asset-factory.SKILL.md`):
+1. **Pillow makes the static plates** (`skills/core/pillow-asset-factory/SKILL.md`):
    backgrounds, cards, icons (sourced per `docs/VISUAL-ASSETS.md`; library icons via
    `icons/build_icons.js`), cut-outs, Arabic baked into images, and the layer manifest with
    centre, base scale, rotation, depth, in/out, `tool` and `source` for every layer.
-2. **Remotion makes the timed planes** (`skills/remotion/01-remotion-arabic-motion.SKILL.md`):
+2. **Remotion makes the timed planes** (`skills/core/remotion-arabic-motion/SKILL.md`):
    every animated Arabic line (mask or word reveal), meters, counters, charts, template blocks,
    rendered as transparent PNG sequences. Arabic shaping in Remotion matched Pillow + libraqm in
    the 2026-12-16 trial. Native EffectCraft text layers are still **not** used for Arabic: RTL
@@ -35,13 +35,13 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
 3. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
    (hundreds of commands in one session; each CLI call is its own session,
    always finish with `--save-as`). Plates and planes come in as 3D layers
-   (`05-effectcraft-handoff.SKILL.md`, **to verify** for Remotion sequences).
+   (`skills/core/effectcraft-handoff/SKILL.md`, **to verify** for Remotion sequences).
    Comp: 1920×1080 final / 1280×720 test,
    30fps, classic3D, motion blur on (comp + every layer). **Verified** at 720p.
    This batch syntax is the one proven on 0.26.0; `01-effectcraft-motion.SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
 4. **QA with snapshots** (`render-frame` at each beat + transitions, measured with
-   `skills/pillow/02-pillow-frame-qa.SKILL.md`) before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
+   `skills/core/pillow-frame-qa/SKILL.md`) before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
    Never render blind.
 5. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):

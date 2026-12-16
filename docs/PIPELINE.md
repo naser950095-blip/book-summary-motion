@@ -39,15 +39,15 @@
 
 | العنصر | يُصنع في | يُحرَّك في | ملاحظة |
 |---|---|---|---|
-| الخلفية والتدرجات والملمس | Pillow | EffectCraft (عمق، Parallax، إضاءة) | 16 بت + Dither + حبيبات (`skills/pillow/01-pillow-asset-factory.SKILL.md`) |
+| الخلفية والتدرجات والملمس | Pillow | EffectCraft (عمق، Parallax، إضاءة) | 16 بت + Dither + حبيبات (`skills/core/pillow-asset-factory/SKILL.md`) |
 | البطاقات والأشكال والظلال الثابتة | Pillow | EffectCraft أو Remotion | الظل الحقيقي الذي يتبع الضوء: EffectCraft |
 | الأيقونات (المكتبات الأربع) | `icons/build_icons.js` ثم Pillow للتلوين والتنظيف | EffectCraft أو Remotion | المصدر حسب `docs/VISUAL-ASSETS.md` |
 | الصور والرسوم والشخصيات | Pillow (قص، تنظيف الحواف، ألفا مستقيمة) | EffectCraft | خلفية شفافة بلا علامة مائية أو شعار |
-| النص العربي المتحرك (عناوين، أسطر، اقتباسات) | Remotion | Remotion (كشف بقناع أو كلمة كلمة) ثم مستوى شفاف إلى EffectCraft | `skills/remotion/01-remotion-arabic-motion.SKILL.md` |
+| النص العربي المتحرك (عناوين، أسطر، اقتباسات) | Remotion | Remotion (كشف بقناع أو كلمة كلمة) ثم مستوى شفاف إلى EffectCraft | `skills/core/remotion-arabic-motion/SKILL.md` |
 | نص عربي ثابت داخل صورة (غلاف كتاب، لافتة في رسم) | Pillow | — | يبقى جزءًا من الصورة |
 | الأرقام والعدّادات والرسوم البيانية | Remotion | Remotion | أرقام غربية بأعمدة متساوية |
 | القوالب المتكررة (بطاقة فكرة، قائمة، مقارنة) | Remotion (من البيانات) أو EffectCraft (`.ectemplate`) | حسب القالب | قالب Remotion للمحتوى النصي، وقالب EffectCraft للتكوين ثلاثي الأبعاد |
-| الكاميرا 2.5D وعمق الميدان والإضاءة وMotion Blur والتوهج والحبيبات | — | EffectCraft | `skills/effect/04-book-summary-25d-playbook.SKILL.md` |
+| الكاميرا 2.5D وعمق الميدان والإضاءة وMotion Blur والتوهج والحبيبات | — | EffectCraft | `skills/core/book-summary-25d-playbook/SKILL.md` |
 | الانتقال بين المشاهد | EffectCraft (داخل الفضاء الثلاثي) أو Remotion (`@remotion/transitions`) | — | الانتقال ذو السبب، `docs/VISUAL-EDITING.md` |
 | الموسيقى والمؤثرات وتجميع الفصول | Remotion (`<Audio>` و`<Series>`) أو ffmpeg | — | حقوق عامة وغير مولّدة، `docs/SOUND.md` |
 | فحص الجودة الآلي على الإطارات | Pillow | — | تباين، ألفا، جمود، مطابقة التشكيل |
@@ -92,7 +92,7 @@ scene_XX/
   - تسلسل PNG: `--sequence --image-format=png` (ألفا مستقيمة). **الخيار الأول للتسليم** لأن استيراده موثّق في EffectCraft.
   - ProRes 4444: `--codec=prores --prores-profile=4444 --pixel-format=yuva444p10le --image-format=png`. استيراده في EffectCraft **غير موثّق**؛ يُجرَّب قبل الاعتماد.
 - EffectCraft: استيراد تسلسل الصور بـ`file.import` مع `"sequence": true` و`"frameRate": 30`، ثم تفسير الألفا
-  بـ`file.interpretFootage` بقيمة `"straight"` (`skills/effect/05-effectcraft-handoff.SKILL.md`). **يحتاج تجربة فعلية.**
+  بـ`file.interpretFootage` بقيمة `"straight"` (`skills/core/effectcraft-handoff/SKILL.md`). **يحتاج تجربة فعلية.**
 - اللون sRGB في الأصول وbt709 في الفيديو. تسليم Remotion بـ`--color-space=bt709 --pixel-format=yuv420p`، ويُفحص بـffprobe (`docs/QUALITY-STANDARDS.md`).
 
 ### بيان الطبقات

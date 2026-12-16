@@ -54,12 +54,12 @@ icons/
 ## ترتيب القراءة قبل أي مشهد جديد
 
 1. `docs/STATUS.md` ثم `docs/PIPELINE.md` ثم `docs/SCENE-WORKFLOW.md`
-2. `skills/style/01-antidote-explainer-video.SKILL.md` (جدول «Project adaptation» أولًا)
+2. `skills/core/antidote-explainer-video/SKILL.md` (جدول «Project adaptation» أولًا)
 3. `docs/SCENE-TEMPLATES.md` و`docs/VISUAL-EDITING.md` و`docs/VISUAL-ASSETS.md`، ثم `docs/DESIGN-SYSTEM.md` و`docs/ARABIC-TYPOGRAPHY.md`
-4. `skills/pillow/01-pillow-asset-factory.SKILL.md` و`skills/remotion/01-remotion-arabic-motion.SKILL.md`
-   و`skills/effect/04-book-summary-25d-playbook.SKILL.md` و`skills/effect/05-effectcraft-handoff.SKILL.md`
+4. `skills/core/pillow-asset-factory/SKILL.md` و`skills/core/remotion-arabic-motion/SKILL.md`
+   و`skills/core/book-summary-25d-playbook/SKILL.md` و`skills/core/effectcraft-handoff/SKILL.md`
 5. `docs/SOUND.md` إن كان في المشهد صوت
-6. `docs/QUALITY-STANDARDS.md` و`skills/pillow/02-pillow-frame-qa.SKILL.md` قبل أي تصدير
+6. `docs/QUALITY-STANDARDS.md` و`skills/core/pillow-frame-qa/SKILL.md` قبل أي تصدير
 
 عند التعارض: ملفات `docs/` أولًا، ثم مهارات المشروع (`01-antidote` ومهارات `pillow/` و`remotion/` و`04-playbook`
 و`05-handoff`)، ثم المهارات الخارجية.

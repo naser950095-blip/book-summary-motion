@@ -12,14 +12,14 @@
 
 | الملف | الدور |
 |---|---|
-| `01-antidote-explainer-video.SKILL.md` | الأسلوب: البنية السردية، المكونات التسعة، الإيقاع. اقرأ جدول «Project adaptation» في أوله أولًا |
+| `skills/core/antidote-explainer-video/SKILL.md` | الأسلوب: البنية السردية، المكونات التسعة، الإيقاع. اقرأ جدول «Project adaptation» في أوله أولًا |
 | `../../docs/PIPELINE.md` | توزيع العمل بين Pillow وRemotion وEffectCraft وعقود التسليم |
-| `../pillow/01-pillow-asset-factory.SKILL.md` | صنع الأصول الثابتة وبيان الطبقات في Pillow |
-| `../remotion/01-remotion-arabic-motion.SKILL.md` | النص العربي المتحرك والعدّادات والقوالب والمستويات الشفافة في Remotion |
+| `skills/core/pillow-asset-factory/SKILL.md` | صنع الأصول الثابتة وبيان الطبقات في Pillow |
+| `skills/core/remotion-arabic-motion/SKILL.md` | النص العربي المتحرك والعدّادات والقوالب والمستويات الشفافة في Remotion |
 | `16-remotion-best-practices.SKILL.md` | قواعد Remotion العامة من مستودعه الرسمي |
-| `../effect/04-book-summary-25d-playbook.SKILL.md` | التركيب 2.5D والكاميرا والتشطيب في EffectCraft |
-| `../effect/05-effectcraft-handoff.SKILL.md` | إدخال أصول Pillow ومستويات Remotion إلى EffectCraft |
-| `../pillow/02-pillow-frame-qa.SKILL.md` | قياس الإطارات في كل جولة: التشكيل والتباين والألفا والجمود والأرقام |
+| `skills/core/book-summary-25d-playbook/SKILL.md` | التركيب 2.5D والكاميرا والتشطيب في EffectCraft |
+| `skills/core/effectcraft-handoff/SKILL.md` | إدخال أصول Pillow ومستويات Remotion إلى EffectCraft |
+| `skills/core/pillow-frame-qa/SKILL.md` | قياس الإطارات في كل جولة: التشكيل والتباين والألفا والجمود والأرقام |
 | `../../docs/DESIGN-SYSTEM.md` | القيم المعتمدة للألوان والحركة والعمق |
 | `../../docs/ARABIC-TYPOGRAPHY.md` | قواعد النص العربي وزمن القراءة |
 | `../../docs/SCENE-TEMPLATES.md` | قوالب المشاهد وبيان الطبقات |
@@ -29,7 +29,7 @@
 | `../../docs/QUALITY-STANDARDS.md` | الفحص قبل التصدير |
 | `../../docs/SCENE-WORKFLOW.md` | قاعدة العمل الملزمة على المشهد: جولات متكررة حتى الاحترافية القصوى |
 
-`01-antidote-explainer-video.SKILL.md` من كتابة المشروع، مستخرجة من تحليل فيديو
+`skills/core/antidote-explainer-video/SKILL.md` من كتابة المشروع، مستخرجة من تحليل فيديو
 *Essentialism* لقناة Antidote.
 
 ## 2. المهارات الخارجية
@@ -56,7 +56,7 @@
 | `13-stick-figure-narrated-explainer.SKILL.md` | `artemnovitckii/claude-animation-skills` | لا شيء الآن | مبني بالكامل على تعليق صوتي آلي |
 | `14-reference-to-motion.SKILL.md` | `charlie947/motion-graphics-skills` | فصل مرجع الحركة (MOVES) عن مرجع الشكل (LOOK) | يكتب أوامر لأداة أخرى |
 | `15-educational-video-creator-remotion.SKILL.md` | `skindhu/skind-skills` | ترتيب المراحل: اسكربت ← لوحة قصة ← مكونات ← فحص، وبنية الفيديو الطويل، وتنظيم مشروع Remotion للفيديو الطويل | التعليق الصوتي بـ edge-tts ليس الآن |
-| `16-remotion-best-practices.SKILL.md` | `remotion-dev/skills` (4.0.550) | قواعد Remotion العامة لشق Remotion من خط الإنتاج: التحريك والانتقالات والقوالب والوسائط | ملفاتها الفرعية غير منسوخة هنا؛ تطبيقها على العربي في `../remotion/01-remotion-arabic-motion.SKILL.md` |
+| `16-remotion-best-practices.SKILL.md` | `remotion-dev/skills` (4.0.550) | قواعد Remotion العامة لشق Remotion من خط الإنتاج: التحريك والانتقالات والقوالب والوسائط | ملفاتها الفرعية غير منسوخة هنا؛ تطبيقها على العربي في `skills/core/remotion-arabic-motion/SKILL.md` |
 
 ### قواعد ثابتة عند الأخذ من أي مرجع
 

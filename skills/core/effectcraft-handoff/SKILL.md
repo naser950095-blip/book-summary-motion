@@ -9,7 +9,7 @@ The three tools work together, each at full strength (`docs/PIPELINE.md`). Pillo
 static plates, Remotion makes the timed planes (animated Arabic text, counters, charts),
 EffectCraft places both in 2.5D space and adds camera, light, depth of field, motion blur and
 finishing. This skill is the joint between them. Camera, depth and effect values:
-`docs/DESIGN-SYSTEM.md` §3 and `04-book-summary-25d-playbook.SKILL.md`. Commands:
+`docs/DESIGN-SYSTEM.md` §3 and `skills/core/book-summary-25d-playbook/SKILL.md`. Commands:
 `01a-effectcraft-command-catalog.md`.
 
 **Status: needs a real trial.** EffectCraft was not run in the 2026-12-16 trial. The commands below
@@ -21,8 +21,8 @@ verified in this file once it runs on 0.26.0.
 
 | From | What | Format |
 |---|---|---|
-| Pillow | backgrounds, cards, icons, cut-outs, Arabic baked into images | PNG, RGBA, straight alpha, trimmed (`skills/pillow/01-pillow-asset-factory.SKILL.md`) |
-| Remotion | animated Arabic text, meters, counters, charts, template blocks | PNG sequence `planes/<id>/element-0000.png …` (first choice) or ProRes 4444 `.mov` (`skills/remotion/01-remotion-arabic-motion.SKILL.md` §6) |
+| Pillow | backgrounds, cards, icons, cut-outs, Arabic baked into images | PNG, RGBA, straight alpha, trimmed (`skills/core/pillow-asset-factory/SKILL.md`) |
+| Remotion | animated Arabic text, meters, counters, charts, template blocks | PNG sequence `planes/<id>/element-0000.png …` (first choice) or ProRes 4444 `.mov` (`skills/core/remotion-arabic-motion/SKILL.md` §6) |
 | Manifest | centre, scale, z, in/out, `tool`, `source` per layer | `manifest.json` (`docs/templates/layer-manifest.example.json`) |
 
 ## 2. Import
@@ -69,7 +69,7 @@ Build a whole scene this way from one `run --commands scene.json` file generated
 
 Camera moves and depth of field, lights and shadows, motion blur, glow on the key word only,
 adjustment layers, grain, expressions for secondary motion, and transitions inside 3D space.
-Recipes: `04-book-summary-25d-playbook.SKILL.md` and `docs/VISUAL-EDITING.md`. Do not re-animate in
+Recipes: `skills/core/book-summary-25d-playbook/SKILL.md` and `docs/VISUAL-EDITING.md`. Do not re-animate in
 EffectCraft what Remotion already animated (text reveals, counters): move the plane, not its
 contents.
 
@@ -78,7 +78,7 @@ Rules that cross tools:
 - Depth of field must not soften a line that is being read; keep the text plane at the focus
   distance while its reading time runs (`docs/QUALITY-STANDARDS.md` §4).
 - The camera is still or near-still during a line's reading time (`docs/VISUAL-EDITING.md`).
-- Glow and DoF change real contrast: run `skills/pillow/02-pillow-frame-qa.SKILL.md` §4 on the
+- Glow and DoF change real contrast: run `skills/core/pillow-frame-qa/SKILL.md` §4 on the
   EffectCraft draft, not only on the Remotion plane.
 
 ## 5. Templates for repeated scenes

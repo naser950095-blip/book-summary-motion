@@ -59,7 +59,7 @@ ffmpeg -i mix.wav -af loudnorm=I=-14:TP=-1:LRA=11:print_format=summary -f null -
 ## 5. سير العمل
 
 1. EffectCraft يصدّر النسخة الأم **بلا صوت** (`--audio off`)، كما في
-   `skills/effect/04-book-summary-25d-playbook.SKILL.md`.
+   `skills/core/book-summary-25d-playbook/SKILL.md`.
 2. الموسيقى والمؤثرات تُمزج خارج EffectCraft إلى ملف `mix.wav` على زمن النسخة الأم نفسه:
    في Remotion عند تجميع المشاهد (`<Audio>` بمستوى صوت لكل مقطع، وتوقيت المؤثر من البيان على الإطار نفسه
    للحدث البصري)، أو في أداة مزج خارجية. مستوى −14 LUFS يُقاس على الناتج بالأمر أعلاه في الحالتين.
