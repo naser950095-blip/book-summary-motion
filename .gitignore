@@ -1,4 +1,4 @@
-# Rendered output and regenerable binaries stay out of Git
+# Rendered output, audio and regenerable binaries stay out of Git
 *.mp4
 *.mov
 *.webm
@@ -11,3 +11,8 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.flac
