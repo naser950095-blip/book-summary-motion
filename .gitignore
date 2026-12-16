@@ -6,6 +6,9 @@
 *.png
 *.jpg
 *.jpeg
+*.exr
+*.tif
+*.tiff
 *.ecproj
 node_modules/
 __pycache__/
