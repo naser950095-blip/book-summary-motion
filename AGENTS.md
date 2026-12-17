@@ -3,6 +3,8 @@
 هذا الملف نقطة الدخول الوحيدة لأي وكيل يعمل في المستودع. المستودع هو المرجع الأساسي لمشروع ملخصات الكتب
 العربية بموشن جرافيك (أسلوب Antidote): توثيق وقواعد ومهارات فقط، وكود المشاهد خارجه.
 الأدوات Pillow وRemotion وEffectCraft تعمل معًا في كل مشهد، كل أداة بأقصى ما عندها (`docs/PIPELINE.md`).
+والرسم المخصص بأجزاء يُصمَّم في VectorCraft، ويُحرَّك من داخله في AniCraft عبر MCP، ثم يدخل EffectCraft تسلسلَ PNG شفافًا
+(`docs/ASSET-LEVELS.md` §5).
 
 اقرأ بالترتيب أدناه، وتوقف عند ما تحتاجه مهمتك. لا تقرأ المستودع كله.
 
@@ -29,6 +31,7 @@
 | الأصول الثابتة: خلفيات، بطاقات، أيقونات، صور، نص داخل صورة، بيان الطبقات | `skills/core/pillow-asset-factory/SKILL.md`، و`docs/VISUAL-ASSETS.md`، و`icons/` |
 | اختيار أي عنصر (أيقونة، صورة، رسم، موسيقى، مؤثر): السجل، والمعاينة، والمعايير | `docs/ASSET-SELECTION.md`، و`assets/` |
 | مستوى العنصر (هوية، بطل، داعم، أجواء) ومصدره وأداته، والرسم المخصص بأجزاء في VectorCraft حتى EffectCraft، وعناصر الهوية المحفوظة، وما يُفعل حين لا يوجد عنصر | `docs/ASSET-LEVELS.md`، و`assets/identity/` |
+| تحريك أجزاء عنصر من داخله (ذراع، رأس، عقرب): التقسيم الإلزامي، AniCraft عبر MCP، تصدير تسلسل PNG شفاف، وقيد الحركة في السجل | `skills/core/anicraft-part-animation/SKILL.md`، و`docs/ASSET-LEVELS.md` §5.4 و§5.7 |
 | النص العربي المتحرك، العدّادات، الرسوم البيانية، القوالب، المستويات الشفافة، التجميع | `skills/core/remotion-arabic-motion/SKILL.md`، وللقواعد العامة `skills/tools/remotion-best-practices/SKILL.md` |
 | التركيب 2.5D: الكاميرا، العمق، الإضاءة، الانتقالات، التشطيب، التصدير | `skills/core/book-summary-25d-playbook/SKILL.md`، وللأوامر `skills/tools/effectcraft-motion/SKILL.md` |
 | نقل الأصول والمستويات بين الأدوات | `skills/core/effectcraft-handoff/SKILL.md` |

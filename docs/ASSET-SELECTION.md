@@ -14,7 +14,7 @@
 | `assets/image_candidates.py` | يقيس الصور والقصاصات المرشحة، ويرسمها بحجمها الفعلي على السطوح |
 | `assets/audio_candidates.py` | يقيس الموسيقى أو المؤثرات المرشحة، ويصنع صفحة استماع بعلوّ صوت متساوٍ |
 | `icons/build_icons.js` | يبني PNG لكل أيقونة في السجل |
-| `assets/vector_rig_check.py` | يفحص عنصرًا مرسومًا مخصصًا بأجزاء من VectorCraft قبل التحريك (`docs/ASSET-LEVELS.md` §5.3) |
+| `assets/vector_rig_check.py` | يفحص عنصرًا مرسومًا مخصصًا بأجزاء من VectorCraft قبل التحريك، ويرفض المحاور الشكلية، ويقسّمه لـAniCraft بـ`--split` (`docs/ASSET-LEVELS.md` §5.3 و§5.4.1) |
 
 مخرجات المعاينة تُحفظ خارج المستودع (أو في `icons/candidates/` المستثنى من Git).
 

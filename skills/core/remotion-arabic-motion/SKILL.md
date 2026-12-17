@@ -95,7 +95,10 @@ const v = interpolate(frame, [a, b], [82, 16], {extrapolateLeft: 'clamp', extrap
 
 ### 4.1 A rigged custom element (parts that move inside it)
 
-A custom element from VectorCraft arrives as `<name>.clean.svg` + `rig.json` (`docs/ASSET-LEVELS.md` §5).
+The first choice for moving parts inside a drawn element is AniCraft over MCP
+(`skills/core/anicraft-part-animation/SKILL.md`). This section is the fallback, path A in
+`docs/ASSET-LEVELS.md` §5.4.3, for when AniCraft cannot do the motion or the element is a diagram
+driven by data. A custom element from VectorCraft arrives as `<name>.clean.svg` + `rig.json` (`docs/ASSET-LEVELS.md` §5).
 Inline the SVG as JSX and, on each `<g id="part-...">`, set `transformBox: 'view-box'` and
 `transformOrigin` to the part's `pivot` from `rig.json` (viewBox units), then animate `rotate`/`scale`
 with the curves of §5. A part nested in another moves with it. Render it as a plane (§6) for EffectCraft.
