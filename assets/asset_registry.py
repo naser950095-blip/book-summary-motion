@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Look up and check the asset registry (assets/registry.jsonl).
+
+Method: docs/ASSET-SELECTION.md. Field reference: assets/README.md.
+Standard library only.
+
+  python3 assets/asset_registry.py lookup ساعة          # before any search: is it decided already?
+  python3 assets/asset_registry.py lookup "time,deadline"
+  python3 assets/asset_registry.py show icon.clock
+  python3 assets/asset_registry.py validate              # run after every edit of the registry
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+REG = Path(__file__).resolve().parent / "registry.jsonl"
+TYPES = {"icon", "photo", "drawn", "generated", "music", "sfx"}
+STATUSES = {"approved", "provisional", "legacy", "rejected"}
+LIBS = {"lucide", "tabler", "phosphor", "heroicons"}
+
+
+def load():
+    rows = []
+    for n, line in enumerate(REG.read_text(encoding="utf8").splitlines(), 1):
+        if line.strip() and not line.lstrip().startswith("//"):
+            try:
+                rows.append((n, json.loads(line)))
+            except json.JSONDecodeError as e:
+                sys.exit(f"line {n}: not valid JSON: {e}")
+    return rows
+
+
+def norm(s):
+    """Lower-case, strip Arabic diacritics and tatweel, unify alef/yaa/taa marbuta forms."""
+    s = re.sub(r"[\u064B-\u0652\u0640]", "", str(s).lower())
+    return s.translate(str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ى": "ي", "ة": "ه"}))
+
+
+def text_of(e):
+    parts = [e.get("id", ""), e.get("concept", ""), e.get("note", "")] + list(e.get("aliases", []))
+    c = e.get("chosen") or {}
+    parts += [c.get("name", ""), c.get("title", ""), c.get("kind", "")]
+    return norm(" ".join(map(str, parts)))
+
+
+def lookup(q):
+    terms = [norm(t.strip()) for t in re.split(r"[,،]", q) if t.strip()]
+    hits = [e for _, e in load() if any(t in text_of(e) for t in terms)]
+    if not hits:
+        print("not in the registry: search as docs/ASSET-SELECTION.md §3 says, then add an entry")
+    order = {"approved": 0, "provisional": 1, "legacy": 2, "rejected": 3}
+    for e in sorted(hits, key=lambda e: order.get(e.get("status"), 9)):
+        c = e.get("chosen") or {}
+        what = "/".join(str(c[k]) for k in ("source", "name") if c.get(k)) or c.get("title") or c.get("source_ref") or "-"
+        print(f"{e['id']:<28} {e.get('status', '?'):<11} {e.get('type', '?'):<9} {what:<34} {e.get('concept', '')}")
+        if e.get("status") == "rejected":
+            print(f"{'':<28} rejected because: {e.get('reason', '?')}")
+        elif e.get("status") == "legacy":
+            print(f"{'':<28} legacy: compare candidates before reusing (§7)")
+
+
+def show(i):
+    for _, e in load():
+        if e.get("id") == i:
+            print(json.dumps(e, ensure_ascii=False, indent=2))
+            return
+    sys.exit("no entry " + i)
+
+
+def problems(n, e, seen, kinds):
+    p = []
+    req = lambda cond, msg: None if cond else p.append(f"line {n} ({e.get('id', '?')}): {msg}")
+    t, s, c = e.get("type"), e.get("status"), e.get("chosen") or {}
+    req(e.get("id"), "missing id")
+    req(e.get("id") not in seen, "duplicate id")
+    req(t in TYPES, f"type must be one of {sorted(TYPES)}")
+    req(str(e.get("id", "")).startswith(f"{t}."), f"id must start with '{t}.'")
+    req(s in STATUSES, f"status must be one of {sorted(STATUSES)}")
+    req(e.get("concept"), "missing concept (Arabic, what the element must say)")
+    req(isinstance(e.get("aliases"), list) and e["aliases"], "aliases: list the words a later search would use")
+    req((e.get("decided") or {}).get("date"), "decided.date missing")
+    if s == "rejected":
+        req(e.get("reason"), "a rejected entry needs a reason, so nobody proposes it again")
+        return p
+    req(c, "chosen missing")
+    if s in ("approved", "provisional"):
+        req(len((e.get("searched") or {}).get("terms", [])) >= 3, "searched.terms: at least 3 search terms (§3)")
+        req(len(e.get("candidates", [])) >= 2, "candidates: record the compared candidates and why each lost (§6)")
+        req((e.get("decided") or {}).get("preview"), "decided.preview: which sheet or page the choice was made on (§4)")
+    if t == "icon":
+        req(c.get("source") in LIBS, f"chosen.source must be one of {sorted(LIBS)}")
+        req(c.get("name") and c.get("kind"), "chosen.name and chosen.kind needed (kind = PNG name)")
+        req(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(c.get("color", ""))), "chosen.color must be #RRGGBB")
+        req(c.get("kind") not in kinds, "chosen.kind already used by another icon entry")
+        kinds.add(c.get("kind"))
+    if t in ("photo", "drawn", "generated"):
+        req(c.get("source_ref"), "chosen.source_ref: link, drawing file or generator and prompt")
+        req(c.get("no_watermark_or_logo") is True, "chosen.no_watermark_or_logo must be true (docs/VISUAL-ASSETS.md §2)")
+    if t in ("music", "sfx"):
+        for k in ("title", "library", "url", "license"):
+            req(c.get(k), f"chosen.{k} missing (docs/SOUND.md §2)")
+        req(c.get("ai_generated") is False, "chosen.ai_generated must be false: AI audio is not allowed (docs/SOUND.md)")
+        req(c.get("license_proof"), "chosen.license_proof: where the written licence is kept (outside the repo)")
+        if c.get("attribution_required"):
+            req(c.get("attribution"), "attribution_required is true: copy the attribution text exactly")
+        if t == "music":
+            req(c.get("vocals") is False, "music must have no vocals or lyrics (docs/SOUND.md §2)")
+        if s == "approved":
+            req(e.get("listened_by"), "audio is approved only after a person listened: set listened_by (§4.3)")
+    return p
+
+
+def validate():
+    seen, kinds, issues, rows = set(), set(), [], load()
+    for n, e in rows:
+        issues += problems(n, e, seen, kinds)
+        seen.add(e.get("id"))
+    for i in issues:
+        print(i)
+    print(f"{len(rows)} entries, {len(issues)} problems")
+    sys.exit(1 if issues else 0)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) < 2 or sys.argv[1] not in ("lookup", "show", "validate"):
+        sys.exit(__doc__)
+    cmd = sys.argv[1]
+    if cmd == "validate":
+        validate()
+    elif len(sys.argv) < 3:
+        sys.exit(__doc__)
+    elif cmd == "lookup":
+        lookup(" ".join(sys.argv[2:]))
+    else:
+        show(sys.argv[2])

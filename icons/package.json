@@ -2,9 +2,10 @@
   "name": "book-summary-motion-icons",
   "version": "1.0.0",
   "private": true,
-  "description": "Renders SVG icons from Lucide, Tabler, Phosphor and Heroicons to tinted transparent PNGs for the Pillow, Remotion and EffectCraft pipeline (docs/PIPELINE.md). Selection policy: docs/VISUAL-ASSETS.md.",
+  "description": "Finds and compares icon candidates across Lucide, Tabler, Phosphor and Heroicons (find_icons.js) and renders the icons recorded in assets/registry.jsonl to tinted transparent PNGs (build_icons.js) for the Pillow, Remotion and EffectCraft pipeline (docs/PIPELINE.md). Method: docs/ASSET-SELECTION.md. Source policy: docs/VISUAL-ASSETS.md.",
   "scripts": {
-    "build": "node build_icons.js"
+    "build": "node build_icons.js",
+    "find": "node find_icons.js"
   },
   "keywords": [],
   "author": "",
