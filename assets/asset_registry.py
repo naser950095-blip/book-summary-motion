@@ -26,7 +26,7 @@ CARDS = REG.parent / "identity"
 CATEGORIES = {"characters", "objects", "scenes", "icons", "ornaments", "identity"}
 TOPICS = {"people", "business", "money", "health", "education", "nature", "technology", "emotions", "history", "books"}
 # A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.5)
-MOTION_STATUS = {"tested", "untested"}   # a motion recorded for reuse (docs/ASSET-LEVELS.md §5.6)
+MOTION_STATUS = {"tested", "untested"}   # a motion recorded for reuse (docs/ASSET-LEVELS.md §5.7)
 SECRET = re.compile(r"(?i)x-amz-(signature|credential|security-token)|[?&](sig|signature|token|access_token|"
                     r"api_key|key|secret|password)=|\bbearer\s+\S|authorization\s*:|\b(r2|cf|aws)_?(token|secret)")
 
@@ -172,7 +172,8 @@ def problems(n, e, seen, kinds):
 
 
 def motion_problems(n, e, c):
-    """Motions made in AniCraft and kept for reuse: data only, rebuilt from the approved SVG (§5.6)."""
+    """Motions made in AniCraft and kept for reuse (§5.7). A tested motion is an approved one: its
+    .anicraft file sits in R2 next to the element's version, and the keys stay here for search and rebuild."""
     p = []
     req = lambda cond, msg: None if cond else p.append(f"line {n} ({e.get('id', '?')}) motions: {msg}")
     ms = e["motions"]
@@ -198,9 +199,18 @@ def motion_problems(n, e, c):
         req(isinstance(m.get("loop"), bool), f"{nm}: loop true or false")
         req(str(m.get("ease", "")).strip(), f"{nm}: ease, the easing used between keys")
         req(m.get("status") in MOTION_STATUS, f"{nm}: status must be one of {sorted(MOTION_STATUS)}")
+        master = str(c.get("master") or "")
         if m.get("status") == "tested":
             req(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(m.get("tested", ""))),
                 f"{nm}: tested, the date the PNG sequence was checked in a real scene")
+            req(master, f"{nm}: an approved motion goes to R2 with its element, so the element needs chosen.master (§6)")
+            req(m.get("file") == f"{master}motions/{nm}.anicraft",
+                f"{nm}: file must be the R2 key {master or '<chosen.master>'}motions/{nm}.anicraft only: "
+                "no link, bucket or token (§5.6, §6.5)")
+            req(re.fullmatch(r"[0-9a-f]{64}", str(m.get("sha256", ""))),
+                f"{nm}: sha256 of the .anicraft file as uploaded (§5.7)")
+        else:
+            req(m.get("file") is None, f"{nm}: an untested motion stays in the scene folder, not in R2: leave file out")
         keys = m.get("keys")
         if not isinstance(keys, dict) or not keys:
             req(False, f"{nm}: keys, {{part: [[frame, degrees], ...]}}")

@@ -33,7 +33,7 @@
 | `used_in` | لا | `[{"book": "...", "scene": "1-2"}]` |
 | `reason` | للمرفوض | لماذا رُفض، حتى لا يُقترح مرة أخرى |
 | `listened_by` | للصوت approved | من استمع وفي أي يوم: الوكيل لا يسمع |
-| `motions` | لا، ولـ`drawn` فقط | الحركات المعتمدة للعنصر من AniCraft، بياناتٍ لا ملفات: الاسم والإطارات والمفاتيح لكل جزء والحالة (`docs/ASSET-LEVELS.md` §5.7). `validate` يفحصها |
+| `motions` | لا، ولـ`drawn` فقط | حركات العنصر من AniCraft: الاسم والإطارات والمفاتيح لكل جزء والحالة، وللمعتمدة `file` (مفتاح `.anicraft` في R2: `<chosen.master>motions/<name>.anicraft`) و`sha256` (`docs/ASSET-LEVELS.md` §5.7). `validate` يفحصها |
 | `note` | لا | أي شيء يحتاجه من يعيد القرار |
 
 ## `chosen` حسب النوع

@@ -125,25 +125,33 @@ All commands go through `anicraft_run_script`, one script per step, so a failure
 
 ## 7. Record a reusable motion
 
-AniCraft has no motion presets yet (planned as P-041 in its parity table), and the vector library in R2
-holds only `.vectorcraft`, the approved SVG and `SHA256SUMS.txt` (`docs/ASSET-LEVELS.md` §6.1).
-So a motion worth reusing is written **as data in the element's registry entry**, field `motions`
-(`assets/README.md`), and rebuilt from the approved SVG + split each time:
+AniCraft has no motion presets yet (planned as P-041 in its parity table). Rafat's decision (2026-12-17):
+an approved motion is a reusable vector asset like the element itself, so its `.anicraft` file goes to the
+R2 vector library next to the element's version, `<chosen.master>motions/<motion>.anicraft`
+(`docs/ASSET-LEVELS.md` §5.6 and §6.1). The registry entry holds the motion as data, field `motions`
+(`assets/README.md`), with the file's key and sha256:
 
 ```json
 "motions": [{"name": "wave-right", "tool": "anicraft", "anicraft_version": "<build used>", "fps": 30,
   "frames": 24, "loop": true, "ease": "<ease preset or curve name>",
   "keys": {"arm-right": [[0, 0], [12, -25], [24, 0]], "head": [[0, 0], [12, 6], [24, 0]]},
-  "status": "tested", "tested": "2026-12-17"}]
+  "status": "tested", "tested": "2026-12-17",
+  "file": "characters/people/drawn.hero/v1/motions/wave-right.anicraft", "sha256": "<sha256 of the uploaded file>"}]
 ```
 
 - `keys`: per part, `[frame, degrees]` or `[frame, degrees, scale]`, frames 0-based, around the part's pivot.
 - `status: tested` only after its PNG sequence sat in a real scene in EffectCraft; `untested` otherwise.
-- `asset_registry.py validate` checks names, parts against `chosen.parts`, 30 fps, rising frames, and that a
-  loop ends on the pose it starts on.
+- Approved = `status: tested`. Only then: upload the `.anicraft` to `file` through the protected R2 link
+  (`docs/ASSET-LEVELS.md` §6.5; the token arrives at run time and is never written anywhere), pull it back once
+  and compare sha256, then write `file` and `sha256`. An untested motion has no `file`.
+- An uploaded motion file is never overwritten: a changed motion gets a new name (`wave-right-2`) and entry.
+- `asset_registry.py validate` checks names, parts against `chosen.parts`, 30 fps, rising frames, that a
+  loop ends on the pose it starts on, and that a tested motion's `file` is exactly the R2 key with a sha256.
+- Reuse: pull the version and the motion file, compare both sha256, split, open the `.anicraft`, export.
+  If a newer AniCraft build cannot open it, rebuild from `keys` and save it under a new name.
 - An identity element lists the same motions in its card (§4 of `docs/templates/identity-card.md`).
-- The `.anicraft` project and the PNG sequence stay in the scene folder outside the repo, never in R2 and
-  never in the repo.
+- While a motion is being made, its `.anicraft` and the PNG sequence stay in the scene folder outside the repo.
+  The PNG sequence never goes to R2, and nothing of this goes into the repo.
 
 ## 8. Not tested yet: say so before relying on it
 
@@ -154,6 +162,9 @@ So a motion worth reusing is written **as data in the element's registry entry**
 - Gradients, clip paths and masks inside a part after import.
 - Straight vs premultiplied alpha in the PNG sequence, and the sequence inside EffectCraft over MCP.
 - `macro.save` for repeating a build script.
+- Whether a `.anicraft` file is self-contained or points to the split SVG files by local path, which decides
+  what must sit beside it after it is pulled from R2. Check before the first upload that it holds no local path
+  and no secret.
 
 If AniCraft fails on an element, the two earlier paths stay documented: Remotion turns the parts of the
 clean SVG (`docs/ASSET-LEVELS.md` §5.4, path A), or EffectCraft takes one PNG layer per part (path B).
