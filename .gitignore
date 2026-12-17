@@ -19,3 +19,6 @@ __pycache__/
 *.aac
 *.m4a
 *.flac
+
+# Icon preview sheets from icons/find_icons.js (regenerable)
+icons/candidates/

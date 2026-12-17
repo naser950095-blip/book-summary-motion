@@ -50,7 +50,8 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 - [ ] بطاقة المشهد (`docs/templates/scene-brief.md`) مكتملة.
 - [ ] كل سطر نصي مأخوذ من الاسكربت المعتمد، بلا تعديل غير مسجل.
 - [ ] المشهد يُفهم كاملًا والصوت مغلق.
-- [ ] أي موسيقى أو مؤثر مسجل في بطاقة المشهد مع مصدره ورخصته.
+- [ ] أي موسيقى أو مؤثر مسجل في بطاقة المشهد مع مصدره ورخصته، وقيده في السجل approved
+  (استمع إليه شخص، `listened_by`)، لا provisional (`docs/ASSET-SELECTION.md` §4.3).
 
 **النص العربي**
 - [ ] `features.check("raqm")` صحيح في بيئة Pillow.
@@ -65,7 +66,7 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 - [ ] التعتيم `#0A0514` بالشفافية الصحيحة للسطح.
 
 **الأيقونات والصور**
-- [ ] قائمة الفحص في `docs/VISUAL-ASSETS.md` §6 كاملة.
+- [ ] قائمة الفحص في `docs/VISUAL-ASSETS.md` §6 كاملة، وقائمة `docs/ASSET-SELECTION.md` §9.
 - [ ] الأيقونات ذات الاتجاه معكوسة لـRTL، والساعة و✓ والأرقام غير معكوسة.
 
 **البيان**
