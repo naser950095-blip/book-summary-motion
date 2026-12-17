@@ -22,6 +22,21 @@ VISUAL = {"icon", "photo", "drawn", "generated"}
 LEVELS = {"identity", "key", "supporting", "ambient"}  # docs/ASSET-LEVELS.md §1
 SCOPES = {"series", "book", "scene"}
 CARDS = REG.parent / "identity"
+# A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.1)
+SECRET = re.compile(r"(?i)x-amz-(signature|credential|security-token)|[?&](sig|signature|token|access_token|"
+                    r"api_key|key|secret|password)=|\bbearer\s+\S|authorization\s*:|\b(r2|cf|aws)_?(token|secret)")
+
+
+def strings(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for k, v in o.items():
+            yield from strings(k)
+            yield from strings(v)
+    elif isinstance(o, list):
+        for v in o:
+            yield from strings(v)
 
 
 def load():
@@ -82,6 +97,8 @@ def problems(n, e, seen, kinds):
     req(str(e.get("id", "")).startswith(f"{t}."), f"id must start with '{t}.'")
     req(s in STATUSES, f"status must be one of {sorted(STATUSES)}")
     req(e.get("concept"), "missing concept (Arabic, what the element must say)")
+    req(not any(SECRET.search(x) for x in strings(e)),
+        "looks like a token, a signed link or a secret: never write one into the repo (docs/ASSET-LEVELS.md §6.1)")
     req(isinstance(e.get("aliases"), list) and e["aliases"], "aliases: list the words a later search would use")
     req((e.get("decided") or {}).get("date"), "decided.date missing")
     if s == "rejected":
@@ -102,6 +119,10 @@ def problems(n, e, seen, kinds):
         if s in ("approved", "provisional"):
             for k in ("master", "version", "card"):
                 req(c.get(k), f"chosen.{k} missing: identity elements are reused from their saved file (§6)")
+            v, m = str(c.get("version", "")), str(c.get("master", ""))
+            req(re.fullmatch(r"v[1-9][0-9]*", v), "chosen.version must be v1, v2, ...")
+            req(m == f"identity/{e.get('id')}/{v}/",
+                f"chosen.master must be the R2 key identity/{e.get('id')}/{v}/ only: no link, bucket or token (§6.1)")
             card = str(c.get("card", ""))
             req(card == f"assets/identity/{e.get('id')}.md", f"chosen.card must be assets/identity/{e.get('id')}.md")
             req(not card or (CARDS.parent.parent / card).is_file(), f"identity card {card} not found")

@@ -72,6 +72,9 @@ When a custom element from VectorCraft must move its own parts inside the 2.5D s
 (`docs/ASSET-LEVELS.md` §5.4, path B). If the motion can be done in Remotion, path A is first:
 the element then arrives as an ordinary Remotion plane.
 
+Send these commands through the EffectCraft MCP server (`command_run`, or `command_batch` for the
+whole rig). The CLI is only for long renders on Colab (`docs/ASSET-LEVELS.md` §5.0).
+
 1. Import every `parts/<name>.png` as above (straight alpha). They share one canvas, so no offsets.
 2. Per part: `layer.setTransform {layers, prop: "anchor", value: pivot_px}`, with `pivot_px` from `rig.json`.
 3. Position: the root part at element place + `pivot_px`; each child at its own `pivot_px`.

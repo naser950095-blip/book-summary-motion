@@ -41,7 +41,7 @@
 | `icon` | `kind` (اسم ملف PNG، فريد بين الأيقونات)، `source` (`lucide`/`tabler`/`phosphor`/`heroicons`)، `name`، `color` (`#RRGGBB`)، `stroke` (القيمة التي ظهرت في ورقة المعاينة، أو `null` لقيمة المكتبة)، `license` |
 | `photo`، `drawn`، `generated` | `source_ref` (الرابط، أو ملف الرسم، أو المولّد ونص الطلب)، `license`، `author` إن وُجد، `no_watermark_or_logo: true` |
 | `drawn` من VectorCraft | فوق ما سبق: `rig` (`rig.json` في مجلد الإصدار) و`sha256` (بصمة SVG المصدَّر من `rig.json`). وإن بدأ من أيقونة مكتبة: `based_on` (`tabler:scale`) ورخصتها في `license` |
-| أي عنصر `identity` | فوق ما سبق: `master` (مجلد الإصدار خارج المستودع، `series-library/identity/<id>/v<N>/`)، و`version` (`v1`)، و`card` (`assets/identity/<id>.md`، ويجب أن يوجد) |
+| أي عنصر `identity` | فوق ما سبق: `master` (مفتاح مجلد الإصدار في R2 كما هو، `identity/<id>/v<N>/`، ويطابق `version`؛ لا رابط ولا رمز ولا رابط موقّع، `docs/ASSET-LEVELS.md` §6.1)، و`version` (`v1`)، و`card` (`assets/identity/<id>.md`، ويجب أن يوجد) |
 | `music`، `sfx` | `title`، `library`، `url`، `license`، `license_proof` (أين حُفظ إثبات الرخصة خارج المستودع)، `ai_generated: false`، `attribution_required` و`attribution` (النص كما هو)، ولـ`music`: `vocals: false` |
 
 ## أمثلة
@@ -61,5 +61,5 @@
 مثال عنصر هوية مرسوم بأجزاء (للتوضيح فقط):
 
 ```json
-{"id": "drawn.hero-scale", "type": "drawn", "status": "approved", "level": "identity", "scope": "book", "concept": "الموازنة بين القيم", "aliases": ["ميزان", "scale", "balance"], "chosen": {"source_ref": "VectorCraft، من الصفر", "license": "own", "no_watermark_or_logo": true, "master": "series-library/identity/drawn.hero-scale/v1/", "version": "v1", "rig": "rig.json", "sha256": "<64 حرفًا من rig.json>", "card": "assets/identity/drawn.hero-scale.md"}, "searched": {"terms": ["scale", "balance", "justice", "ميزان"], "sources": ["lucide", "tabler", "phosphor", "heroicons"], "empty": []}, "candidates": [{"ref": "tabler:scale", "why_not": "العاتق والكفتان شكل واحد: لا يميل من داخله"}, {"ref": "lucide:scale", "why_not": "مثله، وأرفع من خط السلسلة عند 900px"}], "decided": {"date": "...", "by": "rafat", "preview": "rig-sheet.png في مجلد الإصدار"}, "used_in": [{"book": "...", "scene": "2-1"}]}
+{"id": "drawn.hero-scale", "type": "drawn", "status": "approved", "level": "identity", "scope": "book", "concept": "الموازنة بين القيم", "aliases": ["ميزان", "scale", "balance"], "chosen": {"source_ref": "VectorCraft، من الصفر", "license": "own", "no_watermark_or_logo": true, "master": "identity/drawn.hero-scale/v1/", "version": "v1", "rig": "rig.json", "sha256": "<64 حرفًا من rig.json>", "card": "assets/identity/drawn.hero-scale.md"}, "searched": {"terms": ["scale", "balance", "justice", "ميزان"], "sources": ["lucide", "tabler", "phosphor", "heroicons"], "empty": []}, "candidates": [{"ref": "tabler:scale", "why_not": "العاتق والكفتان شكل واحد: لا يميل من داخله"}, {"ref": "lucide:scale", "why_not": "مثله، وأرفع من خط السلسلة عند 900px"}], "decided": {"date": "...", "by": "rafat", "preview": "rig-sheet.png في مجلد الإصدار"}, "used_in": [{"book": "...", "scene": "2-1"}]}
 ```
