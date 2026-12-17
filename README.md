@@ -52,6 +52,7 @@ icons/
   find_icons.js                   البحث في المكتبات الأربع معًا وورقة معاينة للمرشحات
   lib.js                          دوال مشتركة بين السكربتين
   package.json                    اعتماديات npm (lucide-static وTabler وPhosphor وHeroicons وresvg)
+  package-lock.json               ملف القفل: الإصدارات المثبّتة نفسها لكل تثبيت
   *-LICENSE.txt                   رخص مكتبات الأيقونات
 ```
 
