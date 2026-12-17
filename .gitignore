@@ -22,3 +22,7 @@ __pycache__/
 
 # Icon preview sheets from icons/find_icons.js (regenerable)
 icons/candidates/
+
+# Secrets never enter the repo (docs/ASSET-LEVELS.md §6.1)
+.env
+.env.*

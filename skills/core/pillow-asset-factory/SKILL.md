@@ -98,6 +98,9 @@ tinted = Image.new("RGBA", icon.size, "#F6C927"); tinted.putalpha(alpha)
 Only when no library icon fits the topic: a real photo, drawing or generated image with a
 transparent background and no watermark or logo (`docs/VISUAL-ASSETS.md`). Compare those candidates
 with `assets/image_candidates.py` (resolution against size × scale, true cut-out, edge halo).
+A drawing whose parts must move inside it (an identity or key element) is not made here: it is drawn in
+VectorCraft and checked with `assets/vector_rig_check.py` (`docs/ASSET-LEVELS.md` §5). Ambient texture
+(grain, scribbles, grids) is made here procedurally, with no library search (`docs/ASSET-LEVELS.md` §2).
 
 ## 6. Cut-outs: photos and drawings
 

@@ -30,7 +30,7 @@
 | `skills/core/pillow-asset-factory/SKILL.md` | Pillow | قبل صنع خلفية أو بطاقة أو أيقونة أو صورة مقصوصة أو نص عربي داخل صورة، وقبل كتابة بيان الطبقات | كُتبت من تجربة فعلية على Pillow 13.0.0 مع libraqm 0.11.0 |
 | `skills/core/remotion-arabic-motion/SKILL.md` | Remotion | قبل أي نص عربي متحرك أو رقم أو عدّاد أو قالب متكرر، وقبل تصدير مستوى لـEffectCraft أو تجميع الفيديو | كُتبت من تجربة فعلية على Remotion 4.0.550 مع Chromium 158 |
 | `skills/core/book-summary-25d-playbook/SKILL.md` | EffectCraft | قبل تركيب أي مشهد في 2.5D: الكاميرا والعمق والإضاءة والتشطيب والتصدير | مكتوبة من بناء المشهد الأول على 0.26.0 |
-| `skills/core/effectcraft-handoff/SKILL.md` | الثلاث | عند كل انتقال بين الأدوات: إدخال أصول Pillow ومستويات Remotion إلى EffectCraft، ومزامنة الإطارات والألفا والعمق مع بيان الطبقات | **يحتاج تجربة فعلية** على 0.26.0 |
+| `skills/core/effectcraft-handoff/SKILL.md` | الثلاث | عند كل انتقال بين الأدوات: إدخال أصول Pillow ومستويات Remotion إلى EffectCraft، ومزامنة الإطارات والألفا والعمق مع بيان الطبقات، وأجزاء الرسم المخصص من VectorCraft (§3.1) | **يحتاج تجربة فعلية** على 0.26.0 |
 | `skills/core/pillow-frame-qa/SKILL.md` | Pillow | في كل جولة على إطارات المسودة، وقبل أي تصدير نهائي | كُتبت من تجربة فعلية على Pillow 13.0.0 مع libraqm 0.11.0 |
 
 ## 3. مراجع الأدوات: `skills/tools/`
@@ -54,6 +54,10 @@
 - النص العربي لا يُكتب بطبقات نص EffectCraft حتى ينجح اختبار التشكيل داخله (`docs/ARABIC-TYPOGRAPHY.md` §10).
   يدخل EffectCraft مستويات شفافة من Remotion، أو صورًا من Pillow للنص الثابت داخل صورة.
 - EffectCraft يصدّر الصورة بلا صوت (`--audio off`)؛ الموسيقى والمؤثرات تُمزج عند التجميع (`docs/SOUND.md`).
+
+- مهارة `vectorcraft-illustration` التي يذكرها `skills/tools/effectcraft-motion/SKILL.md` ليست في المستودع.
+  الرسم المخصص بأجزاء قابلة للتحريك واتفاقية تسميته وتصديره وفحصه في `docs/ASSET-LEVELS.md` §5،
+  وأوامر VectorCraft من وثائقه نفسها (`vectorcraft-cli commands`).
 
 ### ملاحظات Remotion وPillow
 
