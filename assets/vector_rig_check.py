@@ -19,6 +19,7 @@ cairosvg and Pillow. The SVG and every output stay outside the repository.
 Convention (VectorCraft layer and object names; exported with SVG option objectIds: layerNames):
   part-<name>   a group that moves as one piece; a part nested in a part is its child
   pivot-<name>  a small circle inside part-<name>; its centre is the part's rotation and scale point
+                (or object data {pivot: "x,y"} on the part group, exported as data-pivot, in SVG units)
   names: lower-case a-z, digits and hyphens, starting with a letter
 
 Writes to --out: report.txt, rig.json (pivots, parents, order, sizes), <name>.clean.svg (pivots
@@ -325,6 +326,10 @@ def check(svg_path, a):
     parts, pivots = {}, {}
     for el, m, st, part, anc in nodes:
         i = el.get("id") or ""
+        dn = el.get("data-name") or ""
+        if not i.startswith(("part-", "pivot-")) and re.match(r"(?i)\s*(part|pivot)\b", dn or i):
+            gate(f"{dn or i!r} looks like a part or pivot but exports as id {i!r}: VectorCraft turns spaces and "
+                 "other characters into '_' and keeps capitals. Rename it in lower case with hyphens only")
         if i.startswith("part-"):
             if not re.fullmatch(r"part-" + NAME, i):
                 gate(f"bad part name {i!r}: lower-case a-z, digits, hyphens, starting with a letter")
@@ -352,15 +357,30 @@ def check(svg_path, a):
     rig_parts = []
     order = [el for el, *_ in nodes]
     for name, p in parts.items():
-        if name not in pivots:
+        dp = p["el"].get("data-pivot")  # VectorCraft object data {pivot: "x,y"} exports as data-pivot
+        dpv = None
+        if dp is not None:
+            v = nums(dp)
+            if len(v) != 2:
+                gate(f"part-{name} data-pivot {dp!r} must be two numbers 'x,y' in the exported SVG's units")
+                continue
+            dpv = apply(p["m"], (float(v[0]), float(v[1])))
+        if name not in pivots and dpv is None:
             gate(f"part-{name} has no pivot-{name}: draw a small circle at the joint and name it pivot-{name}")
             continue
-        pel, pm, _ = pivots[name]
-        b = box([apply(pm, q) for q in shape_points(pel)])
-        if b is None:
-            gate(f"pivot-{name} is not a shape VectorCraft exports with geometry (use a small circle)")
-            continue
-        pv = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+        if name in pivots:
+            pel, pm, _ = pivots[name]
+            b = box([apply(pm, q) for q in shape_points(pel)])
+            if b is None:
+                gate(f"pivot-{name} is not a shape VectorCraft exports with geometry (use a small circle)")
+                continue
+            pv = ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2)
+            if dpv and math.hypot(pv[0] - dpv[0], pv[1] - dpv[1]) > 1:
+                gate(f"part-{name}: pivot-{name} circle at {pv[0]:g},{pv[1]:g} and data-pivot at "
+                     f"{dpv[0]:g},{dpv[1]:g} disagree: keep one, or move one onto the other")
+                continue
+        else:
+            pv = dpv
         own, allp = [], []
         for el, m, st, part, anc in nodes:
             if tag(el) not in SHAPES or (el.get("id") or "").startswith("pivot-"):
