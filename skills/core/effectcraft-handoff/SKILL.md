@@ -23,7 +23,8 @@ verified in this file once it runs on 0.26.0.
 |---|---|---|
 | Pillow | backgrounds, cards, icons, cut-outs, Arabic baked into images | PNG, RGBA, straight alpha, trimmed (`skills/core/pillow-asset-factory/SKILL.md`) |
 | Remotion | animated Arabic text, meters, counters, charts, template blocks | PNG sequence `planes/<id>/element-0000.png …` (first choice) or ProRes 4444 `.mov` (`skills/core/remotion-arabic-motion/SKILL.md` §6) |
-| VectorCraft (custom element) | parts of a rigged element, or one Remotion plane of it | `parts/<name>.png` on one shared canvas + `rig.json` from `assets/vector_rig_check.py` (`docs/ASSET-LEVELS.md` §5) |
+| AniCraft (custom element, first choice) | a part-animated element, finished as one plane | transparent PNG sequence `planes/<registry-id>-<motion>/element-0000.png …`, imported like a Remotion sequence (`skills/core/anicraft-part-animation/SKILL.md` §6) |
+| VectorCraft (custom element, fallback) | parts of a rigged element, or one Remotion plane of it | `parts/<name>.png` on one shared canvas + `rig.json` from `assets/vector_rig_check.py` (`docs/ASSET-LEVELS.md` §5.4.3) |
 | Manifest | centre, scale, z, in/out, `tool`, `source` per layer | `manifest.json` (`docs/templates/layer-manifest.example.json`) |
 
 ## 2. Import
@@ -68,9 +69,10 @@ Build a whole scene this way from one `run --commands scene.json` file generated
 
 ### 3.1 A rigged custom element (parts that move inside it)
 
-When a custom element from VectorCraft must move its own parts inside the 2.5D space
-(`docs/ASSET-LEVELS.md` §5.4, path B). If the motion can be done in Remotion, path A is first:
-the element then arrives as an ordinary Remotion plane.
+The first choice for a custom element whose parts move is AniCraft (`skills/core/anicraft-part-animation/SKILL.md`):
+the element then arrives as an ordinary transparent PNG sequence and needs nothing below. This section is
+the fallback, path B in `docs/ASSET-LEVELS.md` §5.4.3: use it only when AniCraft cannot do the motion, or
+when a part must move in depth with the 3D camera (its own z, light or shadow per part).
 
 Send these commands through the EffectCraft MCP server (`command_run`, or `command_batch` for the
 whole rig). The CLI is only for long renders on Colab (`docs/ASSET-LEVELS.md` §5.0).
@@ -127,3 +129,4 @@ plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`docs/AR
 - [ ] Render time of a mixed scene at 720p draft and 1080p final.
 - [ ] A rigged element (§3.1): parts stay in place at rest after `setParent`, and a child follows its parent's rotation.
 - [ ] A VectorCraft SVG or `.ai` imported directly as a composition: are its `part-*` groups separate layers?
+- [ ] An AniCraft PNG sequence (`background: false`) imports with clean edges: straight or premultiplied alpha.

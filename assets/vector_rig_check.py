@@ -7,7 +7,8 @@ cairosvg and Pillow. The SVG and every output stay outside the repository.
 
   python3 assets/vector_rig_check.py element.svg --id drawn.hero-scale --size 640 \
       --min-size 180 --angle 15 --out /outside/the/repo/hero-scale [--sheet] [--parts] \
-      [--extra-colors "#C9A27A,#8C6A4F"]
+      [--extra-colors "#C9A27A,#8C6A4F"] [--split] \
+      [--shared-pivot "hand-hour,hand-minute"] [--outside-pivot "pendulum"]
 
   --size          largest on-screen width in px at 1080p, camera push-in included
   --min-size      smallest on-screen width in px (thin strokes are checked here)
@@ -15,6 +16,18 @@ cairosvg and Pillow. The SVG and every output stay outside the repository.
   --extra-colors  colours the element's identity card declares besides docs/DESIGN-SYSTEM.md §1
   --sheet         pose sheet PNG: rest pose, then every part at -angle and +angle (needs cairosvg)
   --parts         one PNG per part on the full element canvas, for EffectCraft layers (needs cairosvg)
+  --split         the mandatory split before AniCraft: anicraft/<part>.svg, one clean SVG per part (its own
+                  shapes only, no pivot circles, on the full element canvas) and anicraft/split.json
+                  (layer order, parents, pivots in stage px). Written only when every gate passes
+  --shared-pivot  parts that truly turn around one joint (clock hands): comma-separated, groups split by ';'.
+                  Declare each in the identity card; without it two pivots at one point fail
+  --outside-pivot parts whose pivot is truly off the part (a pendulum, an orbit): comma-separated.
+                  Declare each in the identity card; without it a pivot off its part fails
+
+Anatomical pivots (gates, docs/ASSET-LEVELS.md §5.3): a pivot sits at the part's own joint, so it fails when
+  - two pivots share one position (a cosmetic pivot copied to every part),
+  - it lies outside its part's own shapes (children not counted), or
+  - a child part's pivot lies off its parent's own shapes (a joint is where the child meets its parent).
 
 Convention (VectorCraft layer and object names; exported with SVG option objectIds: layerNames):
   part-<name>   a group that moves as one piece; a part nested in a part is its child
@@ -271,6 +284,65 @@ def walk(svg):
     return out
 
 
+def near_box(p, b, margin):
+    return b[0] - margin <= p[0] <= b[2] + margin and b[1] - margin <= p[1] <= b[3] + margin
+
+
+def name_list(s):
+    return {x.strip().removeprefix("part-") for x in (s or "").replace(";", ",").split(",") if x.strip()}
+
+
+def pivot_gates(parts, vw, vh, a, gate, warn, report):
+    """Reject cosmetic pivots: shared positions, pivots off their part, child joints off their parent."""
+    by = {p["name"]: p for p in parts}
+    outside_ok = name_list(a.outside_pivot)
+    groups = [name_list(g) for g in (a.shared_pivot or "").split(";") if g.strip()]
+    for n in outside_ok | set().union(*groups) if groups else outside_ok:
+        if n not in by:
+            gate(f"--shared-pivot/--outside-pivot name {n!r} is not a part in this file")
+    tol = 0.015 * max(vw, vh)   # closer than 1.5% of the canvas counts as the same point
+    names = list(by)
+    for i, n1 in enumerate(names):
+        for n2 in names[i + 1:]:
+            p1, p2 = by[n1]["pivot"], by[n2]["pivot"]
+            if math.hypot(p1[0] - p2[0], p1[1] - p2[1]) < tol:
+                if any(n1 in g and n2 in g for g in groups):
+                    report.append(f"note  part-{n1} and part-{n2} share one pivot on purpose (--shared-pivot)")
+                else:
+                    gate(f"pivot-{n1} and pivot-{n2} sit at the same point ({p1[0]:g},{p1[1]:g}): a cosmetic pivot. "
+                         "Put each at its own joint (shoulder, neck, hinge). If they truly turn around one joint, "
+                         "like clock hands, declare it in the identity card and pass --shared-pivot")
+    for n, p in by.items():
+        x, y = p["pivot"]
+        ob = p["own_bbox"]
+        w, h = ob[2] - ob[0], ob[3] - ob[1]
+        margin = max(0.12 * math.hypot(w, h), 0.01 * max(vw, vh))
+        if n in outside_ok:
+            report.append(f"note  pivot-{n} may sit off its part (--outside-pivot)")
+            continue
+        if not near_box((x, y), ob, margin):
+            gate(f"pivot-{n} at {x:g},{y:g} is outside part-{n}'s own shapes: a cosmetic pivot. Put it at the joint "
+                 "where the part is attached. If the part truly turns around a point off itself (a pendulum, "
+                 "an orbit), declare it in the identity card and pass --outside-pivot")
+            continue
+        par = by.get(p["parent"]) if p["parent"] else None
+        if par:
+            pb = par["own_bbox"]
+            pm = max(0.12 * math.hypot(pb[2] - pb[0], pb[3] - pb[1]), 0.01 * max(vw, vh))
+            if not near_box((x, y), pb, pm):
+                gate(f"pivot-{n} at {x:g},{y:g} is off its parent part-{p['parent']}: a joint is where the child "
+                     "meets its parent, so the child would swing loose. Move the pivot to the joint, or un-nest "
+                     "the part if it does not hang from that parent")
+                continue
+        long_, short = max(w, h), min(w, h)
+        if short > 0 and long_ / short >= 2:
+            cx, cy = (ob[0] + ob[2]) / 2, (ob[1] + ob[3]) / 2
+            along = abs(x - cx) if w >= h else abs(y - cy)
+            if along < 0.15 * long_:
+                warn(f"pivot-{n} sits in the middle of a long part: limbs, hands and levers turn at one end. "
+                     "Keep it only for a propeller, a needle or a seesaw")
+
+
 def check(svg_path, a):
     report, gates, warns = [], [], []
     gate = lambda msg: gates.append(msg)
@@ -396,10 +468,7 @@ def check(svg_path, a):
         if pb is None:
             gate(f"part-{name} draws nothing")
             continue
-        diag = math.hypot(pb[2] - pb[0], pb[3] - pb[1])
-        far = math.hypot(pv[0] - (pb[0] + pb[2]) / 2, pv[1] - (pb[1] + pb[3]) / 2)
-        if far > 0.75 * diag:
-            warn(f"pivot-{name} is far outside part-{name}: right for a pendulum or an orbit, wrong otherwise")
+        ob = box(own) or pb   # the part's own shapes; a pure container part falls back to everything in it
         room = []
         for ang in (-a.angle, a.angle):
             rb = box([rotate_about(q, pv, ang) for q in allp])
@@ -414,9 +483,16 @@ def check(svg_path, a):
             "pivot_px": [round((pv[0] - vx) * px, 1), round((pv[1] - vy) * px, 1)],
             "pivot_frac": [round((pv[0] - vx) / vw, 4), round((pv[1] - vy) / vh, 4)],
             "bbox": [round(v, 3) for v in pb],
+            "own_bbox": [round(v, 3) for v in ob],
+            "first_shape": min((order.index(el) for el, m, st, part, anc in nodes
+                                if part == name and tag(el) in SHAPES and not (el.get("id") or "").startswith("pivot-")),
+                               default=order.index(p["el"])),
         })
         if p["depth"] > 3:
             warn(f"part-{name} is nested {p['depth'] + 1} parts deep: keep chains short (body > arm > forearm > hand)")
+
+    notes = []
+    pivot_gates(rig_parts, vw, vh, a, gate, warn, notes)
 
     # colours and strokes
     palette = design_palette() | {c.strip().upper() for c in (a.extra_colors or "").split(",") if c.strip()}
@@ -505,6 +581,8 @@ def check(svg_path, a):
         "parts": sorted(rig_parts, key=lambda r: r["order"]),
         "colours": sorted(used),
         "stroke_widths": sorted(set(widths)),
+        "pivot_exceptions": {"shared": [sorted(name_list(g)) for g in (a.shared_pivot or "").split(";") if g.strip()],
+                             "outside": sorted(name_list(a.outside_pivot))},
         "gates_failed": gates,
         "warnings": warns,
         "how_to_use": {
@@ -518,6 +596,7 @@ def check(svg_path, a):
     for r in rig["parts"]:
         report.append(f"  part-{r['name']:<18} parent {r['parent'] or '-':<12} pivot {r['pivot']}  px {r['pivot_px']}")
     report.append(f"colours {', '.join(rig['colours']) or '-'}   strokes {rig['stroke_widths'] or '-'}")
+    report += notes
     for g in gates:
         report.append("GATE  " + g)
     for w in warns:
@@ -627,6 +706,70 @@ def parts_png(root, rig, out):
         render(posed(root, rig, only=p["name"]), rig["size_px"]).save(out / "parts" / f"{p['name']}.png")
 
 
+def split(root, rig, out):
+    """The mandatory split before AniCraft (docs/ASSET-LEVELS.md §5.4): one clean SVG per part, own shapes only."""
+    d = out / "anicraft"
+    d.mkdir(exist_ok=True)
+    vb = rig["viewBox"]
+    px = rig["px_per_unit"]
+    names = {p["name"] for p in rig["parts"]}
+
+    def keep_only(target):
+        r = clean(root)
+
+        def rec(el, cur):
+            for ch in list(el):
+                mm = re.fullmatch(r"part-(" + NAME + ")", ch.get("id") or "")
+                c = mm.group(1) if mm else cur
+                if tag(ch) in SHAPES and c != target:
+                    el.remove(ch)
+                    continue
+                if tag(ch) not in ("defs", "clipPath", "mask", "linearGradient", "radialGradient"):
+                    rec(ch, c)
+
+        rec(r, None)
+
+        def prune(el):   # drop groups left empty, so AniCraft gets no hollow layers or symbols
+            for ch in list(el):
+                prune(ch)
+                if tag(ch) == "g" and len(ch) == 0:
+                    el.remove(ch)
+
+        prune(r)
+        return r
+
+    def stage(pt):
+        return [round((pt[0] - vb[0]) * px, 1), round((pt[1] - vb[1]) * px, 1)]
+
+    layers = []
+    for p in sorted(rig["parts"], key=lambda p: p["first_shape"]):   # bottom to top, as drawn
+        ET.ElementTree(keep_only(p["name"])).write(d / f"{p['name']}.svg", encoding="utf-8", xml_declaration=True)
+        ob = p["own_bbox"]
+        layers.append({
+            "part": p["name"], "file": f"{p['name']}.svg", "layer": f"part-{p['name']}", "symbol": f"part-{p['name']}",
+            "parent": p["parent"], "pivot_px": p["pivot_px"], "pivot": p["pivot"],
+            "own_bbox_px": stage(ob[:2]) + stage(ob[2:]),
+            "own_center_px": stage(((ob[0] + ob[2]) / 2, (ob[1] + ob[3]) / 2)),
+        })
+    static = keep_only(None)
+    has_static = any(tag(el) in SHAPES for el in static.iter())
+    if has_static:
+        ET.ElementTree(static).write(d / "static.svg", encoding="utf-8", xml_declaration=True)
+    manifest = {
+        "element": rig["element"], "source_sha256": rig["sha256"],
+        "stage": {"width": round(vb[2] * px), "height": round(vb[3] * px), "fps": 30, "background": "transparent"},
+        "layers_bottom_to_top": layers,
+        "static": "static.svg" if has_static else None,
+        "parts_known": sorted(names),
+        "how": "docs/ASSET-LEVELS.md §5.4 and skills/core/anicraft-part-animation/SKILL.md. Every file is the full "
+               "element canvas: one part, no pivot circles. Import each as its own symbol on its own layer, set the "
+               "transformation point to pivot_px, parent the layers as listed, then check placement with "
+               "anicraft_render before animating",
+    }
+    (d / "split.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf8")
+    return d
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("svg")
@@ -638,6 +781,9 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--sheet", action="store_true")
     ap.add_argument("--parts", action="store_true")
+    ap.add_argument("--split", action="store_true")
+    ap.add_argument("--shared-pivot", default="")
+    ap.add_argument("--outside-pivot", default="")
     a = ap.parse_args()
     a.min_size = a.min_size or a.size
     out = Path(a.out)
@@ -659,6 +805,11 @@ def main():
                 parts_png(root, rig, out)
         except ImportError:
             report.append("note  --sheet/--parts need cairosvg and Pillow: pip install cairosvg pillow")
+    if a.split:
+        if rig["gates_failed"]:
+            report.append("note  --split skipped: a failed gate means the parts are not ready for AniCraft")
+        elif rig["parts"]:
+            report.append(f"split for AniCraft: {split(root, rig, out)}")
     print("\n".join(report))
     print(f"written to {out}")
     sys.exit(1 if rig["gates_failed"] else 0)

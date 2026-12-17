@@ -26,6 +26,7 @@ CARDS = REG.parent / "identity"
 CATEGORIES = {"characters", "objects", "scenes", "icons", "ornaments", "identity"}
 TOPICS = {"people", "business", "money", "health", "education", "nature", "technology", "emotions", "history", "books"}
 # A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.5)
+MOTION_STATUS = {"tested", "untested"}   # a motion recorded for reuse (docs/ASSET-LEVELS.md §5.7)
 SECRET = re.compile(r"(?i)x-amz-(signature|credential|security-token)|[?&](sig|signature|token|access_token|"
                     r"api_key|key|secret|password)=|\bbearer\s+\S|authorization\s*:|\b(r2|cf|aws)_?(token|secret)")
 
@@ -145,6 +146,8 @@ def problems(n, e, seen, kinds):
         cols = c.get("colors")
         req(isinstance(cols, list) and cols and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(x)) for x in cols),
             "chosen.colors: the #RRGGBB colours in the element (§6.3)")
+    if e.get("motions") is not None:
+        p += motion_problems(n, e, c)
     if t == "icon":
         req(c.get("source") in LIBS, f"chosen.source must be one of {sorted(LIBS)}")
         req(c.get("name") and c.get("kind"), "chosen.name and chosen.kind needed (kind = PNG name)")
@@ -165,6 +168,65 @@ def problems(n, e, seen, kinds):
             req(c.get("vocals") is False, "music must have no vocals or lyrics (docs/SOUND.md §2)")
         if s == "approved":
             req(e.get("listened_by"), "audio is approved only after a person listened: set listened_by (§4.3)")
+    return p
+
+
+def motion_problems(n, e, c):
+    """Motions made in AniCraft and kept for reuse (§5.7). A tested motion is an approved one: its
+    .anicraft file sits in R2 next to the element's version, and the keys stay here for search and rebuild."""
+    p = []
+    req = lambda cond, msg: None if cond else p.append(f"line {n} ({e.get('id', '?')}) motions: {msg}")
+    ms = e["motions"]
+    parts = c.get("parts") or []
+    req(e.get("type") == "drawn", "only a drawn element with parts has motions")
+    if not isinstance(ms, list) or not ms:
+        req(False, "a list of motions, or leave the field out")
+        return p
+    names = set()
+    for m in ms:
+        if not isinstance(m, dict):
+            req(False, "each motion is an object")
+            continue
+        nm = str(m.get("name", ""))
+        req(re.fullmatch(r"[a-z][a-z0-9]*(?:-[a-z0-9]+)*", nm), f"name {nm!r}: lower-case words joined by hyphens")
+        req(nm not in names, f"duplicate motion {nm!r}")
+        names.add(nm)
+        req(m.get("tool") == "anicraft", f"{nm}: tool must be anicraft")
+        req(str(m.get("anicraft_version", "")).strip(), f"{nm}: anicraft_version (the AniCraft build it was made in)")
+        req(m.get("fps") == 30, f"{nm}: fps must be 30 (docs/PIPELINE.md §5)")
+        fr = m.get("frames")
+        req(isinstance(fr, int) and fr > 0, f"{nm}: frames, a whole number above 0")
+        req(isinstance(m.get("loop"), bool), f"{nm}: loop true or false")
+        req(str(m.get("ease", "")).strip(), f"{nm}: ease, the easing used between keys")
+        req(m.get("status") in MOTION_STATUS, f"{nm}: status must be one of {sorted(MOTION_STATUS)}")
+        master = str(c.get("master") or "")
+        if m.get("status") == "tested":
+            req(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(m.get("tested", ""))),
+                f"{nm}: tested, the date the PNG sequence was checked in a real scene")
+            req(master, f"{nm}: an approved motion goes to R2 with its element, so the element needs chosen.master (§6)")
+            req(m.get("file") == f"{master}motions/{nm}.anicraft",
+                f"{nm}: file must be the R2 key {master or '<chosen.master>'}motions/{nm}.anicraft only: "
+                "no link, bucket or token (§5.6, §6.5)")
+            req(re.fullmatch(r"[0-9a-f]{64}", str(m.get("sha256", ""))),
+                f"{nm}: sha256 of the .anicraft file as uploaded (§5.7)")
+        else:
+            req(m.get("file") is None, f"{nm}: an untested motion stays in the scene folder, not in R2: leave file out")
+        keys = m.get("keys")
+        if not isinstance(keys, dict) or not keys:
+            req(False, f"{nm}: keys, {{part: [[frame, degrees], ...]}}")
+            continue
+        for part, ks in keys.items():
+            req(part in parts, f"{nm}: {part!r} is not in chosen.parts")
+            ok = isinstance(ks, list) and len(ks) >= 2 and all(
+                isinstance(k, list) and len(k) in (2, 3) and all(isinstance(v, (int, float)) for v in k) for k in ks)
+            req(ok, f"{nm}.{part}: at least two keys [frame, degrees] or [frame, degrees, scale]")
+            if ok and isinstance(fr, int):
+                f = [k[0] for k in ks]
+                req(f == sorted(f) and len(set(f)) == len(f) and f[0] >= 0 and f[-1] <= fr,
+                    f"{nm}.{part}: key frames rising, 0-based, none past frames ({fr})")
+                if m.get("loop"):
+                    pose = lambda k: (k[1], k[2] if len(k) == 3 else 1)   # scale 1 when left out
+                    req(pose(ks[0]) == pose(ks[-1]), f"{nm}.{part}: a loop ends on the pose it starts on")
     return p
 
 
