@@ -727,6 +727,7 @@ Remotion يقرأ منه قيم تركيباته، وEffectCraft يُبنى من
 حقول إضافية للنص: `text`، `font_file`، `font_size`، `words`، `hold_sec`.
 حقول إضافية للأيقونات: `icon_source`، `icon_name`، `license`.
 وللصور والرسوم والصور المولّدة: `source`، `source_ref` (`docs/VISUAL-ASSETS.md` §5).
+ولكل عنصر منها `registry_id`، قيده في `assets/registry.jsonl` (`docs/ASSET-SELECTION.md` §6).
 
 صيغة البيان هنا **مقترحة**: سكربتات Pillow ومشروع Remotion خارج المستودع، ولم تُطابَق بعد
 مع الصيغة التي كتبها بناء المشهد الأول فعليًا. تُوحَّد الأسماء مع السكربت قبل اعتمادها.

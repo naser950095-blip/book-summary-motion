@@ -27,6 +27,7 @@ docs/
   SCENE-TEMPLATES.md              مكتبة قوالب المشاهد (T1–T24) وقواعد خريطة الفيديو وبيان الطبقات
   SOUND.md                        الموسيقى والمؤثرات، والاستعداد للتعليق الصوتي لاحقًا
   VISUAL-ASSETS.md                مصادر الأيقونات والصور والرسوم: ترتيب البحث وشرط المصدر
+  ASSET-SELECTION.md              طريقة اختيار أي عنصر: السجل، والمرشحون، والمعاينة، والمعايير، والتسجيل
   VISUAL-EDITING.md               قواعد المونتاج البصري التي تتجاوز المراجع: القطع، الكاميرا، العمق، الإيقاع
   QUALITY-STANDARDS.md            مواصفات التسليم وقوائم الفحص قبل التصدير
   EXTERNAL-REVIEW-PROMPT.md       موجّه لمراجعة خارجية للمستودع
@@ -40,8 +41,16 @@ skills/
   tools/                          مراجع الأدوات: EffectCraft، Remotion، After Effects، مبادئ الحركة
   references/                     مراجع أسلوب خارجية تُفتح عند الحاجة، في أول كل ملف ملاحظة مشروع
   archive/                        مهارات التعليق الصوتي المؤجلة، لا تُقرأ الآن
+assets/
+  registry.jsonl                  سجل قرارات العناصر: ما اختير وما رُفض ولماذا
+  README.md                       مرجع حقول السجل
+  asset_registry.py               البحث في السجل وفحصه
+  image_candidates.py             معاينة الصور والقصاصات المرشحة
+  audio_candidates.py             صفحة استماع للموسيقى والمؤثرات المرشحة بعلوّ متساوٍ
 icons/
-  build_icons.js                  تحويل أيقونات SVG من المكتبات الأربع إلى PNG ملونة
+  build_icons.js                  تحويل أيقونات السجل من المكتبات الأربع إلى PNG ملونة
+  find_icons.js                   البحث في المكتبات الأربع معًا وورقة معاينة للمرشحات
+  lib.js                          دوال مشتركة بين السكربتين
   package.json                    اعتماديات npm (lucide-static وTabler وPhosphor وHeroicons وresvg)
   *-LICENSE.txt                   رخص مكتبات الأيقونات
 ```

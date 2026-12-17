@@ -81,8 +81,10 @@ not baked here. Bake only shadows that never move relative to their object.
 
 ## 5. Icons (the four libraries first)
 
+0. Choose the icon first: look it up in `assets/registry.jsonl`, otherwise compare candidates from all
+   four libraries on a `icons/find_icons.js` preview sheet and record the choice (`docs/ASSET-SELECTION.md`).
 1. Render the SVG with `icons/build_icons.js` (Lucide, Tabler, Phosphor, Heroicons, with no preference among
-   them; rules in `docs/VISUAL-ASSETS.md`).
+   them; rules in `docs/VISUAL-ASSETS.md`). It builds every icon in the registry, at its recorded stroke.
 2. Re-tint in Pillow from the alpha, so every icon in a scene uses exact design-system colours:
 
 ```python
@@ -94,7 +96,8 @@ tinted = Image.new("RGBA", icon.size, "#F6C927"); tinted.putalpha(alpha)
 4. Mirror directional icons for RTL (`ImageOps.mirror`); never mirror clocks, ✓ or digits.
 
 Only when no library icon fits the topic: a real photo, drawing or generated image with a
-transparent background and no watermark or logo (`docs/VISUAL-ASSETS.md`).
+transparent background and no watermark or logo (`docs/VISUAL-ASSETS.md`). Compare those candidates
+with `assets/image_candidates.py` (resolution against size × scale, true cut-out, edge halo).
 
 ## 6. Cut-outs: photos and drawings
 
@@ -103,7 +106,7 @@ transparent background and no watermark or logo (`docs/VISUAL-ASSETS.md`).
   Erode the alpha by 1 px (`ImageFilter.MinFilter(3)` on the alpha channel) and re-feather
   by 0.5–1 px in `RGBa` mode. **practice**
 - Reject any file whose alpha has no fully transparent pixel at its border (it is not a cut-out).
-- Record source, licence and author in the manifest (`docs/VISUAL-ASSETS.md`).
+- Record source, licence and author in the manifest (`docs/VISUAL-ASSETS.md`), with its `registry_id`.
 
 ## 7. Arabic text in Pillow
 

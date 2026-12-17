@@ -27,10 +27,11 @@
 | الألوان والتعتيم والحركة والعمق | `docs/DESIGN-SYSTEM.md` |
 | أي نص عربي على الشاشة | `docs/ARABIC-TYPOGRAPHY.md` |
 | الأصول الثابتة: خلفيات، بطاقات، أيقونات، صور، نص داخل صورة، بيان الطبقات | `skills/core/pillow-asset-factory/SKILL.md`، و`docs/VISUAL-ASSETS.md`، و`icons/` |
+| اختيار أي عنصر (أيقونة، صورة، رسم، موسيقى، مؤثر): السجل، والمعاينة، والمعايير | `docs/ASSET-SELECTION.md`، و`assets/` |
 | النص العربي المتحرك، العدّادات، الرسوم البيانية، القوالب، المستويات الشفافة، التجميع | `skills/core/remotion-arabic-motion/SKILL.md`، وللقواعد العامة `skills/tools/remotion-best-practices/SKILL.md` |
 | التركيب 2.5D: الكاميرا، العمق، الإضاءة، الانتقالات، التشطيب، التصدير | `skills/core/book-summary-25d-playbook/SKILL.md`، وللأوامر `skills/tools/effectcraft-motion/SKILL.md` |
 | نقل الأصول والمستويات بين الأدوات | `skills/core/effectcraft-handoff/SKILL.md` |
-| الموسيقى والمؤثرات | `docs/SOUND.md` |
+| الموسيقى والمؤثرات | `docs/SOUND.md`، والاختيار بينها `docs/ASSET-SELECTION.md` |
 | فحص الإطارات في كل جولة وقبل التصدير | `skills/core/pillow-frame-qa/SKILL.md`، و`docs/QUALITY-STANDARDS.md` |
 | رافت يعطيك فيديو أو موقعًا مرجعيًا | `skills/references/reference-to-motion.md`، و`skills/references/hyperframes-reverse-any-video.md` |
 | أي مهارة أو مرجع آخر | `skills/README.md`، الفهرس الكامل للمهارات |
