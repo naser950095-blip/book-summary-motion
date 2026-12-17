@@ -23,6 +23,7 @@ verified in this file once it runs on 0.26.0.
 |---|---|---|
 | Pillow | backgrounds, cards, icons, cut-outs, Arabic baked into images | PNG, RGBA, straight alpha, trimmed (`skills/core/pillow-asset-factory/SKILL.md`) |
 | Remotion | animated Arabic text, meters, counters, charts, template blocks | PNG sequence `planes/<id>/element-0000.png …` (first choice) or ProRes 4444 `.mov` (`skills/core/remotion-arabic-motion/SKILL.md` §6) |
+| VectorCraft (custom element) | parts of a rigged element, or one Remotion plane of it | `parts/<name>.png` on one shared canvas + `rig.json` from `assets/vector_rig_check.py` (`docs/ASSET-LEVELS.md` §5) |
 | Manifest | centre, scale, z, in/out, `tool`, `source` per layer | `manifest.json` (`docs/templates/layer-manifest.example.json`) |
 
 ## 2. Import
@@ -65,6 +66,23 @@ try one file, inspect the edges with `render-frame`, and record the right `alpha
 
 Build a whole scene this way from one `run --commands scene.json` file generated from the manifest.
 
+### 3.1 A rigged custom element (parts that move inside it)
+
+When a custom element from VectorCraft must move its own parts inside the 2.5D space
+(`docs/ASSET-LEVELS.md` §5.4, path B). If the motion can be done in Remotion, path A is first:
+the element then arrives as an ordinary Remotion plane.
+
+1. Import every `parts/<name>.png` as above (straight alpha). They share one canvas, so no offsets.
+2. Per part: `layer.setTransform {layers, prop: "anchor", value: pivot_px}`, with `pivot_px` from `rig.json`.
+3. Position: the root part at element place + `pivot_px`; each child at its own `pivot_px`.
+4. `layer.setParent {layers: [child], parent: <parent layer>, compensate: false}` for every part, as
+   `parent` in `rig.json` says, then animate `rotation`/`scale` on the parts. Stack by `order` (higher on top).
+5. Name the layers `<element id>/<part>` so the frame check can find them.
+
+**Not run yet**: whether `compensate: false` with these positions keeps every part in place at rest
+on 0.26.0, and whether importing the element's SVG or PDF-compatible `.ai` directly as a composition
+keeps its groups as layers (that would replace the part PNGs). Mark here once tried.
+
 ## 4. What EffectCraft adds on top
 
 Camera moves and depth of field, lights and shadows, motion blur, glow on the key word only,
@@ -104,3 +122,5 @@ plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`docs/AR
 - [ ] ProRes 4444 from Remotion imports, and which `alpha` value is right.
 - [ ] A 10 s scene with a camera push keeps text sharp at 100% scale.
 - [ ] Render time of a mixed scene at 720p draft and 1080p final.
+- [ ] A rigged element (§3.1): parts stay in place at rest after `setParent`, and a child follows its parent's rotation.
+- [ ] A VectorCraft SVG or `.ai` imported directly as a composition: are its `part-*` groups separate layers?

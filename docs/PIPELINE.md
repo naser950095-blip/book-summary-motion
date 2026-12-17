@@ -43,6 +43,7 @@
 | البطاقات والأشكال والظلال الثابتة | Pillow | EffectCraft أو Remotion | الظل الحقيقي الذي يتبع الضوء: EffectCraft |
 | الأيقونات (المكتبات الأربع) | `icons/build_icons.js` ثم Pillow للتلوين والتنظيف | EffectCraft أو Remotion | المصدر حسب `docs/VISUAL-ASSETS.md` |
 | الصور والرسوم والشخصيات | Pillow (قص، تنظيف الحواف، ألفا مستقيمة) | EffectCraft | خلفية شفافة بلا علامة مائية أو شعار |
+| الرسم المخصص بأجزاء تتحرك من داخله (عنصر هوية أو بطل) | VectorCraft، ثم فحص `assets/vector_rig_check.py` | Remotion (SVG، كل جزء حول محوره) ثم مستوى شفاف إلى EffectCraft، أو EffectCraft مباشرة بطبقة لكل جزء | `docs/ASSET-LEVELS.md` §5. عنصر الهوية يُؤخذ من مكتبته بإصداره (§6) |
 | النص العربي المتحرك (عناوين، أسطر، اقتباسات) | Remotion | Remotion (كشف بقناع أو كلمة كلمة) ثم مستوى شفاف إلى EffectCraft | `skills/core/remotion-arabic-motion/SKILL.md` |
 | نص عربي ثابت داخل صورة (غلاف كتاب، لافتة في رسم) | Pillow | — | يبقى جزءًا من الصورة |
 | الأرقام والعدّادات والرسوم البيانية | Remotion | Remotion | أرقام غربية بأعمدة متساوية |
@@ -115,4 +116,5 @@ scene_XX/
 - [ ] تجميع مشاهد ProRes في Remotion (`@remotion/media` أو `OffthreadVideo`) ومزج الصوت عند −14 LUFS.
 - [ ] تصدير فيديو 8–18 دقيقة كاملًا: الزمن والذاكرة، وتقسيمه إلى فصول.
 - [ ] `@remotion/transitions` و`@remotion/google-fonts` عبر الشبكة، والمتصفح الرسمي لـRemotion (التجربة استخدمت Chromium من حزمة npm بسبب حجب التنزيل في بيئة الاختبار).
+- [ ] الرسم المخصص من VectorCraft حتى EffectCraft بالمسارين، بنودها في `docs/ASSET-LEVELS.md` §9.
 - [ ] رخصة Remotion للاستخدام: مجانية للأفراد والشركات حتى 3 موظفين؛ يؤكد رافت أن المشروع ضمنها.

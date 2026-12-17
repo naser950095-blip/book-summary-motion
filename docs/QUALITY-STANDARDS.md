@@ -66,7 +66,8 @@ ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame
 - [ ] التعتيم `#0A0514` بالشفافية الصحيحة للسطح.
 
 **الأيقونات والصور**
-- [ ] قائمة الفحص في `docs/VISUAL-ASSETS.md` §6 كاملة، وقائمة `docs/ASSET-SELECTION.md` §9.
+- [ ] قائمة الفحص في `docs/VISUAL-ASSETS.md` §6 كاملة، وقائمة `docs/ASSET-SELECTION.md` §9، وقائمة `docs/ASSET-LEVELS.md` §10.
+- [ ] كل رسم مخصص بأجزاء اجتاز `assets/vector_rig_check.py` ونُظرت لوحة أوضاعه، وكل عنصر هوية بإصداره المعتمد وبصمته مطابقة للسجل.
 - [ ] الأيقونات ذات الاتجاه معكوسة لـRTL، والساعة و✓ والأرقام غير معكوسة.
 
 **البيان**

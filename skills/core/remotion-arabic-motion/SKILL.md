@@ -93,6 +93,14 @@ const v = interpolate(frame, [a, b], [82, 16], {extrapolateLeft: 'clamp', extrap
 - Deterministic only: no `Math.random()` (use `random(seed)` from `remotion`), no time-of-day,
   no network during render. **practice**
 
+### 4.1 A rigged custom element (parts that move inside it)
+
+A custom element from VectorCraft arrives as `<name>.clean.svg` + `rig.json` (`docs/ASSET-LEVELS.md` §5).
+Inline the SVG as JSX and, on each `<g id="part-...">`, set `transformBox: 'view-box'` and
+`transformOrigin` to the part's `pivot` from `rig.json` (viewBox units), then animate `rotate`/`scale`
+with the curves of §5. A part nested in another moves with it. Render it as a plane (§6) for EffectCraft.
+**practice**: not yet rendered from a real VectorCraft export (`docs/ASSET-LEVELS.md` §9).
+
 ## 5. Motion values
 
 Use the curves of `docs/DESIGN-SYSTEM.md` §2 directly: `Easing.bezier(x1, y1, x2, y2)` takes the

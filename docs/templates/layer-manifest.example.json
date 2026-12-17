@@ -144,7 +144,8 @@
       "icon_source": "lucide",
       "icon_name": "clock",
       "license": "ISC",
-      "registry_id": "icon.clock"
+      "registry_id": "icon.clock",
+      "level": "supporting"
     },
     {
       "id": "scrim",

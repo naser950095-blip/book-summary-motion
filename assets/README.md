@@ -8,6 +8,8 @@
 | `asset_registry.py` | `lookup` و`show` و`validate` (مكتبة بايثون القياسية فقط) |
 | `image_candidates.py` | معاينة الصور والقصاصات المرشحة (Pillow) |
 | `audio_candidates.py` | صفحة استماع للموسيقى والمؤثرات بعلوّ متساوٍ (ffmpeg وnumpy وPillow) |
+| `vector_rig_check.py` | فحص العنصر المخصص من VectorCraft قبل التحريك: الأجزاء والمحاور والألوان والسُّمك، ولوحة أوضاع وPNG لكل جزء (`docs/ASSET-LEVELS.md` §5.3) |
+| `identity/` | بطاقة لكل عنصر هوية (`docs/ASSET-LEVELS.md` §6) |
 
 الملفات نفسها (صور، صوت، PNG) لا تُحفظ هنا ولا في Git: السجل يحفظ ما يكفي لإعادة بنائها أو تنزيلها.
 `registry.jsonl` يُكتب سطرًا لكل قيد، وأي سطر يبدأ بـ`//` يُتجاهل.
@@ -19,6 +21,8 @@
 | `id` | نعم | فريد، ويبدأ بنوعه: `icon.clock`، `photo.einstein`، `music.calm-reflective-1`، `sfx.badge-pop` |
 | `type` | نعم | `icon`، `photo`، `drawn`، `generated`، `music`، `sfx` |
 | `status` | نعم | `approved`، `provisional`، `legacy`، `rejected` (`docs/ASSET-SELECTION.md` §1) |
+| `level` | للعناصر البصرية approved وprovisional | `identity`، `key`، `supporting`، `ambient` (`docs/ASSET-LEVELS.md` §1.1). القيود القديمة legacy بلا مستوى حتى تُقارن |
+| `scope` | لـ`identity` | `series` أو `book` (`docs/ASSET-LEVELS.md` §1.2). غيرها نطاقه المشهد ضمنًا |
 | `concept` | نعم | المعنى بالعربية: ما يجب أن يقوله العنصر |
 | `aliases` | نعم | الكلمات التي سيبحث بها أحد لاحقًا، بالعربية والإنجليزية |
 | `chosen` | إلا للمرفوض | المختار بكل ما يعيد بناءه (حسب النوع أدناه) |
@@ -36,6 +40,8 @@
 |---|---|
 | `icon` | `kind` (اسم ملف PNG، فريد بين الأيقونات)، `source` (`lucide`/`tabler`/`phosphor`/`heroicons`)، `name`، `color` (`#RRGGBB`)، `stroke` (القيمة التي ظهرت في ورقة المعاينة، أو `null` لقيمة المكتبة)، `license` |
 | `photo`، `drawn`، `generated` | `source_ref` (الرابط، أو ملف الرسم، أو المولّد ونص الطلب)، `license`، `author` إن وُجد، `no_watermark_or_logo: true` |
+| `drawn` من VectorCraft | فوق ما سبق: `rig` (`rig.json` في مجلد الإصدار) و`sha256` (بصمة SVG المصدَّر من `rig.json`). وإن بدأ من أيقونة مكتبة: `based_on` (`tabler:scale`) ورخصتها في `license` |
+| أي عنصر `identity` | فوق ما سبق: `master` (مجلد الإصدار خارج المستودع، `series-library/identity/<id>/v<N>/`)، و`version` (`v1`)، و`card` (`assets/identity/<id>.md`، ويجب أن يوجد) |
 | `music`، `sfx` | `title`، `library`، `url`، `license`، `license_proof` (أين حُفظ إثبات الرخصة خارج المستودع)، `ai_generated: false`، `attribution_required` و`attribution` (النص كما هو)، ولـ`music`: `vocals: false` |
 
 ## أمثلة
@@ -51,3 +57,9 @@
 
 يبقى `id` كما هو، ويُضاف المختار القديم إلى `candidates` بسبب خسارته، ويُحدَّث `chosen` و`decided`.
 ثم `python3 assets/asset_registry.py validate`، ولأيقونة: `node icons/build_icons.js`.
+
+مثال عنصر هوية مرسوم بأجزاء (للتوضيح فقط):
+
+```json
+{"id": "drawn.hero-scale", "type": "drawn", "status": "approved", "level": "identity", "scope": "book", "concept": "الموازنة بين القيم", "aliases": ["ميزان", "scale", "balance"], "chosen": {"source_ref": "VectorCraft، من الصفر", "license": "own", "no_watermark_or_logo": true, "master": "series-library/identity/drawn.hero-scale/v1/", "version": "v1", "rig": "rig.json", "sha256": "<64 حرفًا من rig.json>", "card": "assets/identity/drawn.hero-scale.md"}, "searched": {"terms": ["scale", "balance", "justice", "ميزان"], "sources": ["lucide", "tabler", "phosphor", "heroicons"], "empty": []}, "candidates": [{"ref": "tabler:scale", "why_not": "العاتق والكفتان شكل واحد: لا يميل من داخله"}, {"ref": "lucide:scale", "why_not": "مثله، وأرفع من خط السلسلة عند 900px"}], "decided": {"date": "...", "by": "rafat", "preview": "rig-sheet.png في مجلد الإصدار"}, "used_in": [{"book": "...", "scene": "2-1"}]}
+```

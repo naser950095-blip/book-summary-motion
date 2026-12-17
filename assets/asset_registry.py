@@ -18,6 +18,10 @@ REG = Path(__file__).resolve().parent / "registry.jsonl"
 TYPES = {"icon", "photo", "drawn", "generated", "music", "sfx"}
 STATUSES = {"approved", "provisional", "legacy", "rejected"}
 LIBS = {"lucide", "tabler", "phosphor", "heroicons"}
+VISUAL = {"icon", "photo", "drawn", "generated"}
+LEVELS = {"identity", "key", "supporting", "ambient"}  # docs/ASSET-LEVELS.md §1
+SCOPES = {"series", "book", "scene"}
+CARDS = REG.parent / "identity"
 
 
 def load():
@@ -88,6 +92,22 @@ def problems(n, e, seen, kinds):
         req(len((e.get("searched") or {}).get("terms", [])) >= 3, "searched.terms: at least 3 search terms (§3)")
         req(len(e.get("candidates", [])) >= 2, "candidates: record the compared candidates and why each lost (§6)")
         req((e.get("decided") or {}).get("preview"), "decided.preview: which sheet or page the choice was made on (§4)")
+    lv = e.get("level")
+    if lv is not None or (t in VISUAL and s in ("approved", "provisional")):
+        req(lv in LEVELS, f"level must be one of {sorted(LEVELS)} (docs/ASSET-LEVELS.md §1)")
+    if e.get("scope") is not None:
+        req(e["scope"] in SCOPES, f"scope must be one of {sorted(SCOPES)}")
+    if lv == "identity":
+        req(e.get("scope") in ("series", "book"), "an identity element needs scope series or book (§1.2)")
+        if s in ("approved", "provisional"):
+            for k in ("master", "version", "card"):
+                req(c.get(k), f"chosen.{k} missing: identity elements are reused from their saved file (§6)")
+            card = str(c.get("card", ""))
+            req(card == f"assets/identity/{e.get('id')}.md", f"chosen.card must be assets/identity/{e.get('id')}.md")
+            req(not card or (CARDS.parent.parent / card).is_file(), f"identity card {card} not found")
+    if c.get("rig") or (t == "drawn" and lv == "identity"):
+        req(re.fullmatch(r"[0-9a-f]{64}", str(c.get("sha256", ""))),
+            "chosen.sha256: sha256 of the exported SVG, as rig.json gives it (§6)")
     if t == "icon":
         req(c.get("source") in LIBS, f"chosen.source must be one of {sorted(LIBS)}")
         req(c.get("name") and c.get("kind"), "chosen.name and chosen.kind needed (kind = PNG name)")

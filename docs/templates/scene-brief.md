@@ -40,11 +40,12 @@
 
 ## 4. الأيقونات والصور
 
-| العنصر | سطر الحاجة: المعنى، والحجم بالبكسل، والسطح | قيد السجل (`registry_id`) والحالة | المصدر (lucide / tabler / phosphor / heroicons / photo / drawn / generated) | اسم الأيقونة أو مرجع الصورة | اللون والسُّمك | الأداة (pillow / remotion / effectcraft) |
-|---|---|---|---|---|---|---|
-| | | | | | | |
+| العنصر | المستوى (identity / key / supporting / ambient) | سطر الحاجة: المعنى، والحجم بالبكسل، والسطح | قيد السجل (`registry_id`) والحالة | المصدر (lucide / tabler / phosphor / heroicons / photo / drawn / generated / procedural) | اسم الأيقونة أو مرجع الصورة | اللون والسُّمك | الأداة (pillow / remotion / effectcraft / vectorcraft) |
+|---|---|---|---|---|---|---|---|
+| | | | | | | | |
 
 ترتيب البحث وشرط المصدر والتسجيل: `docs/VISUAL-ASSETS.md`. طريقة المقارنة والسجل: `docs/ASSET-SELECTION.md`.
+المستوى ومصدر كل مستوى وعناصر الهوية: `docs/ASSET-LEVELS.md`. عنصر الأجواء مصدره `procedural` وبلا قيد في السجل.
 عنصر موجود في السجل approved يُنسخ قيده كما هو؛ غيره يُقارن قبل أن يدخل الجدول.
 
 ## 5. المونتاج البصري (`docs/VISUAL-EDITING.md`)
