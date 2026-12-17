@@ -1,10 +1,10 @@
 # بطاقات عناصر الهوية
 
 بطاقة واحدة لكل عنصر هوية (`level: identity` في `assets/registry.jsonl`)، باسم `<registry-id>.md`،
-من القالب `docs/templates/identity-card.md`. الطريقة كلها في `docs/ASSET-LEVELS.md` §6.
+من القالب `docs/templates/identity-card.md`. الطريقة كلها في `docs/ASSET-LEVELS.md` §6.4.
 
-- الملفات نفسها (`.vectorcraft`، SVG، PNG، `rig.json`) في R2 تحت `identity/<registry-id>/v<N>/`.
-  هنا البطاقات فقط، والبصمة في القيد. لا رمز ولا رابط موقّع في أي ملف هنا (`docs/ASSET-LEVELS.md` §6.1).
+- الملفات نفسها (`.vectorcraft` وSVG) في مكتبة الفيكتور في R2 تحت `identity/<topic>/<registry-id>/v<N>/`.
+  هنا البطاقات فقط، والبصمة في القيد. لا رمز ولا رابط موقّع في أي ملف هنا (`docs/ASSET-LEVELS.md` §6.5).
 - قبل استخدام العنصر: البطاقة، ثم القيد، ثم السحب من R2 ومطابقة بصمة SVG بـ`chosen.sha256`.
 - لا يُعدَّل عنصر معتمد في مكانه: إصدار جديد بسبب مكتوب في البطاقة، يعتمده رافت.
 

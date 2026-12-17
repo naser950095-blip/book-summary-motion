@@ -22,7 +22,10 @@ VISUAL = {"icon", "photo", "drawn", "generated"}
 LEVELS = {"identity", "key", "supporting", "ambient"}  # docs/ASSET-LEVELS.md §1
 SCOPES = {"series", "book", "scene"}
 CARDS = REG.parent / "identity"
-# A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.1)
+# The vector library in R2 (docs/ASSET-LEVELS.md §6): <category>/<topic>/<id>/<version>/
+CATEGORIES = {"characters", "objects", "scenes", "icons", "ornaments", "identity"}
+TOPICS = {"people", "business", "money", "health", "education", "nature", "technology", "emotions", "history", "books"}
+# A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.5)
 SECRET = re.compile(r"(?i)x-amz-(signature|credential|security-token)|[?&](sig|signature|token|access_token|"
                     r"api_key|key|secret|password)=|\bbearer\s+\S|authorization\s*:|\b(r2|cf|aws)_?(token|secret)")
 
@@ -57,7 +60,8 @@ def norm(s):
 
 
 def text_of(e):
-    parts = [e.get("id", ""), e.get("concept", ""), e.get("note", "")] + list(e.get("aliases", []))
+    parts = [e.get("id", ""), e.get("concept", ""), e.get("note", ""), e.get("category", ""), e.get("topic", ""),
+             e.get("style", "")] + list(e.get("aliases", []))
     c = e.get("chosen") or {}
     parts += [c.get("name", ""), c.get("title", ""), c.get("kind", "")]
     return norm(" ".join(map(str, parts)))
@@ -98,7 +102,7 @@ def problems(n, e, seen, kinds):
     req(s in STATUSES, f"status must be one of {sorted(STATUSES)}")
     req(e.get("concept"), "missing concept (Arabic, what the element must say)")
     req(not any(SECRET.search(x) for x in strings(e)),
-        "looks like a token, a signed link or a secret: never write one into the repo (docs/ASSET-LEVELS.md §6.1)")
+        "looks like a token, a signed link or a secret: never write one into the repo (docs/ASSET-LEVELS.md §6.5)")
     req(isinstance(e.get("aliases"), list) and e["aliases"], "aliases: list the words a later search would use")
     req((e.get("decided") or {}).get("date"), "decided.date missing")
     if s == "rejected":
@@ -117,18 +121,30 @@ def problems(n, e, seen, kinds):
     if lv == "identity":
         req(e.get("scope") in ("series", "book"), "an identity element needs scope series or book (§1.2)")
         if s in ("approved", "provisional"):
-            for k in ("master", "version", "card"):
-                req(c.get(k), f"chosen.{k} missing: identity elements are reused from their saved file (§6)")
-            v, m = str(c.get("version", "")), str(c.get("master", ""))
-            req(re.fullmatch(r"v[1-9][0-9]*", v), "chosen.version must be v1, v2, ...")
-            req(m == f"identity/{e.get('id')}/{v}/",
-                f"chosen.master must be the R2 key identity/{e.get('id')}/{v}/ only: no link, bucket or token (§6.1)")
             card = str(c.get("card", ""))
             req(card == f"assets/identity/{e.get('id')}.md", f"chosen.card must be assets/identity/{e.get('id')}.md")
             req(not card or (CARDS.parent.parent / card).is_file(), f"identity card {card} not found")
-    if c.get("rig") or (t == "drawn" and lv == "identity"):
+    in_r2 = c.get("master") is not None or (t == "drawn" and s == "approved" and (
+        lv == "identity" or "vectorcraft" in str(c.get("source_ref", "")).lower()))
+    if in_r2:
+        # an approved custom vector lives in the R2 vector library, and the registry is how it is found (§6.3)
+        req(t == "drawn", "only drawn vector elements go to R2: no audio, video, photos or exports (§6.1)")
+        cat, top, v, m = e.get("category"), e.get("topic"), str(c.get("version", "")), str(c.get("master", ""))
+        req(cat in CATEGORIES, f"category must be one of {sorted(CATEGORIES)} (§6.2)")
+        req(top in TOPICS, f"topic must be one of {sorted(TOPICS)} (§6.2)")
+        req((cat == "identity") == (lv == "identity"), "category identity is for level identity elements, and only them (§6.2)")
+        req(str(e.get("style", "")).strip(), "style: the series style the element is drawn in (§6.3)")
+        req(re.fullmatch(r"v[1-9][0-9]*", v), "chosen.version must be v1, v2, ...")
+        req(m == f"{cat}/{top}/{e.get('id')}/{v}/",
+            f"chosen.master must be the R2 key {cat}/{top}/{e.get('id')}/{v}/ only: no link, bucket or token (§6.5)")
         req(re.fullmatch(r"[0-9a-f]{64}", str(c.get("sha256", ""))),
-            "chosen.sha256: sha256 of the exported SVG, as rig.json gives it (§6)")
+            "chosen.sha256: sha256 of the approved SVG, as rig.json gives it (§6.3)")
+        parts = c.get("parts")
+        req(isinstance(parts, list) and all(isinstance(x, str) and re.fullmatch(r"[a-z][a-z0-9-]*", x) for x in parts),
+            "chosen.parts: the part names from the rig check, or [] for a static element (§6.3)")
+        cols = c.get("colors")
+        req(isinstance(cols, list) and cols and all(re.fullmatch(r"#[0-9A-Fa-f]{6}", str(x)) for x in cols),
+            "chosen.colors: the #RRGGBB colours in the element (§6.3)")
     if t == "icon":
         req(c.get("source") in LIBS, f"chosen.source must be one of {sorted(LIBS)}")
         req(c.get("name") and c.get("kind"), "chosen.name and chosen.kind needed (kind = PNG name)")
