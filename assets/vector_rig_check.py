@@ -8,7 +8,7 @@ cairosvg and Pillow. The SVG and every output stay outside the repository.
   python3 assets/vector_rig_check.py element.svg --id drawn.hero-scale --size 640 \
       --min-size 180 --angle 15 --out /outside/the/repo/hero-scale [--sheet] [--parts] \
       [--extra-colors "#C9A27A,#8C6A4F"] [--split] \
-      [--shared-pivot "hand-hour,hand-minute"] [--outside-pivot "pendulum"]
+      [--shared-pivot "hand-hour,hand-minute"] [--outside-pivot "pendulum"] [--walk]
 
   --size          largest on-screen width in px at 1080p, camera push-in included
   --min-size      smallest on-screen width in px (thin strokes are checked here)
@@ -23,6 +23,8 @@ cairosvg and Pillow. The SVG and every output stay outside the repository.
                   Declare each in the identity card; without it two pivots at one point fail
   --outside-pivot parts whose pivot is truly off the part (a pendulum, an orbit): comma-separated.
                   Declare each in the identity card; without it a pivot off its part fails
+  --walk          the element is a walking character: warn when its root part is not the hip or pelvis
+                  (skills/core/anicraft-part-animation/SKILL.md P3)
 
 Anatomical pivots (gates, docs/ASSET-LEVELS.md §5.3): a pivot sits at the part's own joint, so it fails when
   - two pivots share one position (a cosmetic pivot copied to every part),
@@ -343,6 +345,30 @@ def pivot_gates(parts, vw, vh, a, gate, warn, report):
                      "Keep it only for a propeller, a needle or a seesaw")
 
 
+def joint_warnings(parts, vw, vh, a, warn):
+    """Coarse joint checks from boxes only (skills/core/anicraft-part-animation/SKILL.md P3 and P5).
+    The pose sheet and motion_check.py R5 are the real tests of a joint."""
+    by = {p["name"]: p for p in parts}
+    outside_ok = name_list(a.outside_pivot)
+    inside = lambda pt, b: b[0] <= pt[0] <= b[2] and b[1] <= pt[1] <= b[3]
+    for n, p in by.items():
+        par = by.get(p["parent"]) if p["parent"] else None
+        if not par or n in outside_ok:
+            continue
+        pv, ob, pb = p["pivot"], p["own_bbox"], par["own_bbox"]
+        margin = lambda b: max(0.12 * math.hypot(b[2] - b[0], b[3] - b[1]), 0.01 * max(vw, vh))
+        if not (near_box(pv, ob, margin(ob)) and near_box(pv, pb, margin(pb))):
+            continue   # a pivot gate already failed for this joint
+        if not (inside(pv, ob) and inside(pv, pb)):
+            warn(f"joint of part-{n} on part-{p['parent']} is not inside both parts' shapes: draw a round overlap "
+                 "around the pivot so a turn shows no gap (P5). A box check only: look at the pose sheet")
+    if a.walk:
+        roots = [n for n, p in by.items() if not p["parent"]]
+        if not any(re.search(r"(^|-)(hip|hips|pelvis|waist)($|-)", n) for n in roots):
+            warn(f"--walk: the root part is {', '.join('part-' + r for r in roots) or 'missing'}, not the hip or "
+                 "pelvis. A walker's chains start at the hip: hip > torso > head, hip > thigh > shin > foot (P3)")
+
+
 def check(svg_path, a):
     report, gates, warns = [], [], []
     gate = lambda msg: gates.append(msg)
@@ -493,6 +519,7 @@ def check(svg_path, a):
 
     notes = []
     pivot_gates(rig_parts, vw, vh, a, gate, warn, notes)
+    joint_warnings(rig_parts, vw, vh, a, warn)
 
     # colours and strokes
     palette = design_palette() | {c.strip().upper() for c in (a.extra_colors or "").split(",") if c.strip()}
@@ -583,6 +610,7 @@ def check(svg_path, a):
         "stroke_widths": sorted(set(widths)),
         "pivot_exceptions": {"shared": [sorted(name_list(g)) for g in (a.shared_pivot or "").split(";") if g.strip()],
                              "outside": sorted(name_list(a.outside_pivot))},
+        "walk": bool(a.walk),
         "gates_failed": gates,
         "warnings": warns,
         "how_to_use": {
@@ -784,6 +812,7 @@ def main():
     ap.add_argument("--split", action="store_true")
     ap.add_argument("--shared-pivot", default="")
     ap.add_argument("--outside-pivot", default="")
+    ap.add_argument("--walk", action="store_true")
     a = ap.parse_args()
     a.min_size = a.min_size or a.size
     out = Path(a.out)

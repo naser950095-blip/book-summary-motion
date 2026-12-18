@@ -121,5 +121,5 @@ scene_XX/
 - [ ] تجميع مشاهد ProRes في Remotion (`@remotion/media` أو `OffthreadVideo`) ومزج الصوت عند −14 LUFS.
 - [ ] تصدير فيديو 8–18 دقيقة كاملًا: الزمن والذاكرة، وتقسيمه إلى فصول.
 - [ ] `@remotion/transitions` و`@remotion/google-fonts` عبر الشبكة، والمتصفح الرسمي لـRemotion (التجربة استخدمت Chromium من حزمة npm بسبب حجب التنزيل في بيئة الاختبار).
-- [ ] الرسم المخصص من VectorCraft عبر AniCraft حتى EffectCraft على مشهد كامل، وبنود AniCraft غير المختبرة (المشي، توين الشكل، العناصر المعقدة)، في `docs/ASSET-LEVELS.md` §9.
+- [ ] الرسم المخصص من VectorCraft عبر AniCraft حتى EffectCraft على مشهد كامل، وبنود AniCraft غير المختبرة (المشي، توين الشكل، العناصر المعقدة، العظام وIK وحدود المفاصل)، في `docs/ASSET-LEVELS.md` §9 و`skills/core/anicraft-part-animation/SKILL.md` §12.
 - [ ] رخصة Remotion للاستخدام: مجانية للأفراد والشركات حتى 3 موظفين؛ يؤكد رافت أن المشروع ضمنها.

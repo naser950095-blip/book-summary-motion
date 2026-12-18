@@ -8,7 +8,8 @@
 | `asset_registry.py` | `lookup` و`show` و`validate` (مكتبة بايثون القياسية فقط) |
 | `image_candidates.py` | معاينة الصور والقصاصات المرشحة (Pillow) |
 | `audio_candidates.py` | صفحة استماع للموسيقى والمؤثرات بعلوّ متساوٍ (ffmpeg وnumpy وPillow) |
-| `vector_rig_check.py` | فحص العنصر المخصص من VectorCraft قبل التحريك: الأجزاء والمحاور التشريحية (يرفض المحاور المتماثلة الموضع أو الخارجة عن جزئها) والألوان والسُّمك، ولوحة أوضاع وPNG لكل جزء، و`--split` يقسّمه إلى ملف SVG نظيف لكل جزء لـAniCraft (`docs/ASSET-LEVELS.md` §5.3 و§5.4.1) |
+| `vector_rig_check.py` | فحص العنصر المخصص من VectorCraft قبل التحريك: الأجزاء والمحاور التشريحية (يرفض المحاور المتماثلة الموضع أو الخارجة عن جزئها) والألوان والسُّمك، ولوحة أوضاع وPNG لكل جزء، و`--split` يقسّمه إلى ملف SVG نظيف لكل جزء لـAniCraft، ويحذّر من مفصل لا يقع داخل الجزأين، و`--walk` من جذر ليس الورك (`docs/ASSET-LEVELS.md` §5.3 و§5.4.1) |
+| `motion_check.py` | فحص تسلسل PNG الخارج من AniCraft قبل EffectCraft (Pillow): التجمد، وقفزة الحلقة، وفجوة الألفا عند المفاصل، وانزلاق القدم ونقاط الورك في المشي (`--walk`)، ولوحتا onion والمفاتيح. التسلسل والمخرجات خارج المستودع (`skills/core/anicraft-part-animation/SKILL.md` §8) |
 | `identity/` | بطاقة لكل عنصر هوية (`docs/ASSET-LEVELS.md` §6.4) |
 
 الملفات نفسها (صور، صوت، PNG) لا تُحفظ هنا ولا في Git: السجل يحفظ ما يكفي لإعادة بنائها أو تنزيلها.
@@ -33,7 +34,7 @@
 | `used_in` | لا | `[{"book": "...", "scene": "1-2"}]` |
 | `reason` | للمرفوض | لماذا رُفض، حتى لا يُقترح مرة أخرى |
 | `listened_by` | للصوت approved | من استمع وفي أي يوم: الوكيل لا يسمع |
-| `motions` | لا، ولـ`drawn` فقط | حركات العنصر من AniCraft: الاسم والإطارات والمفاتيح لكل جزء والحالة، وللمعتمدة `file` (مفتاح `.anicraft` في R2: `<chosen.master>motions/<name>.anicraft`) و`sha256` (`docs/ASSET-LEVELS.md` §5.7). `validate` يفحصها |
+| `motions` | لا، ولـ`drawn` فقط | حركات العنصر من AniCraft: الاسم، و`kind` (`idle`/`gesture`/`walk`)، و`rig` (`parenting`/`armature`)، والإطارات والمفاتيح لكل جزء والحالة؛ وللمشي `stride_px` و`frames_per_step` و`travel_px_per_frame` و`contacts`، وللمعتمدة `file` (مفتاح `.anicraft` في R2: `<chosen.master>motions/<name>.anicraft`) و`sha256` (`docs/ASSET-LEVELS.md` §5.7). `validate` يفحصها |
 | `note` | لا | أي شيء يحتاجه من يعيد القرار |
 
 ## `chosen` حسب النوع
