@@ -11,8 +11,9 @@ EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
 (tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
 also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
 `docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
-Checks before any render: `docs/QUALITY-STANDARDS.md`. How every scene is worked (repeated rounds,
-no export before the round log allows it): `docs/SCENE-WORKFLOW.md`.
+Checks before any render: `docs/QUALITY-STANDARDS.md`. How every montage task is worked (at least two
+rounds of plan, execute, self-review on real frames, fix, improve; no delivery with a known defect;
+the delivery names the weakest element): `docs/SCENE-WORKFLOW.md`.
 
 Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 build;
 **to verify** means it is planned or computed and has not been run yet.
@@ -86,9 +87,35 @@ glow radius, blur) may need ×1.5 at 1080p: compare one frame at both sizes befo
 locking them.
 
 - Drop Shadow on cards and book cover (distance ~14, softness ~22).
-- Gentle Glow on the single keyword line per beat (threshold ~55,
+- Gentle Glow on the single keyword per beat (threshold ~55,
   radius ~14, intensity ~0.7 — stronger turns Arabic glyphs into blobs).
-- Gaussian Blur ~7 on backgrounds for depth separation.
+  These are also the **ceiling** on any text (next section).
+- Gaussian Blur ~7 on backgrounds for depth separation (never on a text layer).
+
+## Text clarity limits (hard caps, every scene and every template)
+
+Copied from `docs/DESIGN-SYSTEM.md` §4, which wins if the two ever differ. Sharp, readable Arabic
+comes before any effect. Added after a test run (2026-12-18) in which the closing text was glowed
+until its letters blurred. The caps are **inferred** from the scene-1 values and a synthetic test,
+and are calibrated on the next scene.
+
+- Glow only on the single keyword of the moment. Never on a whole line, a paragraph, the closing
+  title, or the book title and author.
+- Glow caps on text: intensity ≤ 0.7, radius ≤ 14 px at 720p (≤ 21 px at 1080p), threshold ≥ 55.
+  One Glow per text layer; no Glow adjustment layer above text. The ×1.5 move to 1080p keeps the
+  look, it never raises the glow.
+- No Gaussian Blur on text. Depth of field keeps a text layer in focus for its whole reading time.
+  Motion blur on text only while it enters or exits.
+- Reading time is never shortened: `docs/ARABIC-TYPOGRAPHY.md` §8 is a minimum, counted from the
+  moment the line is fully visible, and no transition, effect or music cue cuts into it.
+- The logo-sting recipe in `skills/tools/effectcraft-motion/references/recipes.md` (intensity 1.2,
+  radius 20) is for logos and images only, never for text, the closing included.
+- **Any effect that touches text is checked on a real frame before delivery**: `render_frame` with
+  the effects on, and again with the text effects off, then
+  `python3 assets/text_clarity_check.py --ref <off>.png --frame <on>.png --box <text box>`
+  (`skills/core/pillow-frame-qa/SKILL.md` §4.1). The measured limit wins over the parameter caps:
+  if the caps pass and the check fails, lower intensity, then radius, and write it in the round log.
+  An effect that breaks a cap is a known defect: no delivery with it (`docs/SCENE-WORKFLOW.md`).
 - Book cover entrance: pop scale + rotationY from −26° settling to 0.
 
 ## Known losses to fix in finals

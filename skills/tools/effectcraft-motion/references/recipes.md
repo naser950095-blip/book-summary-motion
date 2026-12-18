@@ -4,8 +4,11 @@
 > project runs 0.26.0, so confirm every command first. Recipe 1 (`layer.newText`) and recipe 3 (per-character
 > text animator) are **not** used for Arabic: Arabic is never split into letters and native EffectCraft text
 > waits for its shaping test (`docs/ARABIC-TYPOGRAPHY.md` §7 and §10). Animated Arabic comes from Remotion as a
-> plane (`skills/core/effectcraft-handoff/SKILL.md`). The glow (logo sting), render, transparent-overlay and template recipes apply
-> as written, with the values of `docs/DESIGN-SYSTEM.md`.
+> plane (`skills/core/effectcraft-handoff/SKILL.md`). The render, transparent-overlay and template recipes apply
+> as written, with the values of `docs/DESIGN-SYSTEM.md`. Recipe 4 (logo sting) applies to a logo or an image only:
+> its glow (intensity 1.2, radius 20) is **never** used on text, the closing title and book title included. On any
+> text the caps of `docs/DESIGN-SYSTEM.md` §4 hold (intensity ≤ 0.7, radius ≤ 14 px at 720p, threshold ≥ 55), checked
+> on a real frame with `assets/text_clarity_check.py` (changed 2026-12-18, after a closing title was glowed into blur).
 
 Snippets are `{command, params}` for the `batch` tool (atomic; `"$N"` = result of step N, 1-based) or
 `command_run`. Param names are from the installed docs; confirm with `command_list {filter}` if one is
