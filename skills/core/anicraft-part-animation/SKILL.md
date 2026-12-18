@@ -27,7 +27,9 @@ app, a headless `anicraft-cli`, and an MCP server. Commands change between build
 in a session, list them with the MCP tool `anicraft_commands` (filter `import`, `transform`, `export`,
 `tween`, `bone`, `parent`) and use the ids and params it returns over the ones written here.
 
-Rule ids: P plan, E execute, R review, F fix. They follow the rounds of `docs/SCENE-WORKFLOW.md`, and map
+Rule ids: P plan, E execute, R review, F fix. They are the rounds of `docs/SCENE-WORKFLOW.md` for this task
+(at least two full rounds, no delivery while a fixable defect is known, the delivery names the weakest moving
+part and what was done to it), and map
 one to one to the research report of 2026-12-18 (Arabic ids ت، ن، ر، ص in the same order).
 
 ## 1. Safe intermediate: transparent PNG sequence only
@@ -234,7 +236,7 @@ python3 assets/motion_check.py <scene>/planes/<id>-<motion>/ --out <check folder
 | **R6** Loop seam | The change from the last frame to frame 0 is close to the change from frame 0 to 1: no jump on repeat. | **inferred** |
 | **R7** Walk numbers | Frames per step in range (P8), two lows and two highs of the hip (E3, from a `hip` track), arm against leg (E4), angles inside the limits (`bone.info`, P6). | per rule |
 | **R8** Silhouette | The gesture's key frame rendered black on white: does the gesture read from the shape alone? | staging **documented** [12P]; the check **inferred** |
-| **R9** Round question | The questions of `docs/SCENE-WORKFLOW.md`, with the weakest moving part named in the round log. | project rule |
+| **R9** Round question | The questions of `docs/SCENE-WORKFLOW.md`, with the weakest moving part named in the round log. The stop rule there (§3) decides when the rounds end. | project rule |
 
 ## 9. Fix round
 

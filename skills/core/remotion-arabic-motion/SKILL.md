@@ -17,6 +17,10 @@ practice, not run here. For general Remotion API rules read the upstream router
 install the full set with `npx skills add remotion-dev/skills` in your own environment).
 
 Values come from `docs/DESIGN-SYSTEM.md`; text rules from `docs/ARABIC-TYPOGRAPHY.md`.
+Work method: every text line, counter and plane is built in rounds (plan, execute, self-review on real
+`npx remotion still` frames at the scene size, fix, improve), at least two, with no delivery while a fixable
+defect is known, and the delivery names the weakest element and what was done to it (`docs/SCENE-WORKFLOW.md`).
+Reading time (`docs/ARABIC-TYPOGRAPHY.md` §8) is a minimum and is never shortened.
 The Remotion project and scene code stay **outside this repository**; snippets here are generic.
 
 ## 1. Arabic typography that shapes correctly
@@ -162,6 +166,7 @@ interpretation follow the hand-off contract in `docs/PIPELINE.md` §5 and
 
 - [ ] Same font file as Pillow, shaping parity passed for each new font, weight or size.
 - [ ] No letter-split text; settled lines static; reading time respected.
+- [ ] At least two rounds on real frames; weakest element named in the round log (`docs/SCENE-WORKFLOW.md`).
 - [ ] Digits Western, `tabular-nums`, isolated.
 - [ ] Planes transparent, sized for their EffectCraft scale, listed in the manifest with `tool: remotion`.
 - [ ] Delivery flags present and ffprobe clean.
