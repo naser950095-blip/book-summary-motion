@@ -31,7 +31,7 @@
 | الأصول الثابتة: خلفيات، بطاقات، أيقونات، صور، نص داخل صورة، بيان الطبقات | `skills/core/pillow-asset-factory/SKILL.md`، و`docs/VISUAL-ASSETS.md`، و`icons/` |
 | اختيار أي عنصر (أيقونة، صورة، رسم، موسيقى، مؤثر): السجل، والمعاينة، والمعايير | `docs/ASSET-SELECTION.md`، و`assets/` |
 | مستوى العنصر (هوية، بطل، داعم، أجواء) ومصدره وأداته، والرسم المخصص بأجزاء في VectorCraft حتى EffectCraft، وعناصر الهوية المحفوظة، وما يُفعل حين لا يوجد عنصر | `docs/ASSET-LEVELS.md`، و`assets/identity/` |
-| تحريك أجزاء عنصر من داخله (ذراع، رأس، عقرب): التقسيم الإلزامي، AniCraft عبر MCP، تصدير تسلسل PNG شفاف، وقيد الحركة في السجل | `skills/core/anicraft-part-animation/SKILL.md`، و`docs/ASSET-LEVELS.md` §5.4 و§5.7 |
+| تحريك أجزاء عنصر من داخله (ذراع، رأس، عقرب، شخصية تمشي): التقسيم الإلزامي، واختيار الهيكل (ربط الطبقات للإيماءة والحركة الساكنة، والعظام للمشي)، وقواعد التخطيط والتنفيذ والمراجعة والإصلاح، AniCraft عبر MCP، تصدير تسلسل PNG شفاف يُفحص بـ`assets/motion_check.py`، وقيد الحركة في السجل | `skills/core/anicraft-part-animation/SKILL.md`، و`docs/ASSET-LEVELS.md` §5.4 و§5.7، وقيم الحركة في `docs/DESIGN-SYSTEM.md` §2.1 |
 | النص العربي المتحرك، العدّادات، الرسوم البيانية، القوالب، المستويات الشفافة، التجميع | `skills/core/remotion-arabic-motion/SKILL.md`، وللقواعد العامة `skills/tools/remotion-best-practices/SKILL.md` |
 | التركيب 2.5D: الكاميرا، العمق، الإضاءة، الانتقالات، التشطيب، التصدير | `skills/core/book-summary-25d-playbook/SKILL.md`، وللأوامر `skills/tools/effectcraft-motion/SKILL.md` |
 | نقل الأصول والمستويات بين الأدوات | `skills/core/effectcraft-handoff/SKILL.md` |

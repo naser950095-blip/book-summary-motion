@@ -27,6 +27,9 @@ CATEGORIES = {"characters", "objects", "scenes", "icons", "ornaments", "identity
 TOPICS = {"people", "business", "money", "health", "education", "nature", "technology", "emotions", "history", "books"}
 # A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.5)
 MOTION_STATUS = {"tested", "untested"}   # a motion recorded for reuse (docs/ASSET-LEVELS.md §5.7)
+MOTION_KINDS = {"idle", "gesture", "walk"}      # skills/core/anicraft-part-animation/SKILL.md P7
+MOTION_RIGS = {"parenting", "armature"}         # same skill, P1
+STEP_FRAMES = (12, 16)   # a normal walk at 30 fps, docs/DESIGN-SYSTEM.md §2.1 (inferred; pace_note to step out of it)
 SECRET = re.compile(r"(?i)x-amz-(signature|credential|security-token)|[?&](sig|signature|token|access_token|"
                     r"api_key|key|secret|password)=|\bbearer\s+\S|authorization\s*:|\b(r2|cf|aws)_?(token|secret)")
 
@@ -198,6 +201,10 @@ def motion_problems(n, e, c):
         req(isinstance(fr, int) and fr > 0, f"{nm}: frames, a whole number above 0")
         req(isinstance(m.get("loop"), bool), f"{nm}: loop true or false")
         req(str(m.get("ease", "")).strip(), f"{nm}: ease, the easing used between keys")
+        req(m.get("kind") in MOTION_KINDS, f"{nm}: kind must be one of {sorted(MOTION_KINDS)}")
+        req(m.get("rig") in MOTION_RIGS, f"{nm}: rig must be one of {sorted(MOTION_RIGS)}")
+        if m.get("kind") == "walk":
+            walk_problems(req, nm, m, fr, parts)
         req(m.get("status") in MOTION_STATUS, f"{nm}: status must be one of {sorted(MOTION_STATUS)}")
         master = str(c.get("master") or "")
         if m.get("status") == "tested":
@@ -228,6 +235,39 @@ def motion_problems(n, e, c):
                     pose = lambda k: (k[1], k[2] if len(k) == 3 else 1)   # scale 1 when left out
                     req(pose(ks[0]) == pose(ks[-1]), f"{nm}.{part}: a loop ends on the pose it starts on")
     return p
+
+
+def walk_problems(req, nm, m, fr, parts):
+    """A walk cycle (skill P8, P9, R3): timing, travel from stride, and the stance frames of each foot.
+    Problems go through the caller's req."""
+    sp, fps_, tr = m.get("stride_px"), m.get("frames_per_step"), m.get("travel_px_per_frame")
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0
+    req(m.get("rig") == "armature", f"{nm}: a walk plants its feet with IK, so rig must be armature (P1)")
+    req(m.get("loop") is True, f"{nm}: a walk cycle loops")
+    req(num(sp), f"{nm}: stride_px, the stride length in stage px")
+    req(isinstance(fps_, int) and not isinstance(fps_, bool) and fps_ > 0, f"{nm}: frames_per_step, a whole number")
+    req(num(tr), f"{nm}: travel_px_per_frame = stride_px / frames_per_step (P9)")
+    if isinstance(fps_, int) and fps_ > 0:
+        lo, hi = STEP_FRAMES
+        req(lo <= fps_ <= hi or str(m.get("pace_note", "")).strip(),
+            f"{nm}: frames_per_step {fps_} is outside {lo}-{hi} for a normal walk: fix it, or say why in pace_note")
+        if isinstance(fr, int):
+            req(fr == 2 * fps_, f"{nm}: a walk cycle is two steps, so frames must be {2 * fps_}")
+        if num(sp) and num(tr):
+            req(abs(tr - sp / fps_) <= 0.01, f"{nm}: travel_px_per_frame must be {sp / fps_:.3f} "
+                "(stride_px / frames_per_step), or the feet slide (P9)")
+    cs = m.get("contacts")
+    if not isinstance(cs, dict) or not cs:
+        req(False, f"{nm}: contacts, {{foot part: [[first, last], ...]}}, the stance frames of each foot (R3)")
+        return
+    for part, spans in cs.items():
+        req(part in parts, f"{nm}: contacts {part!r} is not in chosen.parts")
+        ok = isinstance(spans, list) and spans and all(
+            isinstance(x, list) and len(x) == 2 and all(isinstance(v, int) and not isinstance(v, bool) for v in x)
+            and 0 <= x[0] <= x[1] for x in spans)
+        req(ok, f"{nm}.contacts.{part}: a list of [first, last] stance frames, 0-based")
+        if ok and isinstance(fr, int):
+            req(all(x[1] < fr for x in spans), f"{nm}.contacts.{part}: frames past frames ({fr})")
 
 
 def validate():
