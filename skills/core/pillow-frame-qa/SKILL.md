@@ -8,7 +8,8 @@ description: Use Python/Pillow as the automated QA lab of the book-summary pipel
 The eye judges, Pillow measures. Every round of `docs/SCENE-WORKFLOW.md` runs these checks on the
 real rendered frames (Remotion draft, EffectCraft draft, final master), not on source assets.
 The pass/fail lists are in `docs/QUALITY-STANDARDS.md`; this skill is how to measure them.
-QA scripts live outside the repository with the other scene code.
+QA scripts written for a scene live outside the repository with the other scene code; general check tools that
+carry nothing from a scene live in `assets/` (`docs/STATUS.md`).
 
 Status tags as in `skills/core/pillow-asset-factory/SKILL.md`.
 
