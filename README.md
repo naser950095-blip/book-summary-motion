@@ -18,10 +18,11 @@ Python/Pillow وRemotion وEffectCraft 0.26.0. التوليفة وتبريرها
 README.md                         هذا الملف
 AGENTS.md                         نقطة الدخول للوكلاء: ما يُقرأ ومتى، وقواعد المشروع
 CLAUDE.md                         يستورد AGENTS.md لـClaude Code
+GEMINI.md                         يستورد AGENTS.md لـGemini CLI (صيغة `@./AGENTS.md` الموثقة)
 docs/
   STATUS.md                       حالة المشروع والقرارات والأسئلة المفتوحة
   PIPELINE.md                     الأدوات الثلاث معًا: التوليفة وتبريرها وعقود التسليم
-  SCENE-WORKFLOW.md               قاعدة العمل الملزمة على المشهد: جولات متكررة والأسئلة الثلاثة
+  SCENE-WORKFLOW.md               قاعدة العمل الملزمة: جولات في كل مهمة إنتاجية، ومعيار التوقف، وما يقوله التسليم
   DESIGN-SYSTEM.md                المصدر الوحيد للألوان والتعتيم والحركة والعمق
   ARABIC-TYPOGRAPHY.md            قواعد النص العربي وزمن القراءة
   SCENE-TEMPLATES.md              مكتبة قوالب المشاهد (T1–T24) وقواعد خريطة الفيديو وبيان الطبقات

@@ -103,6 +103,9 @@ Rules that cross tools:
 - The camera is still or near-still during a line's reading time (`docs/VISUAL-EDITING.md`).
 - Glow and DoF change real contrast: run `skills/core/pillow-frame-qa/SKILL.md` §4 on the
   EffectCraft draft, not only on the Remotion plane.
+- Glow, blur and DoF on text stay inside the caps of `docs/DESIGN-SYSTEM.md` §4 (copied in
+  `skills/core/book-summary-25d-playbook/SKILL.md`), and every effect on text passes
+  `assets/text_clarity_check.py` on a real frame (`skills/core/pillow-frame-qa/SKILL.md` §4.1).
 
 ## 5. Templates for repeated scenes
 

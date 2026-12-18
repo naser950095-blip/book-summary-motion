@@ -19,6 +19,15 @@ metadata:
 > animated Arabic text and counters from Remotion, imported as described in `skills/core/effectcraft-handoff/SKILL.md`.
 > Section 3 "Text" (`layer.newText`) is **not** used for Arabic until RTL shaping is verified in
 > EffectCraft (see `docs/ARABIC-TYPOGRAPHY.md`).
+> **Text clarity caps (added 2026-12-18)**: sharp Arabic text comes before any effect. On any layer that
+> carries text: Glow only on the single keyword of the moment, intensity ≤ 0.7, radius ≤ 14 px at 720p
+> (≤ 21 at 1080p), threshold ≥ 55, never on a whole line or the closing title; no Gaussian Blur; depth of
+> field keeps it in focus while it is read; reading time (`docs/ARABIC-TYPOGRAPHY.md` §8) is never cut.
+> Every effect that touches text is checked on a real frame with `assets/text_clarity_check.py` before
+> delivery. Source of these caps: `docs/DESIGN-SYSTEM.md` §4, which wins. The glow values in this file and in
+> `references/recipes.md` are for logos and images only. The work method (rounds, stop rule, delivery note)
+> is `docs/SCENE-WORKFLOW.md`: its rounds run before the "Show and approve" phase below, and that phase shows the
+> result with its weakest element named.
 
 EffectCraft is an open-source, After Effects-class compositor (alpha, v0.18): compositions made of
 layers (solid, shape, text, footage, null, adjustment, camera, light, 3D primitives, nested comps),

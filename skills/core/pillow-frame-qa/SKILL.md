@@ -49,6 +49,41 @@ frame, compute the WCAG ratio, and compare with `docs/DESIGN-SYSTEM.md` §1 (4.5
 titles and icons). Run it on frames after glow, depth of field and scrim, because EffectCraft
 effects change the real contrast. **practice**
 
+### 4.1 Text clarity after effects
+
+Contrast can pass while glow has already filled the gaps between letters. For every text line that has
+an effect on it (glow, depth of field, blur, scrim, a camera move while it is read) and for the closing
+title, render the same moment twice at the same size: once with every effect on, once with the text
+effects switched off (or the Remotion plane at its rest position over the same background). Then:
+
+```bash
+python3 assets/text_clarity_check.py --ref off.png --frame on.png --box 600,420,1320,560 \
+    --out /outside/the/repo/<scene>/clarity/<beat>
+```
+
+- **sharpness**: mean gradient on the letter edges, effects on ÷ effects off. Limit ≥ 0.75.
+- **halo**: how far the gaps and counters moved toward the ink colour, as a share of the ink contrast. Limit ≤ 0.22.
+- **growth**: how far the ink box spread. Limit ≤ 2 px.
+
+It writes `report.json` and `compare.png` (off | on | difference ×4) for the round log; exit code 1 fails
+the round. The caps on the effect settings are in `docs/DESIGN-SYSTEM.md` §4; when the caps pass and this
+check fails, the check wins.
+
+**inferred**, from a synthetic test (2026-12-18): white Arabic on `hub_dark` at 56 px and 30 px (720p), with a
+stand-in glow made in Pillow (pixels above the threshold blurred and added back), not EffectCraft's own Glow:
+
+| Stand-in glow (threshold, radius, intensity) | 56 px: sharpness, halo | 30 px: sharpness, halo | Result |
+|---|---|---|---|
+| 55, 10, 0.5 | 0.82, 0.14 | 0.87, 0.11 | pass |
+| 55, 14, 0.7 (the cap) | 0.76, 0.21 | 0.84, 0.15 | pass, near the edge at 56 px |
+| 60, 20, 1.2 (logo-sting recipe) | 0.63, 0.33 | 0.78, 0.23 | fail |
+| 40, 30, 2.0 | 0.48, 0.49 | 0.70, 0.30 | fail |
+| Gaussian blur 1.5 px on the text (soft DoF) | 0.47, 0.08 | 0.42, 0.08 | fail |
+
+The growth measure moved by 1 px at most in that test, so it catches only a glow strong enough to thicken
+the ink; sharpness and halo do the work. Calibrate all three on the first real EffectCraft frames and
+write the result in `docs/STATUS.md`.
+
 ## 5. Alpha of planes
 
 For each Remotion plane and Pillow plate:
@@ -86,6 +121,9 @@ Delivery must read `yuv420p`, `tv`, `bt709` ×3. A Remotion render without
 `--color-space=bt709 --pixel-format=yuv420p` came out `yuvj420p`, full range, `bt470bg`. **verified**
 
 ## 10. Write the result
+
+Every check here runs in each round of `docs/SCENE-WORKFLOW.md` on real frames, and its numbers go into the
+round log; a failing check is a known defect, and the task is not delivered with it.
 
 Each check writes one line (pass/fail and the number) to `qa/report.txt`, and the failing ones go
 into the round log of the scene brief (`docs/templates/scene-brief.md` §7).

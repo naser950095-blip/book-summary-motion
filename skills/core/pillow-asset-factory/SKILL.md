@@ -13,6 +13,10 @@ and then moved, lit or revealed by the other two. It also owns automated QA
 Checked on Pillow 13.0.0 with libraqm 0.11.0 (2026-12-16). Status tags: **verified** = run in the
 sandbox trial; **practice** = documented upstream behaviour or common practice, not run here.
 
+Work method: every element and every plate is built in rounds (plan, execute, self-review on the real
+export at its size in the frame, fix, improve), at least two, with no delivery while a fixable defect is
+known, and the delivery names the weakest element and what was done to it (`docs/SCENE-WORKFLOW.md`).
+
 Values (colours, scrim, depth) come from `docs/DESIGN-SYSTEM.md`. Text rules from
 `docs/ARABIC-TYPOGRAPHY.md`. Asset sources from `docs/VISUAL-ASSETS.md`. Scene code and the build
 script stay outside this repository; the snippets below are generic patterns, not scenes.
@@ -148,3 +152,4 @@ three readers: never let a value live in only one tool.
 - [ ] Assets that will be scaled above 100% were rendered larger.
 - [ ] Icons re-tinted to design-system colours and contrast-checked.
 - [ ] No watermark, logo or AI-generated audio anywhere in the scene folder.
+- [ ] At least two rounds on the real export; weakest element named in the round log (`docs/SCENE-WORKFLOW.md`).
