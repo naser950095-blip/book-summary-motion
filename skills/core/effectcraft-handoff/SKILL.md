@@ -29,8 +29,9 @@ verified in this file once it runs on 0.26.0.
 
 ## 2. Import
 
-Commands are written as `command {arguments}`, as in the catalog; put them in the batch file in
-the same entry format the scene-1 build used with `run --commands`.
+Commands are written as `command {arguments}`, as in the catalog, and sent through the EffectCraft MCP server
+(`command_run`, or `command_batch` for a few layers), written by the model itself: no script generates them
+(`WORKFLOW.md` §3.1, limits 5 and 6).
 
 Pillow plate:
 
@@ -65,7 +66,10 @@ try one file, inspect the edges with `render-frame`, and record the right `alpha
 5. A Remotion plane must not need scale above 100% for text; if it does, re-render it larger in
    Remotion instead of scaling up here.
 
-Build a whole scene this way from one `run --commands scene.json` file generated from the manifest.
+Build a whole scene this way through MCP: the model writes the import commands itself, copying each layer's values
+from the manifest, a few layers per `command_batch` call, and looks at a `render_frame` after each call. No script
+generates the commands or a batch file from the manifest, and the CLI's `run --commands` is not used (Rafat's rule,
+2026-12-19: the model works inside the tool, call by call; `WORKFLOW.md` §3.1, limit 5). The call log is a proof file.
 
 ### 3.1 A rigged custom element (parts that move inside it)
 

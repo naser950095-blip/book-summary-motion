@@ -134,7 +134,10 @@ The pose sheet (`rig-sheet.png`) is looked at before AniCraft: every part turns 
 
 ## 5. Build the rig in AniCraft
 
-All commands go through `anicraft_run_script`, one script per step, so a failure names its step.
+All commands go through `anicraft_run_script`, one script per step, so a failure names its step. The model writes every
+command and value in that script itself, after looking at the last `anicraft_render`; no program generates keyframes,
+poses or paths (Rafat's binding rule, 2026-12-19, `WORKFLOW.md` §3.1, limit 5). If the server cannot be reached over MCP,
+stop: no other local way (limit 6).
 
 1. **Document** at the stage size, transparent: `file.new {"width": W, "height": H, "fps": 30}`. **documented**
 2. **One layer and one symbol per part**, bottom to top as in `split.json` (P2):

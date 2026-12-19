@@ -33,7 +33,8 @@ and the hand-off contracts are in `rules/PIPELINE.md`. This playbook covers the 
    chart (`skills/core/remotion-arabic-motion/SKILL.md`); who makes what is in `rules/PIPELINE.md` §3.
    Native EffectCraft text layers are still **not** used for Arabic: RTL shaping inside EffectCraft
    is unverified.
-2. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
+2. **Assemble in EffectCraft** through its MCP server, commands written by the model call by call, never generated and
+   never `run --commands` (`WORKFLOW.md` §3.1, limits 5 and 6; the CLI line below is history). Formerly: `effectcraft-cli run --commands file.json`
    (hundreds of commands in one session; each CLI call is its own session,
    always finish with `--save-as`). Plates and planes come in as 3D layers
    (`skills/core/effectcraft-handoff/SKILL.md`, **to verify** for Remotion sequences).

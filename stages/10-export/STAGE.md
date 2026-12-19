@@ -4,12 +4,12 @@
 قائمة المهارات الإلزامية كانت في `AGENTS.md` §3.2، وخطوات الأدوات في `rules/PIPELINE.md` §4، حتى 2026-12-19.
 
 - **النطاق:** الفيديو كله.
-- **المنفذ:** وكيل بأدوات (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم (`WORKFLOW.md` §4).
+- **المنفذ:** التجميع والفحوص: مهمة Gemini web في وضع Task إن نجح `tools/tools_check.py --stage 10` (`WORKFLOW.md` §6.1)، وإلا الوكيل بأدوات (§6.2). **الرندر النهائي 1080p على Colab بكرت T4** (`AGENTS.md` §6): المنفذ يجهّز المشروع ويكتب سطر التسليم إلى Colab، ولا يرندر النهائي على معالج بلا كرت.
 - **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `rules/QUALITY-STANDARDS.md` §1 و§4 و§6، و`skills/core/remotion-arabic-motion/SKILL.md` (التجميع)، و`skills/core/pillow-frame-qa/SKILL.md`.
 - **مراجع عند الحاجة:** `rules/PIPELINE.md` §5، و`stages/09-sound/SOUND.md` §5.
 - **الجولات:** لا جولات تصميم؛ الفحص كله قبل التسليم، وأي فشل يعود إلى مرحلته.
 - **مجلد العمل:** `~/bsm/books/<video-id>/` في بيئتك بعد فحصه أول المحادثة (`WORKFLOW.md` §2.1)، ومخرجات هذه المرحلة في `renders/` و`scenes/scene_XX/renders/` داخله. لا ملف للكتاب خارجه.
-- **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): Remotion أو ffmpeg للتجميع، وColab بكرت T4 مع `effectcraft-cli --gpu render` للرندر النهائي، وffprobe.
+- **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): Remotion أو ffmpeg للتجميع، وffprobe، وColab بكرت T4 مع `effectcraft-cli --gpu render` للرندر النهائي (سطر الأوامر هنا الاستثناء الموثق الوحيد، `stages/06-assets/ASSET-LEVELS.md` §5.0).
 - **ملفات الإثبات** (في جدول الأدوات عند التسليم): سجل الرندر على Colab، وتقرير ffprobe، ولوحة لقطات الفيديو كله، في `renders/`.
 
 ## 1. الخطوات
