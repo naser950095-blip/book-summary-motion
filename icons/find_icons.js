@@ -25,7 +25,7 @@ const { NM, LIBS, LICENSES, loadSvg, splitSvg, effectiveStroke } = require("./li
 
 const SURFACES = {
   hub_dark: "#0F071C", night_alert_grid: "#240814", daylight_cream: "#F2DEC8",
-  deep_metaphor_navy: "#091226", card_white: "#FFFFFF",
+  deep_metaphor_navy: "#0C1E3E", card_white: "#FFFFFF",
 };
 const INK_LIGHT = "#FFFDF9", INK_DARK = "#1C1421";
 

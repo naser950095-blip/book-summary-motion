@@ -56,7 +56,9 @@
 
 ## 4. التدفق لكل مشهد
 
-1. **بطاقة المشهد** (`docs/templates/scene-brief.md`) على القالب المكتوب للمشهد في خريطة الفيديو (`docs/SCENE-TEMPLATES.md` §2)، وفيها عمود «الأداة» لكل عنصر.
+0. **التصميم المسبق** (`docs/PREPRODUCTION.md`): إطارات أسلوب الكتاب معتمدة قبل أي مشهد، ولوحة قصة لكل مشهد، وأنيماتيك الفصل معتمد
+   قبل فتح EffectCraft لأي مشهد فيه. مستويات Remotion النهائية تُبنى من تركيبة الأنيماتيك نفسها.
+1. **بطاقة المشهد** (`docs/templates/scene-brief.md`) على القالب المكتوب للمشهد في خريطة الفيديو (`docs/SCENE-TEMPLATES.md` §2)، وفيها عمود «الأداة» لكل عنصر، ولوحة القصة في §3.1.
 2. **Pillow**: يصنع الأصول الثابتة ويكتب بيان الطبقات (`docs/templates/layer-manifest.example.json`).
 3. **Remotion**: يقرأ البيان نفسه، ويصنع النص المتحرك والعدّادات، ويصدّر مستويات العمق الشفافة، ومسودة 2D سريعة للتوقيت.
    **وبالتوازي AniCraft** لكل عنصر مرسوم يتحرك من داخله: تقسيم بالفحص، ثم تحريك عبر MCP، ثم تسلسل PNG شفاف في `planes/`
@@ -72,10 +74,15 @@
 
 ## 5. عقود التسليم
 
-### بنية مجلد المشهد (خارج المستودع)
+### بنية مجلد الكتاب والمشهد (خارج المستودع)
 
 ```
+<book>/
+  video-map.md         خريطة الفيديو المنسوخة
+  style-frames/        إطارات الأسلوب، palette.json، تقرير palette_check، بطاقة أسلوب الكتاب (docs/PREPRODUCTION.md §2)
+  animatic/            chapter-<n>-v<k>.mp4 ولوحة لقطاته (docs/PREPRODUCTION.md §4)
 scene_XX/
+  storyboard/          إطار خشن لكل إيقاع، ولوحة لقطات للمشهد (docs/PREPRODUCTION.md §3)
   manifest.json        بيان الطبقات: المصدر الوحيد للمواضع والأزمنة والقيم
   plates/              أصول Pillow: PNG بألفا مستقيمة (straight)، sRGB
   planes/<plane-id>/   مستويات Remotion: تسلسل PNG ‏element-0000.png ... أو ملف ProRes 4444 واحد،
