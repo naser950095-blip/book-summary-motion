@@ -5,11 +5,11 @@ description: Use Python/Pillow as the automated QA lab of the book-summary pipel
 
 # Pillow frame QA
 
-The eye judges, Pillow measures. Every round of `docs/SCENE-WORKFLOW.md` runs these checks on the
+The eye judges, Pillow measures. Every round of `rules/ROUNDS.md` runs these checks on the
 real rendered frames (Remotion draft, EffectCraft draft, final master), not on source assets.
-The pass/fail lists are in `docs/QUALITY-STANDARDS.md`; this skill is how to measure them.
+The pass/fail lists are in `rules/QUALITY-STANDARDS.md`; this skill is how to measure them.
 QA scripts written for a scene live outside the repository with the other scene code; general check tools that
-carry nothing from a scene live in `assets/` (`docs/STATUS.md`).
+carry nothing from a scene live in `tools/` (`project/STATUS.md`).
 
 Status tags as in `skills/core/pillow-asset-factory/SKILL.md`.
 
@@ -38,14 +38,14 @@ Render the same line, font file, weight and size in both tools on the same backg
 2. Align by searching offsets of ±3 px, and count pixels differing by more than 50%.
 
 Pass: ink boxes equal within 2 px, and under 2% of ink pixels differ. **verified** on the
-`docs/ARABIC-TYPOGRAPHY.md` §10 line: both 1830×95 px, 0.90% differing, mean difference 4/255.
+`rules/ARABIC-TYPOGRAPHY.md` §10 line: both 1830×95 px, 0.90% differing, mean difference 4/255.
 A larger difference means a font fallback, a wrong weight axis, letter spacing, or a missing
 `lang="ar"`: stop and fix before animating.
 
 ## 4. Contrast
 
 Sample the text pixels (ink mask from §3) and the background directly behind them on the actual
-frame, compute the WCAG ratio, and compare with `docs/DESIGN-SYSTEM.md` §1 (4.5:1 text, 3:1 large
+frame, compute the WCAG ratio, and compare with `rules/DESIGN-SYSTEM.md` §1 (4.5:1 text, 3:1 large
 titles and icons). Run it on frames after glow, depth of field and scrim, because EffectCraft
 effects change the real contrast. **practice**
 
@@ -57,7 +57,7 @@ title, render the same moment twice at the same size: once with every effect on,
 effects switched off (or the Remotion plane at its rest position over the same background). Then:
 
 ```bash
-python3 assets/text_clarity_check.py --ref off.png --frame on.png --box 600,420,1320,560 \
+python3 tools/text_clarity_check.py --ref off.png --frame on.png --box 600,420,1320,560 \
     --out /outside/the/repo/<scene>/clarity/<beat>
 ```
 
@@ -66,7 +66,7 @@ python3 assets/text_clarity_check.py --ref off.png --frame on.png --box 600,420,
 - **growth**: how far the ink box spread. Limit ≤ 2 px.
 
 It writes `report.json` and `compare.png` (off | on | difference ×4) for the round log; exit code 1 fails
-the round. The caps on the effect settings are in `docs/DESIGN-SYSTEM.md` §4; when the caps pass and this
+the round. The caps on the effect settings are in `rules/DESIGN-SYSTEM.md` §4; when the caps pass and this
 check fails, the check wins.
 
 **inferred**, from a synthetic test (2026-12-18): white Arabic on `hub_dark` at 56 px and 30 px (720p), with a
@@ -82,7 +82,7 @@ stand-in glow made in Pillow (pixels above the threshold blurred and added back)
 
 The growth measure moved by 1 px at most in that test, so it catches only a glow strong enough to thicken
 the ink; sharpness and halo do the work. Calibrate all three on the first real EffectCraft frames and
-write the result in `docs/STATUS.md`.
+write the result in `project/STATUS.md`.
 
 ## 5. Alpha of planes
 
@@ -122,8 +122,8 @@ Delivery must read `yuv420p`, `tv`, `bt709` ×3. A Remotion render without
 
 ## 10. Write the result
 
-Every check here runs in each round of `docs/SCENE-WORKFLOW.md` on real frames, and its numbers go into the
+Every check here runs in each round of `rules/ROUNDS.md` on real frames, and its numbers go into the
 round log; a failing check is a known defect, and the task is not delivered with it.
 
 Each check writes one line (pass/fail and the number) to `qa/report.txt`, and the failing ones go
-into the round log of the scene brief (`docs/templates/scene-brief.md` §7).
+into the round log of the scene brief (`stages/04-storyboard/scene-brief.md` §7).

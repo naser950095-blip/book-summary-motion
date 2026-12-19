@@ -3,7 +3,7 @@ name: dan-koe
 description: Makes Dan Koe style minimal black-and-white line art for a reel. One white dot on pure black grows into a hairline tree that splits in two at every step, the tips light up, a pulse ring and sparks go off, and one quiet lowercase line swaps to a second. Use when the user runs /dan-koe or asks for Dan Koe style visuals, calm black and white motion graphics about choices, habits or compounding, or line art with one moving dot.
 ---
 
-> **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `docs/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `docs/PIPELINE.md` describes. Take: the minimal look (pure black, hairline strokes, one line of text, one idea of one-into-many). Our lowercase/Latin rules do not apply to Arabic text. Licence of the upstream copy: unverified.
+> **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `rules/`, `stages/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `rules/PIPELINE.md` describes. Take: the minimal look (pure black, hairline strokes, one line of text, one idea of one-into-many). Our lowercase/Latin rules do not apply to Arabic text. Licence of the upstream copy: unverified.
 
 # /dan-koe
 

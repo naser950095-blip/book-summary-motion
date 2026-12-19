@@ -1,0 +1,24 @@
+# المرحلة 08: مونتاج EffectCraft
+
+مدخلها ومخرجها ومعيار إنجازها وبوابتها ومكان حفظها في جدول `WORKFLOW.md` §3؛ هذا الملف يقول كيف تُنجز وماذا يُقرأ لها.
+قائمة المهارات الإلزامية كانت في `AGENTS.md` §3.2، وخطوات الأدوات في `rules/PIPELINE.md` §4، حتى 2026-12-19.
+
+- **النطاق:** كل مشهد، بعد اعتماد أنيماتيك فصله.
+- **المنفذ:** وكيل بأدوات (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم (`WORKFLOW.md` §4).
+- **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `rules/STYLE-GUIDE.md`، و`skills/core/book-summary-25d-playbook/SKILL.md`، و`skills/core/effectcraft-handoff/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md`، و`rules/DESIGN-SYSTEM.md` §4، وبطاقة المشهد.
+- **مراجع عند الحاجة:** `skills/tools/effectcraft-motion/SKILL.md` للأوامر، و`rules/VISUAL-EDITING.md`، و`rules/QUALITY-STANDARDS.md` §2–§4.
+- **الجولات:** جولتان على الأقل (`rules/ROUNDS.md` §2)، ولقطة كل إيقاع وكل انتقال في كل جولة.
+
+## 1. الخطوات
+
+1. **EffectCraft عبر MCP**: يستورد أصول Pillow ومستويات Remotion وتسلسلات AniCraft، ويرتبها بقيم z، ويضيف الكاميرا والضوء والتشطيب
+   (`skills/core/effectcraft-handoff/SKILL.md`، و`skills/core/book-summary-25d-playbook/SKILL.md`).
+2. **المسودة 720p** محليًا إلى `drafts/`، و`render_frame` لكل إيقاع وكل انتقال، وكل نص عليه مؤثر يُفحص بـ`tools/text_clarity_check.py`.
+3. **البوابة 4**: تُعرض المسودة ولوحة لقطاتها بجانب أقرب إطار أسلوب، ونتائج الفحص، على رافت. لا تصدير نهائي للمشهد قبل موافقته
+   (`rules/QUALITY-STANDARDS.md` §5). بعدها الماستر إلى `renders/`.
+
+## 2. قائمة الفحص
+
+- [ ] `rules/QUALITY-STANDARDS.md` §2–§4 بلا فشل، وحدود وضوح النص (`rules/DESIGN-SYSTEM.md` §4) مقيسة.
+- [ ] الإيقاعات مطابقة للأنيماتيك المعتمد، وكل فرق أكثر من 0.5 ث مكتوب السبب في البطاقة.
+- [ ] رافت وافق على المسودة، والموافقة في ملف الحالة بتاريخها.

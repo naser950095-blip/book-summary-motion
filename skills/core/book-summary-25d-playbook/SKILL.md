@@ -9,13 +9,13 @@ Written from the verified scene-1 build of «فن اللامبالاة» (2026-1
 EffectCraft 0.26.0, 38 layers, 1280×720 test). Read together with
 `skills/core/antidote-explainer-video/SKILL.md` (style) and `skills/tools/effectcraft-motion/SKILL.md`
 (tool operation). Every number here (colours, scrim, easing, depth, camera, effect values) is
-also kept in `docs/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
-`docs/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `docs/SCENE-TEMPLATES.md`.
-Checks before any render: `docs/QUALITY-STANDARDS.md`. How every montage task is worked (at least two
+also kept in `rules/DESIGN-SYSTEM.md`, which wins if the two ever differ. Arabic text rules:
+`rules/ARABIC-TYPOGRAPHY.md`. Scene shapes and the layer manifest: `rules/SCENE-TEMPLATES.md`.
+Checks before any render: `rules/QUALITY-STANDARDS.md`. How every montage task is worked (at least two
 rounds of plan, execute, self-review on real frames, fix, improve; no delivery with a known defect;
-the delivery names the weakest element): `docs/SCENE-WORKFLOW.md`.
+the delivery names the weakest element): `rules/ROUNDS.md`.
 
-Layers (`docs/RULE-LAYERS.md`): **Depth rules** and **Text clarity limits** are `[binding]`; transitions,
+Layers (`rules/RULE-LAYERS.md`): **Depth rules** and **Text clarity limits** are `[binding]`; transitions,
 effect values and style anchors are `[guideline]` (pick what serves the scene, depart with a written reason in the
 scene brief §5.2); the shot idea itself is `[creative]`, proposed at the storyboard.
 
@@ -25,12 +25,12 @@ Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 bui
 ## Pipeline
 
 Pillow, Remotion and EffectCraft work together on every scene, each at full strength; the split
-and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the EffectCraft part:
+and the hand-off contracts are in `rules/PIPELINE.md`. This playbook covers the EffectCraft part:
 2.5D assembly, camera, depth, light and finishing.
 
 1. **Inputs**: Pillow plates and the layer manifest (`skills/core/pillow-asset-factory/SKILL.md`)
    and Remotion transparent PNG-sequence planes for every animated Arabic line, meter, counter and
-   chart (`skills/core/remotion-arabic-motion/SKILL.md`); who makes what is in `docs/PIPELINE.md` §3.
+   chart (`skills/core/remotion-arabic-motion/SKILL.md`); who makes what is in `rules/PIPELINE.md` §3.
    Native EffectCraft text layers are still **not** used for Arabic: RTL shaping inside EffectCraft
    is unverified.
 2. **Assemble in EffectCraft** via `effectcraft-cli run --commands file.json`
@@ -42,7 +42,7 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
    This batch syntax is the one proven on 0.26.0; `skills/tools/effectcraft-motion/SKILL.md`
    documents an older `run <id> <json>` form from 0.18.
 3. **QA with snapshots** (`render-frame` at each beat + transitions, measured with
-   `skills/core/pillow-frame-qa/SKILL.md`) before any full render, in every round of `docs/SCENE-WORKFLOW.md`.
+   `skills/core/pillow-frame-qa/SKILL.md`) before any full render, in every round of `rules/ROUNDS.md`.
    Never render blind.
 4. **Render**: drafts locally (`--quality draft`, ~2.7fps at 720p CPU, **verified**).
    Finals at 1920×1080 on Colab GPU (`effectcraft-cli --gpu render ...`):
@@ -50,10 +50,10 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
    support in that build and the speed are unconfirmed. Until it runs, plan a
    local 1080p render as the fallback. Render the picture with `--audio off`;
    music and sound effects, when used, are mixed outside and muxed at
-   delivery (`docs/SOUND.md`).
+   delivery (`stages/09-sound/SOUND.md`).
    Master: ProRes 422 HQ (listed on 0.18; confirm with `renderQueue.formats`
    on 0.26.0); delivery H.264 encoded from the master (command in
-   `docs/QUALITY-STANDARDS.md`).
+   `rules/QUALITY-STANDARDS.md`).
 
 ## Depth rules (learned the hard way) [binding]
 
@@ -67,7 +67,7 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
   centre by the same factor.
 - Moving from the 720p test to the 1080p final: multiply every z above by 1.5
   so z/Z stays constant and the parallax looks the same (table in
-  `docs/DESIGN-SYSTEM.md` §3, **to verify** on the first 1080p render).
+  `rules/DESIGN-SYSTEM.md` §3, **to verify** on the first 1080p render).
 - Camera at z = −Z makes the z=0 plane render 1:1. Animate dolly/pan in
   small moves (push in on clutter, settle for the key phrase, pull back
   for resource cards, final push on the book). Enable DOF with a low
@@ -75,7 +75,7 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
 
 ## Transitions between beats [guideline]
 
-- Every transition has a story reason and comes from the approved list in `docs/VISUAL-EDITING.md` §2.1 (which wins),
+- Every transition has a story reason and comes from the approved list in `rules/VISUAL-EDITING.md` §2.1 (which wins),
   or is a new type approved at the chapter's animatic; the book's style card may prefer some types.
   A crossfade between groups is the **Dissolve** type and is used only for memory and callbacks
   (10–15 frames), never as the default way between beats.
@@ -100,7 +100,7 @@ Values below were set at 720p. Pixel-based values (shadow distance and softness,
 glow radius, blur) may need ×1.5 at 1080p: compare one frame at both sizes before
 locking them.
 
-- Drop Shadow on cards and book cover with the shadow tokens in `docs/DESIGN-SYSTEM.md` §5
+- Drop Shadow on cards and book cover with the shadow tokens in `rules/DESIGN-SYSTEM.md` §5
   (`shadow-near` at rest: distance 21, softness 33 at 1080p, which is the scene-1 value 14 / 22
   at 720p × 1.5), cast down-right from the one key light at the top left. Check the direction
   on a real frame (**to verify** in EffectCraft).
@@ -111,7 +111,7 @@ locking them.
 
 ## Text clarity limits (hard caps, every scene and every template) [binding]
 
-Copied from `docs/DESIGN-SYSTEM.md` §4, which wins if the two ever differ. Sharp, readable Arabic
+Copied from `rules/DESIGN-SYSTEM.md` §4, which wins if the two ever differ. Sharp, readable Arabic
 comes before any effect. Added after a test run (2026-12-18) in which the closing text was glowed
 until its letters blurred. The caps are **inferred** from the scene-1 values and a synthetic test,
 and are calibrated on the next scene.
@@ -123,16 +123,16 @@ and are calibrated on the next scene.
   look, it never raises the glow.
 - No Gaussian Blur on text. Depth of field keeps a text layer in focus for its whole reading time.
   Motion blur on text only while it enters or exits.
-- Reading time is never shortened: `docs/ARABIC-TYPOGRAPHY.md` §8 is a minimum, counted from the
+- Reading time is never shortened: `rules/ARABIC-TYPOGRAPHY.md` §8 is a minimum, counted from the
   moment the line is fully visible, and no transition, effect or music cue cuts into it.
 - The logo-sting recipe in `skills/tools/effectcraft-motion/references/recipes.md` (intensity 1.2,
   radius 20) is for logos and images only, never for text, the closing included.
 - **Any effect that touches text is checked on a real frame before delivery**: `render_frame` with
   the effects on, and again with the text effects off, then
-  `python3 assets/text_clarity_check.py --ref <off>.png --frame <on>.png --box <text box>`
+  `python3 tools/text_clarity_check.py --ref <off>.png --frame <on>.png --box <text box>`
   (`skills/core/pillow-frame-qa/SKILL.md` §4.1). The measured limit wins over the parameter caps:
   if the caps pass and the check fails, lower intensity, then radius, and write it in the round log.
-  An effect that breaks a cap is a known defect: no delivery with it (`docs/SCENE-WORKFLOW.md`).
+  An effect that breaks a cap is a known defect: no delivery with it (`rules/ROUNDS.md`).
 - Book cover entrance: pop scale + rotationY from −26° settling to 0.
 
 ## Known losses to fix in finals
@@ -144,16 +144,16 @@ and are calibrated on the next scene.
   Remotion trial (**verified** on the Remotion side, import **to verify**).
   Inside EffectCraft alone, keyframe a mask/clip so the level drains gradually.
 - Character micro-motion (bobbing, floating cards) must be re-keyframed
-  per layer; add gentle float keys (amplitude in `docs/DESIGN-SYSTEM.md` §2)
+  per layer; add gentle float keys (amplitude in `rules/DESIGN-SYSTEM.md` §2)
   to the character and props so nothing sits dead still. **Never float text
   layers or the key phrase**: settled text stays still until it exits.
 
 ## Style anchors (Antidote) [guideline]
 
-Colour tokens: `docs/DESIGN-SYSTEM.md` §1 (hub `#0F071C`, cream `#F2DEC8`,
+Colour tokens: `rules/DESIGN-SYSTEM.md` §1 (hub `#0F071C`, cream `#F2DEC8`,
 yellow `#F6C927`, ink `#1C1421`, and the accents). Tilted yellow ribbon tags,
 white polaroid cards, RTL layout with the protagonist on the right, cards
 revealed right-to-left, a visual beat every 2.5–4.5s without cutting any text
-short of its reading time, icons and images per `docs/VISUAL-ASSETS.md`,
+short of its reading time, icons and images per `stages/06-assets/VISUAL-ASSETS.md`,
 no voiceover for now (music and effects allowed per
-`docs/SOUND.md`) — on-screen text carries the meaning. Length 8–18 minutes.
+`stages/09-sound/SOUND.md`) — on-screen text carries the meaning. Length 8–18 minutes.

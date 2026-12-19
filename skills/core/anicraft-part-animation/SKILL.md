@@ -1,15 +1,15 @@
 ---
 name: anicraft-part-animation
-description: Animate the parts of a custom VectorCraft element inside the element (arms, head, a scale's beam, a character's idle, gesture or walk) in AniCraft through its MCP server, and export a transparent PNG sequence for EffectCraft. Use after assets/vector_rig_check.py passes with --split, whenever a drawn element must move from inside, when choosing between layer parenting and bones/IK, and when a motion is recorded in or rebuilt from the asset registry.
+description: Animate the parts of a custom VectorCraft element inside the element (arms, head, a scale's beam, a character's idle, gesture or walk) in AniCraft through its MCP server, and export a transparent PNG sequence for EffectCraft. Use after tools/vector_rig_check.py passes with --split, whenever a drawn element must move from inside, when choosing between layer parenting and bones/IK, and when a motion is recorded in or rebuilt from the asset registry.
 ---
 
 # AniCraft: in-element part animation (VectorCraft → AniCraft → EffectCraft)
 
 AniCraft is the part-animation loop of the custom element path (Rafat's decision, 2026-12-17;
-`docs/ASSET-LEVELS.md` §5 and §5.4). VectorCraft draws the element with `part-*` groups and
+`stages/06-assets/ASSET-LEVELS.md` §5 and §5.4). VectorCraft draws the element with `part-*` groups and
 `pivot-*` joints, AniCraft moves the parts around their joints over MCP and exports a transparent
 PNG sequence, and EffectCraft finishes the whole scene over MCP. Remotion (animated Arabic text,
-counters) and Pillow (plates) work in parallel on the same scene (`docs/PIPELINE.md`).
+counters) and Pillow (plates) work in parallel on the same scene (`rules/PIPELINE.md`).
 
 **Status.** AniCraft is an **early alpha** ("not yet for production animation work", its README).
 Every step and rule below carries one tag, and the tag is the whole claim:
@@ -22,22 +22,22 @@ Every step and rule below carries one tag, and the tag is the whole claim:
 
 A rule that is documented or inferred is a plan, not a proven step: say so before a scene depends on it.
 
-**Layers** (`docs/RULE-LAYERS.md`; a second axis, separate from the status tags above):
+**Layers** (`rules/RULE-LAYERS.md`; a second axis, separate from the status tags above):
 
 - `[binding]`: measurable correctness that breaks the motion silently: P2, P6, P9, P10, E1, E2, E5, the walker's root
   without easing in E7, E9, E10, R3–R6, F1 and F2. A failure is a known defect.
 - `[guideline]`: the rig choice and the values: P1, P3–P5, P7, P8, E3, E4, E6, E8, E11–E15 and their numbers in
-  `docs/DESIGN-SYSTEM.md` §2.1. Depart with a reason in the motion record or the scene brief §5.2.
+  `rules/DESIGN-SYSTEM.md` §2.1. Depart with a reason in the motion record or the scene brief §5.2.
 - `[creative]`: the performance: which gesture, which pose, its timing and attitude. For a key or identity element,
   show **two different performances** of the key moment on `keys.png` before finishing, and recommend one
-  (`docs/RULE-LAYERS.md` §3). The rules make a motion correct; they do not make it interesting.
+  (`rules/RULE-LAYERS.md` §3). The rules make a motion correct; they do not make it interesting.
 
 AniCraft is a clean-room rebuild of Adobe Animate in Rust: native `.anicraft` files (JSON), a desktop
 app, a headless `anicraft-cli`, and an MCP server. Commands change between builds: before the first run
 in a session, list them with the MCP tool `anicraft_commands` (filter `import`, `transform`, `export`,
 `tween`, `bone`, `parent`) and use the ids and params it returns over the ones written here.
 
-Rule ids: P plan, E execute, R review, F fix. They are the rounds of `docs/SCENE-WORKFLOW.md` for this task
+Rule ids: P plan, E execute, R review, F fix. They are the rounds of `rules/ROUNDS.md` for this task
 (at least two full rounds, no delivery while a fixable defect is known, the delivery names the weakest moving
 part and what was done to it), and map
 one to one to the research report of 2026-12-18 (Arabic ids ت، ن، ر، ص in the same order).
@@ -48,7 +48,7 @@ one to one to the research report of 2026-12-18 (Arabic ids ت، ن، ر، ص in
   (`file.export_png_sequence` with `"background": false`; the default `true` paints the stage colour). **verified**
   (transparent PNG export in Rafat's test; the parameter name is **documented**).
 - Not Lottie, GIF, WebM/MP4, SWF or SVG frames: none of them is tested in EffectCraft, and video loses alpha.
-- 1920×1080 pipeline at **30 fps** (`docs/PIPELINE.md` §5). The stage is the element's own canvas, not the
+- 1920×1080 pipeline at **30 fps** (`rules/PIPELINE.md` §5). The stage is the element's own canvas, not the
   frame: its size and fps come from `anicraft/split.json` (§3). "Frame" below means a frame at 30 fps.
 - Alpha edges are checked before EffectCraft (`skills/core/pillow-frame-qa/SKILL.md`): RGBA, real 0–255
   alpha, no dark or light halo on anti-aliased edges. Whether AniCraft writes straight or premultiplied
@@ -69,7 +69,7 @@ anicraft-cli mcp --automation-read-root <check folder>/anicraft \
 - A command that would replace a file or lose unsaved work is refused until its params carry
   `"confirm": true`. **documented**
 - Registering the server in the device or environment settings is Rafat's; the agent never edits settings.
-- MCP is the route (`docs/ASSET-LEVELS.md` §5.0). The CLI (`anicraft-cli exec/run/render-seq`) is not used
+- MCP is the route (`stages/06-assets/ASSET-LEVELS.md` §5.0). The CLI (`anicraft-cli exec/run/render-seq`) is not used
   for production work, except `anicraft-cli --version` to write the build into the motion record.
 
 **First runs, in this order** (each one tests what the next depends on; write each result in §12):
@@ -87,12 +87,12 @@ names, so nothing is left to rotate around a joint, and the pivot circles become
 (Rafat's test, 2026-12-17).
 
 ```bash
-python3 assets/vector_rig_check.py <name>.svg --id drawn.<name> --size <largest px> --min-size <px> \
+python3 tools/vector_rig_check.py <name>.svg --id drawn.<name> --size <largest px> --min-size <px> \
     --angle 15 --out <check folder> --sheet --split [--walk]
 ```
 
 `--split` writes only when **every gate passes**, including the anatomical pivot gates
-(`docs/ASSET-LEVELS.md` §5.3): no two pivots at one point, every pivot on its own part, every child's
+(`stages/06-assets/ASSET-LEVELS.md` §5.3): no two pivots at one point, every pivot on its own part, every child's
 joint on its parent. A rig whose pivots were never placed at real joints fails here, not in AniCraft.
 `--walk` adds the walking-character warning of P3. The coarse joint-overlap warning of P5 runs always.
 
@@ -117,7 +117,7 @@ The pose sheet (`rig-sheet.png`) is looked at before AniCraft: every part turns 
 | **P5** Overlapping round joints | Each part reaches under its neighbour with a round overlap around the pivot, so turning shows no gap. | Pose sheet at ±15° shows no gap; `vector_rig_check.py` warns (coarse, from boxes) when a joint is not inside both parts; then R5. | **inferred**: [ToonBoom] says articulations are needed, not their shape |
 | **P6** Limits before keys | Every knee and elbow gets min and max angles before its first key, so no joint bends backwards. | `bone.info` shows limits on every knee and elbow; the numbers are in the identity card §2. | **documented** `bone.set_limits` [commands]; bend direction in Limb IK [CA-body] |
 | **P7** Motion spec before keys | kind (`idle`, `gesture`, `walk`), length, loop, and the key poses with their frames. | The fields sit in the registry record (or the scene's notes for a one-off) before the build. | **inferred** |
-| **P8** Walk timing | Two steps per second = 15 frames per step at 30 fps; a full cycle = two steps = 30 frames. Normal walk: 12–16 frames per step, fewer is faster (`docs/DESIGN-SYSTEM.md` §2.1). | `frames_per_step` in the record is 12–16, or `pace_note` says why not (`validate`). | Two steps per second **documented** [CA-body]; the range **inferred**. [Adobe-walk]'s "8 frames" names no frame rate, so it is not used |
+| **P8** Walk timing | Two steps per second = 15 frames per step at 30 fps; a full cycle = two steps = 30 frames. Normal walk: 12–16 frames per step, fewer is faster (`rules/DESIGN-SYSTEM.md` §2.1). | `frames_per_step` in the record is 12–16, or `pace_note` says why not (`validate`). | Two steps per second **documented** [CA-body]; the range **inferred**. [Adobe-walk]'s "8 frames" names no frame rate, so it is not used |
 | **P9** Travel from stride | `travel_px_per_frame = stride_px / frames_per_step`. For a walk in place, EffectCraft moves the plane at exactly this speed, linearly. | The slope of the plane's position keys in EffectCraft = record value × plane scale; `validate` checks the formula. | Body Speed 100% "to avoid the feet appearing to slide" **documented** [CA-body]; formula and use **inferred** |
 | **P10** One controller per part | A part driven by IK gets no hand rotation key; a part on an armature gets no motion tween. | No `rotation` keys on armature parts outside `bone.pose`. | **documented**: Walk and Limb IK on one puppet "may cause problems" [CA-body]; motion tweens refused on armature layers [ADR0043] |
 
@@ -170,8 +170,8 @@ All commands go through `anicraft_run_script`, one script per step, so a failure
 | **E1** Parent at frame 0 | See §5 step 4. | `layer.parents {"frame": 0}` = `split.json`; frame 0 = clean SVG. | **documented** [ADR0113] |
 | **E2** Rotation only below the root | Position and scale on the root only; rotation on the rest. Exception: breathing (E8). | No `x`, `y` or `scale` keys on a non-root part except breathing. | **documented** [Godot] ("to avoid unwanted position and scale paths") |
 | **E7** Easing | Limb swings and gestures ease in and out; a walker's root travel has **no ease**, or its speed changes and the foot slides. Pick easings with `ease.list` (Classic, nine families from Quad to Elastic with in, out and in-out, and custom curves; [tweens]), not from a count. | Root position step between frames is constant ±0.5 px in a walk. | Slow in and out **documented** [12P]; eased pose tweens **documented** [ADR0043]; the root rule **inferred** |
-| **E10** Expressions and hand poses swap, never warp | One graphic symbol per face or hand, one named frame per expression; switch with `element.set_loop {"loop": "single_frame", "first_frame": <n>}` as a key. | Never two expressions visible at once; frame names in the identity card. | Command **documented** [commands]; swap sets **documented** [CA-swap]. **Not supported by our split yet**: it needs expression frames drawn in VectorCraft and a split that exports one symbol with several frames (`docs/STATUS.md`) |
-| **E12** Overlap | A child lags its parent by 2–4 frames, or soft parts (hair, scarf, a book page) get a spring on their bone. Springs stay off while posing and go on before export. | The forearm's rotation peak comes 2–4 frames after the upper arm's. | Drag and overlap **documented** [12P]; `bone.set_spring`, `bone.enable_springs` **documented** [ADR0084]; the frames **inferred**, matching the 2–4 frame tracking lag in `docs/DESIGN-SYSTEM.md` §2 |
+| **E10** Expressions and hand poses swap, never warp | One graphic symbol per face or hand, one named frame per expression; switch with `element.set_loop {"loop": "single_frame", "first_frame": <n>}` as a key. | Never two expressions visible at once; frame names in the identity card. | Command **documented** [commands]; swap sets **documented** [CA-swap]. **Not supported by our split yet**: it needs expression frames drawn in VectorCraft and a split that exports one symbol with several frames (`project/STATUS.md`) |
+| **E12** Overlap | A child lags its parent by 2–4 frames, or soft parts (hair, scarf, a book page) get a spring on their bone. Springs stay off while posing and go on before export. | The forearm's rotation peak comes 2–4 frames after the upper arm's. | Drag and overlap **documented** [12P]; `bone.set_spring`, `bone.enable_springs` **documented** [ADR0084]; the frames **inferred**, matching the 2–4 frame tracking lag in `rules/DESIGN-SYSTEM.md` §2 |
 | **E13** No twins | Arms or legs never move identically at the same time: 1–2 frames apart or a different range. | No two mirrored parts share a curve frame for frame. | Principle **documented** [12P] ("twins" look lifeless); the offset **inferred** |
 | **E14** Soft parts with Asset Warp | `warp.pin_add`, `warp.pin_move` with as few pins as possible; never on a symbol (shapes and bitmaps only). Pin the rigid parts. | Pin count per shape in the record's notes. | "Use as few pins as possible" **documented** [AE-puppet]; the symbol limit **documented** [tweens] |
 | **E15** Squash and stretch for props only | Keep area (constant volume) on a falling book or a ball, not on a character's rigid limbs. | No Keep-area tween on a character part. | Tool **documented** [tweens]; props only **inferred** |
@@ -183,7 +183,7 @@ Springs are computed, not stored: preview = export, and a bounce fades out withi
 ### 7.1 Values
 
 Numbers for breathing, head tilt, blinks, anticipation, settle and overlap are **proposed and inferred**, and live
-in `docs/DESIGN-SYSTEM.md` §2.1 (the only source of values, `AGENTS.md` §5). Calibrate them in the first scene.
+in `rules/DESIGN-SYSTEM.md` §2.1 (the only source of values, `AGENTS.md` §5). Calibrate them in the first scene.
 The allowed range per part comes from the identity card (`assets/identity/<id>.md` §2). Follow-through and
 overshoot on limbs are fine; not on text (there is none in a drawn element).
 
@@ -227,12 +227,12 @@ own group, the leg pinned to the body with a Hinge attach style ([CA-attach]).
 
 ## 8. Review round: measurable checks
 
-`assets/motion_check.py` runs R2–R6 on the exported PNG sequence (Pillow), with joint and foot positions from a
+`tools/motion_check.py` runs R2–R6 on the exported PNG sequence (Pillow), with joint and foot positions from a
 tracks file the agent writes from `bone.info` (armature joints) or the `space` matrices of `layer.parents` ×
 `pivot_px` (parenting). It is a check tool, not scene code. The sequence and tracks stay outside the repo.
 
 ```bash
-python3 assets/motion_check.py <scene>/planes/<id>-<motion>/ --out <check folder>/motion \
+python3 tools/motion_check.py <scene>/planes/<id>-<motion>/ --out <check folder>/motion \
     [--loop] [--hold 40-55] [--tracks tracks.json] [--travel <px per frame>] [--keys 0,4,7,11]
 ```
 
@@ -246,14 +246,14 @@ python3 assets/motion_check.py <scene>/planes/<id>-<motion>/ --out <check folder
 | **R6** Loop seam | The change from the last frame to frame 0 is close to the change from frame 0 to 1: no jump on repeat. | **inferred** |
 | **R7** Walk numbers | Frames per step in range (P8), two lows and two highs of the hip (E3, from a `hip` track), arm against leg (E4), angles inside the limits (`bone.info`, P6). | per rule |
 | **R8** Silhouette | The gesture's key frame rendered black on white: does the gesture read from the shape alone? | staging **documented** [12P]; the check **inferred** |
-| **R9** Round question | The questions of `docs/SCENE-WORKFLOW.md`, with the weakest moving part named in the round log. The stop rule there (§3) decides when the rounds end. | project rule |
+| **R9** Round question | The questions of `rules/ROUNDS.md`, with the weakest moving part named in the round log. The stop rule there (§3) decides when the rounds end. | project rule |
 
 ## 9. Fix round
 
 - **F1** A foot slides: set root travel or plane speed to `stride_px / frames_per_step`, or re-key the IK target.
   Never nudge the plane in EffectCraft until it "looks right".
 - **F2** A gap at a joint: fix the drawing in VectorCraft (a wider round overlap), export and split again. Never
-  patch it in AniCraft, like the pivot rule in `docs/ASSET-LEVELS.md` §5.4.1.
+  patch it in AniCraft, like the pivot rule in `stages/06-assets/ASSET-LEVELS.md` §5.4.1.
 - **F3** A joint flips: set its limits, or redraw the rest pose with a slight bend in the right direction
   (**documented** as a principle in Limb IK, [CA-body]).
 - **F4** Mechanical or frozen motion: delay the children, break the symmetry, add a moving-hold layer, then R4 again.
@@ -261,13 +261,13 @@ python3 assets/motion_check.py <scene>/planes/<id>-<motion>/ --out <check folder
 - **F6** A spring shakes: raise its damping, or switch springs off before export. Springs are stateless, so the
   preview matches the export.
 - **F7** AniCraft fails on the element: the two fallback paths stay as they are (Remotion, or EffectCraft with a
-  layer per part, `docs/ASSET-LEVELS.md` §5.4.3), and what failed is written in the scene brief.
+  layer per part, `stages/06-assets/ASSET-LEVELS.md` §5.4.3), and what failed is written in the scene brief.
 
 ## 10. Export and hand off
 
 1. `file.export_png_sequence {"dir": "<scene folder>/planes/<registry-id>-<motion>/", "background": false}`;
    `scale` only if the stage was made smaller than the largest on-screen size (never upscale in EffectCraft
-   above 100%, `docs/PIPELINE.md` §5). **verified** (transparent PNG), parameters **documented**.
+   above 100%, `rules/PIPELINE.md` §5). **verified** (transparent PNG), parameters **documented**.
 2. Check with Pillow: frame count = motion frames, RGBA, alpha edges, first frame = the rest pose; then §8.
 3. EffectCraft imports it like a Remotion plane: `file.import` with `"sequence": true, "frameRate": 30`, then
    alpha interpretation (`skills/core/effectcraft-handoff/SKILL.md` §2), over MCP. For a walk in place, the
@@ -278,8 +278,8 @@ python3 assets/motion_check.py <scene>/planes/<id>-<motion>/ --out <check folder
 
 AniCraft has no motion presets yet (planned as P-041 in its parity table). Rafat's decision (2026-12-17):
 an approved motion is a reusable vector asset like the element itself, so its `.anicraft` file goes to the
-R2 vector library next to the element's version, `<chosen.master>motions/<motion>.anicraft`
-(`docs/ASSET-LEVELS.md` §5.6 and §6.1). The registry entry holds the motion as data, field `motions`
+Drive asset library (`stages/06-assets/ASSET-LEVELS.md` §6) next to the element's version, `<chosen.master>motions/<motion>.anicraft`
+(`stages/06-assets/ASSET-LEVELS.md` §5.6 and §6.1). The registry entry holds the motion as data, field `motions`
 (`assets/README.md`), with the file's key and sha256:
 
 ```json
@@ -287,7 +287,7 @@ R2 vector library next to the element's version, `<chosen.master>motions/<motion
   "anicraft_version": "<build used>", "fps": 30, "frames": 24, "loop": true, "ease": "<ease preset or curve name>",
   "keys": {"arm-right": [[0, 0], [12, -25], [24, 0]], "head": [[0, 0], [12, 6], [24, 0]]},
   "status": "tested", "tested": "2026-12-17",
-  "file": "characters/people/drawn.hero/v1/motions/wave-right.anicraft", "sha256": "<sha256 of the uploaded file>"},
+  "file": "characters/people/drawn.hero/v1/motions/wave-right.anicraft", "sha256": "<sha256 of the saved file>"},
  {"name": "walk-side", "kind": "walk", "rig": "armature", "tool": "anicraft", "anicraft_version": "<build used>",
   "fps": 30, "frames": 30, "loop": true, "ease": "classic in-out; root linear",
   "stride_px": 120, "frames_per_step": 15, "travel_px_per_frame": 8,
@@ -303,18 +303,18 @@ R2 vector library next to the element's version, `<chosen.master>motions/<motion
 - `keys`: per part, `[frame, degrees]` or `[frame, degrees, scale]`, frames 0-based, around the part's pivot.
   For an armature, the bone angle of the part at each locked pose.
 - `status: tested` only after its PNG sequence sat in a real scene in EffectCraft; `untested` otherwise.
-- Approved = `status: tested`. Only then: upload the `.anicraft` to `file` through the protected R2 link
-  (`docs/ASSET-LEVELS.md` §6.5; the token arrives at run time and is never written anywhere), pull it back once
+- Approved = `status: tested`. Only then: save the `.anicraft` to `file` in the Drive asset library (`stages/06-assets/ASSET-LEVELS.md` §6.5)
+  (`stages/06-assets/ASSET-LEVELS.md` §6.5; the token arrives at run time and is never written anywhere), pull it back once
   and compare sha256, then write `file` and `sha256`. An untested motion has no `file`.
-- An uploaded motion file is never overwritten: a changed motion gets a new name (`wave-right-2`) and entry.
+- A saved motion file is never overwritten: a changed motion gets a new name (`wave-right-2`) and entry.
 - `asset_registry.py validate` checks names, kind and rig, parts against `chosen.parts`, 30 fps, rising frames,
   that a loop ends on the pose it starts on, the walk fields and their formula, and that a tested motion's `file`
-  is exactly the R2 key with a sha256.
+  is exactly the library key with a sha256.
 - Reuse: pull the version and the motion file, compare both sha256, split, open the `.anicraft`, export.
   If a newer AniCraft build cannot open it, rebuild from `keys` and save it under a new name.
-- An identity element lists the same motions in its card (§4 of `docs/templates/identity-card.md`).
+- An identity element lists the same motions in its card (§4 of `stages/06-assets/identity-card.md`).
 - While a motion is being made, its `.anicraft` and the PNG sequence stay in the scene folder outside the repo.
-  The PNG sequence never goes to R2, and nothing of this goes into the repo.
+  The PNG sequence never goes to the library, and nothing of this goes into the repo.
 
 ## 12. Not tested yet: say so before relying on it
 
@@ -329,8 +329,8 @@ Documented in AniCraft 0.3.0 but **never run in this project**:
 
 Not tested in any form:
 
-- Walk cycles, idles and gestures on a real character; every inferred number in `docs/DESIGN-SYSTEM.md` §2.1.
-- `assets/motion_check.py` on a real AniCraft sequence (tried on made-up frames only), and a tracks file built from
+- Walk cycles, idles and gestures on a real character; every inferred number in `rules/DESIGN-SYSTEM.md` §2.1.
+- `tools/motion_check.py` on a real AniCraft sequence (tried on made-up frames only), and a tracks file built from
   real `bone.info` or `layer.parents` output.
 - Swapping drawings (E10) and any motion where a part changes its parent.
 - Shape tweens (`timeline.create_shape_tween`), and shape hints.
@@ -339,12 +339,12 @@ Not tested in any form:
 - Straight vs premultiplied alpha in the PNG sequence, and the sequence inside EffectCraft over MCP.
 - `macro.save` for repeating a build script.
 - Whether a `.anicraft` file is self-contained or points to the split SVG files by local path, which decides
-  what must sit beside it after it is pulled from R2. Check before the first upload that it holds no local path
+  what must sit beside it after it is copied from the library. Check before the first save that it holds no local path
   and no secret.
 - The AniCraft build Rafat runs is not recorded yet: the first motion record writes it.
 
 If AniCraft fails on an element, the two earlier paths stay documented: Remotion turns the parts of the
-clean SVG (`docs/ASSET-LEVELS.md` §5.4, path A), or EffectCraft takes one PNG layer per part (path B).
+clean SVG (`stages/06-assets/ASSET-LEVELS.md` §5.4, path A), or EffectCraft takes one PNG layer per part (path B).
 
 ## 13. Sources
 

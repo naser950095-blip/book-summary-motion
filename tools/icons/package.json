@@ -1,0 +1,20 @@
+{
+  "name": "book-summary-motion-icons",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Finds and compares icon candidates across Lucide, Tabler, Phosphor and Heroicons (find_icons.js) and renders the icons recorded in assets/registry.jsonl to tinted transparent PNGs (build_icons.js) for the Pillow, Remotion and EffectCraft pipeline (rules/PIPELINE.md). Method: stages/06-assets/ASSET-SELECTION.md. Source policy: stages/06-assets/VISUAL-ASSETS.md.",
+  "scripts": {
+    "build": "node build_icons.js",
+    "find": "node find_icons.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@phosphor-icons/core": "^2.1.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "@tabler/icons": "^3.59.0",
+    "heroicons": "^2.2.0",
+    "lucide-static": "^1.93.0"
+  }
+}

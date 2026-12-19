@@ -1,0 +1,171 @@
+{
+  "_comment": "Proposed layer manifest for one scene, read by Remotion (calculateMetadata props) and used to build the EffectCraft composition (rules/PIPELINE.md section 5). Field names must be aligned with the Pillow build script and the Remotion project (both kept outside this repo) before use. Values are an illustration, not scene data.",
+  "scene": "s02_pain_is_part_of_life",
+  "book": "fan-allamobalah",
+  "template": "T7",
+  "map_index": 4,
+  "design_size": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "duration_sec": 18.0,
+  "voiceover": "none",
+  "sound": {
+    "music": null,
+    "sfx": [],
+    "note": "music/effects are mixed outside EffectCraft, in Remotion or another mixer; see stages/09-sound/SOUND.md"
+  },
+  "camera": {
+    "lens_mm": 35,
+    "zoom": 1866.67,
+    "position_z": -1866.67
+  },
+  "build": {
+    "pillow": "<version>",
+    "raqm": "<version>",
+    "remotion": "<version>",
+    "chromium": "<version>",
+    "effectcraft": "0.26.0"
+  },
+  "layers": [
+    {
+      "id": "bg_cream",
+      "tool": "pillow",
+      "file": "bg_cream.png",
+      "source": "bg_cream.png",
+      "kind": "background",
+      "center": [
+        960,
+        540
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": 480,
+      "in": 0.0,
+      "out": 18.0
+    },
+    {
+      "id": "character_thinking",
+      "tool": "pillow",
+      "file": "character_thinking.png",
+      "source": "character_thinking.png",
+      "kind": "character",
+      "center": [
+        1500,
+        640
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": 0,
+      "in": 0.4,
+      "out": 18.0
+    },
+    {
+      "id": "card_night",
+      "tool": "pillow",
+      "file": "card_night.png",
+      "source": "card_night.png",
+      "kind": "card",
+      "center": [
+        620,
+        470
+      ],
+      "scale": 100,
+      "rotation": -3,
+      "z": -45,
+      "in": 1.4,
+      "out": 9.0
+    },
+    {
+      "id": "line_01",
+      "tool": "remotion",
+      "file": "planes/line_01/",
+      "source": "planes/line_01/element-0000.png",
+      "kind": "text",
+      "center": [
+        960,
+        880
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": -135,
+      "in": 1.8,
+      "out": 6.0,
+      "text": "<Arabic line exactly as rendered>",
+      "type_token": "t-body",
+      "font_file": "ReadexPro[HEXP,wght].ttf",
+      "font_sha256": "268bba7e1e8f3b14d798b3fb0e40ebaa3fc39308c9ac0020e2faf6df181cc30e",
+      "font_weight": 500,
+      "font_size": 56,
+      "words": 6,
+      "hold_sec": 3.2,
+      "format": "png-sequence",
+      "alpha": "straight",
+      "frames": 126,
+      "reveal": "mask-rtl"
+    },
+    {
+      "id": "meter_energy",
+      "tool": "remotion",
+      "file": "planes/meter_energy/",
+      "source": "planes/meter_energy/element-0000.png",
+      "kind": "meter",
+      "format": "png-sequence",
+      "alpha": "straight",
+      "center": [
+        620,
+        220
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": -60,
+      "in": 2.0,
+      "out": 8.0,
+      "frames": 180,
+      "values": {
+        "from": 82,
+        "to": 16,
+        "unit": "%"
+      }
+    },
+    {
+      "id": "icon_clock",
+      "tool": "pillow",
+      "file": "clock.png",
+      "source": "clock.png",
+      "kind": "icon",
+      "center": [
+        540,
+        360
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": -60,
+      "in": 2.2,
+      "out": 9.0,
+      "icon_source": "lucide",
+      "icon_name": "clock",
+      "license": "ISC",
+      "registry_id": "icon.clock",
+      "level": "supporting"
+    },
+    {
+      "id": "scrim",
+      "tool": "pillow",
+      "file": "scrim_0A0514.png",
+      "source": "scrim_0A0514.png",
+      "kind": "scrim",
+      "center": [
+        960,
+        540
+      ],
+      "scale": 100,
+      "rotation": 0,
+      "z": -165,
+      "in": 12.0,
+      "out": 17.0,
+      "opacity": 88
+    }
+  ]
+}
