@@ -22,6 +22,16 @@ Every step and rule below carries one tag, and the tag is the whole claim:
 
 A rule that is documented or inferred is a plan, not a proven step: say so before a scene depends on it.
 
+**Layers** (`docs/RULE-LAYERS.md`; a second axis, separate from the status tags above):
+
+- `[binding]`: measurable correctness that breaks the motion silently: P2, P6, P9, P10, E1, E2, E5, the walker's root
+  without easing in E7, E9, E10, R3–R6, F1 and F2. A failure is a known defect.
+- `[guideline]`: the rig choice and the values: P1, P3–P5, P7, P8, E3, E4, E6, E8, E11–E15 and their numbers in
+  `docs/DESIGN-SYSTEM.md` §2.1. Depart with a reason in the motion record or the scene brief §5.2.
+- `[creative]`: the performance: which gesture, which pose, its timing and attitude. For a key or identity element,
+  show **two different performances** of the key moment on `keys.png` before finishing, and recommend one
+  (`docs/RULE-LAYERS.md` §3). The rules make a motion correct; they do not make it interesting.
+
 AniCraft is a clean-room rebuild of Adobe Animate in Rust: native `.anicraft` files (JSON), a desktop
 app, a headless `anicraft-cli`, and an MCP server. Commands change between builds: before the first run
 in a session, list them with the MCP tool `anicraft_commands` (filter `import`, `transform`, `export`,

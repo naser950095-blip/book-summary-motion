@@ -15,6 +15,10 @@ Checks before any render: `docs/QUALITY-STANDARDS.md`. How every montage task is
 rounds of plan, execute, self-review on real frames, fix, improve; no delivery with a known defect;
 the delivery names the weakest element): `docs/SCENE-WORKFLOW.md`.
 
+Layers (`docs/RULE-LAYERS.md`): **Depth rules** and **Text clarity limits** are `[binding]`; transitions,
+effect values and style anchors are `[guideline]` (pick what serves the scene, depart with a written reason in the
+scene brief §5.2); the shot idea itself is `[creative]`, proposed at the storyboard.
+
 Status of each claim: **verified** means it was run on 0.26.0 in the scene-1 build;
 **to verify** means it is planned or computed and has not been run yet.
 
@@ -51,7 +55,7 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
    on 0.26.0); delivery H.264 encoded from the master (command in
    `docs/QUALITY-STANDARDS.md`).
 
-## Depth rules (learned the hard way)
+## Depth rules (learned the hard way) [binding]
 
 - Classic-3D sorting **hides foreground layers placed at z > 0** behind the
   character/background planes. Keep every foreground layer at **z ≤ 0**:
@@ -69,9 +73,10 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
   for resource cards, final push on the book). Enable DOF with a low
   blur level (~32) and focus distance = Z.
 
-## Transitions between beats
+## Transitions between beats [guideline]
 
-- Every transition is one of the seven allowed types in `docs/VISUAL-EDITING.md` §2.1, which wins.
+- Every transition has a story reason and comes from the approved list in `docs/VISUAL-EDITING.md` §2.1 (which wins),
+  or is a new type approved at the chapter's animatic; the book's style card may prefer some types.
   A crossfade between groups is the **Dissolve** type and is used only for memory and callbacks
   (10–15 frames), never as the default way between beats.
 - Backgrounds of later beats sit behind earlier ones in the 3D sort, so a new background
@@ -89,7 +94,7 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
   dark surfaces, 0→88 over cream; scene 1 used 88) in front of the beat,
   phrase layers in front of the scrim.
 
-## Effects that earn their cost
+## Effects that earn their cost [guideline]
 
 Values below were set at 720p. Pixel-based values (shadow distance and softness,
 glow radius, blur) may need ×1.5 at 1080p: compare one frame at both sizes before
@@ -104,7 +109,7 @@ locking them.
   These are also the **ceiling** on any text (next section).
 - Gaussian Blur ~7 on backgrounds for depth separation (never on a text layer).
 
-## Text clarity limits (hard caps, every scene and every template)
+## Text clarity limits (hard caps, every scene and every template) [binding]
 
 Copied from `docs/DESIGN-SYSTEM.md` §4, which wins if the two ever differ. Sharp, readable Arabic
 comes before any effect. Added after a test run (2026-12-18) in which the closing text was glowed
@@ -143,7 +148,7 @@ and are calibrated on the next scene.
   to the character and props so nothing sits dead still. **Never float text
   layers or the key phrase**: settled text stays still until it exits.
 
-## Style anchors (Antidote)
+## Style anchors (Antidote) [guideline]
 
 Colour tokens: `docs/DESIGN-SYSTEM.md` §1 (hub `#0F071C`, cream `#F2DEC8`,
 yellow `#F6C927`, ink `#1C1421`, and the accents). Tilted yellow ribbon tags,
