@@ -34,7 +34,7 @@ description: Write a new Arabic on-screen script for a silent book-summary video
 | `script/script-v<k>.md` | التعريف، وخريطة الأفكار، وزوايا السرد والمختارة، والاسكربت سطرًا سطرًا برموزه وثباته، وسجل الجولات |
 | `script/scenes-v<k>.md` | جدول المشاهد (الأسطر والمدة والقالب المقترح)، ووصف كل مشهد بلحظاته الدرامية |
 | `video-map.md` | خريطة الفيديو من القالب، بكل أعمدتها عدا لون الفصل (المرحلة 03) والأنيماتيك (المرحلة 05) |
-| `script/check-v<k>.md` | تقرير `tools/script_check.py`، أو فحصك اليدوي بندًا بندًا إن لم تستطع تشغيله (`WORKFLOW.md` §6.1) |
+| `script/check-v<k>.md` | تقرير `tools/script_check.py` كما خرج. إن لم تستطع تشغيلها فتوقف، ولا تفحص يدويًا مكانها (`WORKFLOW.md` §3.1) |
 
 ## 2. الحدود الملزمة [ملزم]
 
