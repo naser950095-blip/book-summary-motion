@@ -31,7 +31,8 @@ differs, and these points override anything below:
 | Work method | Every production task (element design, AniCraft motion, Pillow plates and Remotion text, EffectCraft montage) is worked in repeated rounds, at least two, with a written self-check at the end of each and frame-based visual verification, per `docs/SCENE-WORKFLOW.md`; no delivery with a known fixable defect, and the delivery names the weakest element. That file wins. |
 | Tokens | Colours, scrim, motion and depth values live in `docs/DESIGN-SYSTEM.md`; that file wins. |
 | Output | 1920×1080, 30 fps; checks in `docs/QUALITY-STANDARDS.md`; scene shapes in `docs/SCENE-TEMPLATES.md`. |
-| Templates | Every scene takes one template from the library in `docs/SCENE-TEMPLATES.md` (structural T1, T2, T6; visual T4, T5, T7–T24), chosen in the video map before any scene brief. No template in two consecutive scenes; the map rules are in §2 of that file. That file wins over the component list in §3 below. |
+| Templates | Every scene takes one template from the library in `docs/SCENE-TEMPLATES.md` (structural T1, T2, T6; visual T4, T5, T7–T24) or a free composition `TX<n>` (§1.1 there) when it carries the idea better, chosen in the video map before any scene brief. No template in two consecutive scenes; the map rules are in §2 of that file. That file wins over the component list in §3 below. |
+| Rule layers | Every rule here is `[binding]`, `[guideline]` or `[creative]` per `docs/RULE-LAYERS.md`. In this skill the on-screen text budgets (§2), the determinism rule (§4) and reading time are binding; surface routing, components, timing values and the micro-cadence example are guidelines; the visual idea is creative. |
 
 ## 1. Narrative and Script Architecture
 
