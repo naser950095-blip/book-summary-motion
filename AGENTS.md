@@ -15,6 +15,7 @@
 
 ## 2. أضف في أي مهمة على مشهد
 
+1. `docs/PREPRODUCTION.md` §1: ترتيب البوابات. لا مشهد قبل إطارات أسلوب الكتاب المعتمدة، ولا EffectCraft قبل أنيماتيك الفصل المعتمد.
 1. `docs/SCENE-WORKFLOW.md`: قاعدة الجولات الملزمة في كل مهمة إنتاجية، ومعيار التوقف، وما يقوله التسليم (ملف قصير).
 2. `docs/PIPELINE.md`: من يصنع ماذا (§3)، والتدفق لكل مشهد (§4)، وعقود التسليم بين الأدوات (§5).
 3. جدول «Project adaptation» في أول `skills/core/antidote-explainer-video/SKILL.md`: ما يتجاوزه المشروع في الأسلوب.
@@ -36,10 +37,11 @@
 
 صيغة الطلب: «المهمة: <ما المطلوب>. المهارات: <أسماء الملفات>.» ثم أي قرار خاص بهذه المرة.
 
-### 3.2 المهام الإنتاجية الأربع: المهارات الإلزامية
+### 3.2 المهام الإنتاجية: المهارات الإلزامية
 
 | المهمة | مهارات إلزامية (تُقرأ دائمًا) | مراجع تُفتح عند الحاجة | الجولات |
 |---|---|---|---|
+| التصميم المسبق (إطارات أسلوب الكتاب، لوحة القصة، الأنيماتيك) | `docs/PREPRODUCTION.md`، و`docs/STYLE-GUIDE.md` | `docs/templates/style-frames.md`، و`docs/SCENE-TEMPLATES.md`، و`docs/VISUAL-EDITING.md` | نعم |
 | تصميم عنصر (رسم مخصص بأجزاء، أو أصل ثابت) | `docs/STYLE-GUIDE.md`، و`docs/ASSET-LEVELS.md` §5 (VectorCraft)، و`skills/core/pillow-asset-factory/SKILL.md` | `docs/ASSET-SELECTION.md`، و`docs/VISUAL-ASSETS.md`، و`assets/identity/` | نعم |
 | تحريك AniCraft | `skills/core/anicraft-part-animation/SKILL.md` | `docs/ASSET-LEVELS.md` §5.4 و§5.7، و`docs/DESIGN-SYSTEM.md` §2.1 | نعم (P وE وR وF) |
 | طبقات Pillow ونصوص Remotion | `skills/core/pillow-asset-factory/SKILL.md`، و`skills/core/remotion-arabic-motion/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md` | `docs/ARABIC-TYPOGRAPHY.md`، و`skills/tools/remotion-best-practices/SKILL.md` | نعم |
@@ -54,6 +56,7 @@
 
 | المهمة | افتح |
 |---|---|
+| إطارات أسلوب كتاب جديد، ولوحته وفحصها، ولوحة القصة، وأنيماتيك الفصل | `docs/PREPRODUCTION.md`، و`docs/templates/style-frames.md`، و`assets/palette_check.py` |
 | بناء خريطة الفيديو (أي قالب لكل مشهد) قبل بطاقات المشاهد | `docs/SCENE-TEMPLATES.md` §1–§2، و`docs/templates/video-map.md` |
 | تخطيط مشهد أو فصل وكتابة بطاقته | `docs/SCENE-TEMPLATES.md`، و`docs/VISUAL-EDITING.md`، وأقسام §1–§3 من `skills/core/antidote-explainer-video/SKILL.md` |
 | الألوان والتعتيم والحركة والعمق والظل والشبكة | `docs/DESIGN-SYSTEM.md` |

@@ -24,7 +24,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 SURFACES = {"hub_dark": "#0F071C", "night_alert_grid": "#240814", "daylight_cream": "#F2DEC8",
-            "deep_metaphor_navy": "#091226", "card_white": "#FFFFFF"}
+            "deep_metaphor_navy": "#0C1E3E", "card_white": "#FFFFFF"}
 LABEL = "#FFFDF9"
 SHEET_BG = "#1A1225"
 

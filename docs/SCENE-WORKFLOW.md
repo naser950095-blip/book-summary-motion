@@ -26,6 +26,7 @@
 
 | المهمة | اللقطة الفعلية في المراجعة الذاتية | أداة القياس | المهارة |
 |---|---|---|---|
+| **التصميم المسبق** (إطارات أسلوب الكتاب، لوحة القصة، أنيماتيك الفصل) | الإطارات فوق لوحة الشبكة، ولوحة لقطات لوحة القصة، والأنيماتيك على هاتف ولوحة لقطاته | `assets/palette_check.py`، و`assets/style_sheets.py`، وفحوص `docs/PREPRODUCTION.md` §4.3 | `docs/PREPRODUCTION.md`، و`docs/STYLE-GUIDE.md` |
 | **تصميم عنصر** (رسم مخصص في VectorCraft، أو أصل ثابت في Pillow) | التصدير الفعلي بحجمه في الإطار، على السطحين الداكن والفاتح، ولوحة الأوضاع للرسم بأجزاء | `assets/vector_rig_check.py`، والمعاينة في `docs/ASSET-SELECTION.md` §4 | `docs/ASSET-LEVELS.md` §5، و`skills/core/pillow-asset-factory/SKILL.md` |
 | **تحريك AniCraft** | تسلسل PNG المصدَّر: لوحتا onion والمفاتيح | `assets/motion_check.py` | `skills/core/anicraft-part-animation/SKILL.md` (جولاتها P وE وR وF هي هذه الجولات نفسها) |
 | **طبقات Pillow ونصوص Remotion** | إطارات `npx remotion still` ولوحات Pillow فوق سطحها، بمقاسها في المشهد | `skills/core/pillow-frame-qa/SKILL.md` §3–§8 | `skills/core/pillow-asset-factory/SKILL.md`، و`skills/core/remotion-arabic-motion/SKILL.md` |
