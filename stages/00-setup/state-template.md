@@ -55,6 +55,7 @@ gate_status: n/a | pending | approved
 | المرحلة | الأداة | النداء الذي فُحصت به | النتيجة (متاحة / غائبة، والنسخة) | التاريخ والمنفذ |
 |---|---|---|---|---|
 | 00 | موصل Google Drive | قراءة `source/summary.txt` | | |
+| 00 | رؤية اللقطات | `tools_check.py --vision-test` ثم `--vision-answer` | | |
 
 ## البوابات
 
