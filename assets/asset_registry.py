@@ -25,6 +25,7 @@ CARDS = REG.parent / "identity"
 # The vector library in R2 (docs/ASSET-LEVELS.md §6): <category>/<topic>/<id>/<version>/
 CATEGORIES = {"characters", "objects", "scenes", "icons", "ornaments", "identity"}
 TOPICS = {"people", "business", "money", "health", "education", "nature", "technology", "emotions", "history", "books"}
+STYLES = {"flat-v1"}  # docs/STYLE-GUIDE.md §2: the one allowed series style name
 # A token, a signed link or any secret never goes into the repo (docs/ASSET-LEVELS.md §6.5)
 MOTION_STATUS = {"tested", "untested"}   # a motion recorded for reuse (docs/ASSET-LEVELS.md §5.7)
 MOTION_KINDS = {"idle", "gesture", "walk"}      # skills/core/anicraft-part-animation/SKILL.md P7
@@ -137,7 +138,7 @@ def problems(n, e, seen, kinds):
         req(cat in CATEGORIES, f"category must be one of {sorted(CATEGORIES)} (§6.2)")
         req(top in TOPICS, f"topic must be one of {sorted(TOPICS)} (§6.2)")
         req((cat == "identity") == (lv == "identity"), "category identity is for level identity elements, and only them (§6.2)")
-        req(str(e.get("style", "")).strip(), "style: the series style the element is drawn in (§6.3)")
+        req(e.get("style") in STYLES, f"style must be one of {sorted(STYLES)}: the series style in docs/STYLE-GUIDE.md §2 (§6.3)")
         req(re.fullmatch(r"v[1-9][0-9]*", v), "chosen.version must be v1, v2, ...")
         req(m == f"{cat}/{top}/{e.get('id')}/{v}/",
             f"chosen.master must be the R2 key {cat}/{top}/{e.get('id')}/{v}/ only: no link, bucket or token (§6.5)")

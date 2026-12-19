@@ -126,7 +126,8 @@ Implement scenes by composing these nine reusable parameterized components rathe
 
 9. **`CharacterPoseActor` and `SilhouetteCrowd`**
    - Represent the protagonist using clean flat-vector pose layers (`overwhelmed`, `desk_slumped`, `thinking_chin`, `confident_crossed_arms`, `calm_laptop`) with warm shading and zero skeletal lip-sync.
-   - Render secondary demanding people (colleagues, crowd groups) as flat solid `#FFFFFF` or `#181024` silhouettes so visual focus never splinters.
+   - Render secondary demanding people (colleagues, crowd groups) as flat solid `card_white` or `silhouette_dark` silhouettes so visual focus never splinters.
+   - Every recurring character has a character sheet approved before its first scene (`docs/STYLE-GUIDE.md` §6, `docs/templates/character-sheet.md`): proportions, colours, views, poses and expressions; "warm shading" means the one flat form-shading tone of `docs/STYLE-GUIDE.md` §3.
    - Attach state indicators directly around the protagonist (e.g., floating battery bar above head draining to `#E85358`, horseshoe magnet behind shoulders, or yellow speech/thought bubbles).
 
 ## 4. Camera, Motion, and Pacing Physics
