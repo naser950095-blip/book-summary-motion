@@ -20,9 +20,9 @@ __pycache__/
 *.m4a
 *.flac
 
-# Icon preview sheets from icons/find_icons.js (regenerable)
-icons/candidates/
+# Icon preview sheets from tools/icons/find_icons.js (regenerable)
+tools/icons/candidates/
 
-# Secrets never enter the repo (docs/ASSET-LEVELS.md §6.1)
+# Secrets never enter the repo (stages/06-assets/ASSET-LEVELS.md §6)
 .env
 .env.*

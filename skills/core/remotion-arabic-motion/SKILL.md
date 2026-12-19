@@ -6,7 +6,7 @@ description: Build the code-timeline part of an Arabic book-summary scene in Rem
 # Remotion for Arabic motion
 
 Remotion is one of the three tools of the pipeline, used together with Pillow and EffectCraft,
-each at full strength (`docs/PIPELINE.md`). Remotion owns **everything that is timed code**:
+each at full strength (`rules/PIPELINE.md`). Remotion owns **everything that is timed code**:
 animated Arabic typography, numbers, charts, data-driven templates, flat transitions, drafts,
 transparent planes for EffectCraft, and the long-form assembly with music and effects.
 
@@ -16,16 +16,16 @@ practice, not run here. For general Remotion API rules read the upstream router
 `skills/tools/remotion-best-practices/SKILL.md` (its linked sub-files are not in this repo;
 install the full set with `npx skills add remotion-dev/skills` in your own environment).
 
-Values come from `docs/DESIGN-SYSTEM.md`; text rules from `docs/ARABIC-TYPOGRAPHY.md`.
+Values come from `rules/DESIGN-SYSTEM.md`; text rules from `rules/ARABIC-TYPOGRAPHY.md`.
 Work method: every text line, counter and plane is built in rounds (plan, execute, self-review on real
 `npx remotion still` frames at the scene size, fix, improve), at least two, with no delivery while a fixable
-defect is known, and the delivery names the weakest element and what was done to it (`docs/SCENE-WORKFLOW.md`).
-Reading time (`docs/ARABIC-TYPOGRAPHY.md` §8) is a minimum and is never shortened.
+defect is known, and the delivery names the weakest element and what was done to it (`rules/ROUNDS.md`).
+Reading time (`rules/ARABIC-TYPOGRAPHY.md` §8) is a minimum and is never shortened.
 The Remotion project and scene code stay **outside this repository**; snippets here are generic.
 
 ## 1. Arabic typography that shapes correctly
 
-Chromium shapes Arabic with HarfBuzz. On the `docs/ARABIC-TYPOGRAPHY.md` §10 test line it matched
+Chromium shapes Arabic with HarfBuzz. On the `rules/ARABIC-TYPOGRAPHY.md` §10 test line it matched
 Pillow + raqm pixel for pixel (ink box 1830×95 in both, 0.90% pixels differing). **verified**
 Conditions that made it match:
 
@@ -42,15 +42,15 @@ const arabic: React.CSSProperties = {
 ```
 
 - Fonts are locked: Cairo (display) and Readex Pro (UI), the files and SHA-256 in
-  `docs/ARABIC-TYPOGRAPHY.md` §2, sizes and line heights from the tokens in §3 (no free sizes).
+  `rules/ARABIC-TYPOGRAPHY.md` §2, sizes and line heights from the tokens in §3 (no free sizes).
   Load Readex Pro the same way (`weight: '160 700'`, axis `HEXP` left at 0); its shaping parity
   is still **to verify** before first use.
 - The keyword style (heavier weight plus accent colour) is defined once in
-  `docs/ARABIC-TYPOGRAPHY.md` §7. Reserve the heavy word's width in the line from the first
+  `rules/ARABIC-TYPOGRAPHY.md` §7. Reserve the heavy word's width in the line from the first
   frame (`display: inline-block` with `minWidth` measured at the heavy weight, text aligned right),
   so the weight swap does not push the other words (**to verify**).
 - Shadows written in CSS (`box-shadow`, `filter: drop-shadow`) take the tokens and the
-  down-right direction in `docs/DESIGN-SYSTEM.md` §5; no free values.
+  down-right direction in `rules/DESIGN-SYSTEM.md` §5; no free values.
 - Load the **same font file** Pillow uses, from `public/`, with `@remotion/fonts`. `loadFont`
   blocks rendering until the font is ready, so no frame renders with a fallback. **verified**
 - `lang="ar"` and `direction: 'rtl'` on the paragraph; `letterSpacing: 0` always. **verified**
@@ -80,8 +80,8 @@ const mask = `linear-gradient(to left, black ${100 - edge}%, transparent ${100 -
 **Word reveal**: words as inline `<span>`s of **one** paragraph, each fading or rising in turn,
 3–5 frames apart. The paragraph keeps its bidi order and shaping. **verified**
 
-Timing: a line must stay fully visible for its reading time (`docs/ARABIC-TYPOGRAPHY.md`), counted
-from the end of the reveal, and a settled line does not float (`docs/DESIGN-SYSTEM.md` §2).
+Timing: a line must stay fully visible for its reading time (`rules/ARABIC-TYPOGRAPHY.md`), counted
+from the end of the reveal, and a settled line does not float (`rules/DESIGN-SYSTEM.md` §2).
 
 ## 3. Numbers, counters and meters
 
@@ -99,9 +99,9 @@ const v = interpolate(frame, [a, b], [82, 16], {extrapolateLeft: 'clamp', extrap
 
 ## 4. Data-driven templates from the manifest
 
-- One composition per template in `docs/SCENE-TEMPLATES.md` (comparison, steps, phone screen, causal chain, quote poster...), fed by props.
+- One composition per template in `rules/SCENE-TEMPLATES.md` (comparison, steps, phone screen, causal chain, quote poster...), fed by props.
 - Read `manifest.json` in `calculateMetadata` to set `durationInFrames` and pass layer props, so
-  times and strings live in one place (`docs/PIPELINE.md` §5). **practice**
+  times and strings live in one place (`rules/PIPELINE.md` §5). **practice**
 - Seconds → frames with `Math.round(sec * fps)`; never hard-code frame numbers that the manifest
   already holds.
 - Deterministic only: no `Math.random()` (use `random(seed)` from `remotion`), no time-of-day,
@@ -111,16 +111,16 @@ const v = interpolate(frame, [a, b], [82, 16], {extrapolateLeft: 'clamp', extrap
 
 The first choice for moving parts inside a drawn element is AniCraft over MCP
 (`skills/core/anicraft-part-animation/SKILL.md`). This section is the fallback, path A in
-`docs/ASSET-LEVELS.md` §5.4.3, for when AniCraft cannot do the motion or the element is a diagram
-driven by data. A custom element from VectorCraft arrives as `<name>.clean.svg` + `rig.json` (`docs/ASSET-LEVELS.md` §5).
+`stages/06-assets/ASSET-LEVELS.md` §5.4.3, for when AniCraft cannot do the motion or the element is a diagram
+driven by data. A custom element from VectorCraft arrives as `<name>.clean.svg` + `rig.json` (`stages/06-assets/ASSET-LEVELS.md` §5).
 Inline the SVG as JSX and, on each `<g id="part-...">`, set `transformBox: 'view-box'` and
 `transformOrigin` to the part's `pivot` from `rig.json` (viewBox units), then animate `rotate`/`scale`
 with the curves of §5. A part nested in another moves with it. Render it as a plane (§6) for EffectCraft.
-**practice**: not yet rendered from a real VectorCraft export (`docs/ASSET-LEVELS.md` §9).
+**practice**: not yet rendered from a real VectorCraft export (`stages/06-assets/ASSET-LEVELS.md` §9).
 
 ## 5. Motion values
 
-Use the curves of `docs/DESIGN-SYSTEM.md` §2 directly: `Easing.bezier(x1, y1, x2, y2)` takes the
+Use the curves of `rules/DESIGN-SYSTEM.md` §2 directly: `Easing.bezier(x1, y1, x2, y2)` takes the
 same four numbers as CSS. Springs (`spring({frame, fps, config: {damping: 200}})`) give a settle
 without overshoot; badge pops use the 0 → 112 → 100 scale keys from the same table. **verified**
 for `Easing.bezier` and `spring`.
@@ -140,7 +140,7 @@ npx remotion render src/index.ts TextPlane planes/text_01.mov --codec=prores --p
 
 Both carried real alpha (0–255) in the trial; ProRes 4444 rendered 180 frames in 15.6 s and the
 PNG sequence 60 frames in 5.9 s on 4 CPU cores. **verified** Plane size, start frame and alpha
-interpretation follow the hand-off contract in `docs/PIPELINE.md` §5 and
+interpretation follow the hand-off contract in `rules/PIPELINE.md` §5 and
 `skills/core/effectcraft-handoff/SKILL.md`.
 
 ## 7. Drafts and delivery
@@ -157,9 +157,9 @@ interpretation follow the hand-off contract in `docs/PIPELINE.md` §5 and
 ## 8. Transitions and long-form assembly
 
 - `@remotion/transitions` `<TransitionSeries>` for flat transitions between 2D sequences; the
-  transition type and its reason follow `docs/VISUAL-EDITING.md`. **practice, not run**
+  transition type and its reason follow `rules/VISUAL-EDITING.md`. **practice, not run**
 - Assembly of finished scenes: `<Series>` of scene files with `<Audio>` for music and effects
-  (`docs/SOUND.md`: public-domain or free-licence audio, never generated). ProRes input and the
+  (`stages/09-sound/SOUND.md`: public-domain or free-licence audio, never generated). ProRes input and the
   −14 LUFS mix **need a real trial**; ffmpeg is the fallback.
 - No voiceover now: do not add TTS, captions from speech, or the ElevenLabs/Whisper packages.
 
@@ -176,7 +176,7 @@ interpretation follow the hand-off contract in `docs/PIPELINE.md` §5 and
 
 - [ ] Same font file as Pillow, shaping parity passed for each new font, weight or size.
 - [ ] No letter-split text; settled lines static; reading time respected.
-- [ ] At least two rounds on real frames; weakest element named in the round log (`docs/SCENE-WORKFLOW.md`).
+- [ ] At least two rounds on real frames; weakest element named in the round log (`rules/ROUNDS.md`).
 - [ ] Digits Western, `tabular-nums`, isolated.
 - [ ] Planes transparent, sized for their EffectCraft scale, listed in the manifest with `tool: remotion`.
 - [ ] Delivery flags present and ffprobe clean.

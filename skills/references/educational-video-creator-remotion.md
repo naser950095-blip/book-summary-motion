@@ -4,7 +4,7 @@ description: "Create educational videos using Remotion with Kurzgesagt/回形针
 allowed-tools: Read, Write, WebSearch, Bash(python3.11:*, npx:*, npm:*, node:*, ffprobe:*, edge-tts:*, mkdir:*, ls:*)
 ---
 
-> **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `docs/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `docs/PIPELINE.md` describes. Take: storyboard structure and the visual-explanation patterns. Ignore: edge-tts and generated narration (voice is a later phase; see `skills/archive/README.md`). Remotion rules come from `skills/core/remotion-arabic-motion/SKILL.md` and `skills/tools/remotion-best-practices/SKILL.md`. Licence of the upstream copy: unverified.
+> **Project note (book-summary-motion):** this is an external reference kept for ideas only. It is not read by default; open it when `skills/README.md` or a core skill points here. Where it disagrees with `rules/`, `stages/` or `skills/core/`, the project files win. Do not run its commands or install what it lists here: this repo holds no scene code, and production uses Pillow, Remotion and EffectCraft as `rules/PIPELINE.md` describes. Take: storyboard structure and the visual-explanation patterns. Ignore: edge-tts and generated narration (voice is a later phase; see `skills/archive/README.md`). Remotion rules come from `skills/core/remotion-arabic-motion/SKILL.md` and `skills/tools/remotion-best-practices/SKILL.md`. Licence of the upstream copy: unverified.
 
 # Educational Video Creator
 

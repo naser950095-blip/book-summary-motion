@@ -5,11 +5,11 @@ description: Bring Pillow plates and Remotion transparent planes into an EffectC
 
 # EffectCraft hand-off (Pillow + Remotion → EffectCraft → assembly)
 
-The three tools work together, each at full strength (`docs/PIPELINE.md`). Pillow makes the
+The three tools work together, each at full strength (`rules/PIPELINE.md`). Pillow makes the
 static plates, Remotion makes the timed planes (animated Arabic text, counters, charts),
 EffectCraft places both in 2.5D space and adds camera, light, depth of field, motion blur and
 finishing. This skill is the joint between them. Camera, depth and effect values:
-`docs/DESIGN-SYSTEM.md` §3 and `skills/core/book-summary-25d-playbook/SKILL.md`. Commands:
+`rules/DESIGN-SYSTEM.md` §3 and `skills/core/book-summary-25d-playbook/SKILL.md`. Commands:
 `skills/tools/effectcraft-motion/references/command-catalog.md`.
 
 **Status: needs a real trial.** EffectCraft was not run in the 2026-12-16 trial. The commands below
@@ -24,8 +24,8 @@ verified in this file once it runs on 0.26.0.
 | Pillow | backgrounds, cards, icons, cut-outs, Arabic baked into images | PNG, RGBA, straight alpha, trimmed (`skills/core/pillow-asset-factory/SKILL.md`) |
 | Remotion | animated Arabic text, meters, counters, charts, template blocks | PNG sequence `planes/<id>/element-0000.png …` (first choice) or ProRes 4444 `.mov` (`skills/core/remotion-arabic-motion/SKILL.md` §6) |
 | AniCraft (custom element, first choice) | a part-animated element, finished as one plane | transparent PNG sequence `planes/<registry-id>-<motion>/element-0000.png …`, imported like a Remotion sequence (`skills/core/anicraft-part-animation/SKILL.md` §6) |
-| VectorCraft (custom element, fallback) | parts of a rigged element, or one Remotion plane of it | `parts/<name>.png` on one shared canvas + `rig.json` from `assets/vector_rig_check.py` (`docs/ASSET-LEVELS.md` §5.4.3) |
-| Manifest | centre, scale, z, in/out, `tool`, `source` per layer | `manifest.json` (`docs/templates/layer-manifest.example.json`) |
+| VectorCraft (custom element, fallback) | parts of a rigged element, or one Remotion plane of it | `parts/<name>.png` on one shared canvas + `rig.json` from `tools/vector_rig_check.py` (`stages/06-assets/ASSET-LEVELS.md` §5.4.3) |
+| Manifest | centre, scale, z, in/out, `tool`, `source` per layer | `manifest.json` (`stages/07-layers-text/layer-manifest.example.json`) |
 
 ## 2. Import
 
@@ -59,9 +59,9 @@ try one file, inspect the edges with `render-frame`, and record the right `alpha
 1. `layer.addItem {item, time: <in>}` with `time` = the layer's `in` from the manifest, so the
    plane's frame 0 lands on its first visible frame.
 2. `layer.setSwitch {layers, switch: "threeD", value: true}`, and the same for `motionBlur`.
-3. Position and scale with the perspective compensation of `docs/DESIGN-SYSTEM.md` §3
+3. Position and scale with the perspective compensation of `rules/DESIGN-SYSTEM.md` §3
    (`(Z + z) / Z`), z from the manifest.
-4. Name the layer exactly as the manifest `id` (checked by `docs/QUALITY-STANDARDS.md` §3).
+4. Name the layer exactly as the manifest `id` (checked by `rules/QUALITY-STANDARDS.md` §3).
 5. A Remotion plane must not need scale above 100% for text; if it does, re-render it larger in
    Remotion instead of scaling up here.
 
@@ -71,11 +71,11 @@ Build a whole scene this way from one `run --commands scene.json` file generated
 
 The first choice for a custom element whose parts move is AniCraft (`skills/core/anicraft-part-animation/SKILL.md`):
 the element then arrives as an ordinary transparent PNG sequence and needs nothing below. This section is
-the fallback, path B in `docs/ASSET-LEVELS.md` §5.4.3: use it only when AniCraft cannot do the motion, or
+the fallback, path B in `stages/06-assets/ASSET-LEVELS.md` §5.4.3: use it only when AniCraft cannot do the motion, or
 when a part must move in depth with the 3D camera (its own z, light or shadow per part).
 
 Send these commands through the EffectCraft MCP server (`command_run`, or `command_batch` for the
-whole rig). The CLI is only for long renders on Colab (`docs/ASSET-LEVELS.md` §5.0).
+whole rig). The CLI is only for long renders on Colab (`stages/06-assets/ASSET-LEVELS.md` §5.0).
 
 1. Import every `parts/<name>.png` as above (straight alpha). They share one canvas, so no offsets.
 2. Per part: `layer.setTransform {layers, prop: "anchor", value: pivot_px}`, with `pivot_px` from `rig.json`.
@@ -92,36 +92,36 @@ keeps its groups as layers (that would replace the part PNGs). Mark here once tr
 
 Camera moves and depth of field, lights and shadows, motion blur, glow on the key word only,
 adjustment layers, grain, expressions for secondary motion, and transitions inside 3D space.
-Recipes: `skills/core/book-summary-25d-playbook/SKILL.md` and `docs/VISUAL-EDITING.md`. Do not re-animate in
+Recipes: `skills/core/book-summary-25d-playbook/SKILL.md` and `rules/VISUAL-EDITING.md`. Do not re-animate in
 EffectCraft what Remotion already animated (text reveals, counters): move the plane, not its
 contents.
 
 Rules that cross tools:
 
 - Depth of field must not soften a line that is being read; keep the text plane at the focus
-  distance while its reading time runs (`docs/QUALITY-STANDARDS.md` §4).
-- The camera is still or near-still during a line's reading time (`docs/VISUAL-EDITING.md`).
+  distance while its reading time runs (`rules/QUALITY-STANDARDS.md` §4).
+- The camera is still or near-still during a line's reading time (`rules/VISUAL-EDITING.md`).
 - Glow and DoF change real contrast: run `skills/core/pillow-frame-qa/SKILL.md` §4 on the
   EffectCraft draft, not only on the Remotion plane.
-- Glow, blur and DoF on text stay inside the caps of `docs/DESIGN-SYSTEM.md` §4 (copied in
+- Glow, blur and DoF on text stay inside the caps of `rules/DESIGN-SYSTEM.md` §4 (copied in
   `skills/core/book-summary-25d-playbook/SKILL.md`), and every effect on text passes
-  `assets/text_clarity_check.py` on a real frame (`skills/core/pillow-frame-qa/SKILL.md` §4.1).
+  `tools/text_clarity_check.py` on a real frame (`skills/core/pillow-frame-qa/SKILL.md` §4.1).
 
 ## 5. Templates for repeated scenes
 
-A scene template that repeats (`docs/SCENE-TEMPLATES.md`: comparison, steps, causal chain, flipped card...) can be an Essential Graphics template:
+A scene template that repeats (`rules/SCENE-TEMPLATES.md`: comparison, steps, causal chain, flipped card...) can be an Essential Graphics template:
 `essential.exportTemplate` once, then `effectcraft-cli render --template T.ectemplate --values V.json`
 per instance, with values generated from the manifest. Text inside such a template stays a Remotion
-plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`docs/ARABIC-TYPOGRAPHY.md` §10).
+plane or a Pillow plate until Arabic shaping inside EffectCraft passes (`rules/ARABIC-TYPOGRAPHY.md` §10).
 
 ## 6. Output and assembly
 
 - Master per scene: ProRes 422 HQ, picture only (`--audio off`); availability in 0.26.0 is still
-  to be checked (`docs/QUALITY-STANDARDS.md` §1).
+  to be checked (`rules/QUALITY-STANDARDS.md` §1).
 - Planes going back to Remotion (for example a 3D shot used inside a 2D template): ProRes 4444 or a
   PNG sequence with alpha (`channels: "rgba"`).
 - Assembly of scenes with music and effects: Remotion `<Series>` + `<Audio>`, or ffmpeg
-  (`docs/PIPELINE.md` §4, `docs/SOUND.md`).
+  (`WORKFLOW.md` §3 stages 09–10, `stages/09-sound/SOUND.md`).
 
 ## 7. Trial checklist (run once, then mark verified above)
 

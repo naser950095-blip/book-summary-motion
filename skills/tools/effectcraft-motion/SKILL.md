@@ -13,20 +13,20 @@ metadata:
 > against EffectCraft 0.18; the project runs **0.26.0**. Where it disagrees with
 > `skills/core/book-summary-25d-playbook/SKILL.md`, the playbook wins, because its commands were run on 0.26.0.
 > Known differences: the playbook drives batches with `effectcraft-cli run --commands file.json`
-> (this file documents `run <id> <json> ...`); the series renders the picture with `--audio off` and mixes music/effects outside (`docs/SOUND.md`); the
+> (this file documents `run <id> <json> ...`); the series renders the picture with `--audio off` and mixes music/effects outside (`stages/09-sound/SOUND.md`); the
 > "Motion tests / Show and approve" phases apply to the EffectCraft part of each scene: the series uses
-> Pillow, Remotion and EffectCraft together (`docs/PIPELINE.md`), with static plates from Pillow and
+> Pillow, Remotion and EffectCraft together (`rules/PIPELINE.md`), with static plates from Pillow and
 > animated Arabic text and counters from Remotion, imported as described in `skills/core/effectcraft-handoff/SKILL.md`.
 > Section 3 "Text" (`layer.newText`) is **not** used for Arabic until RTL shaping is verified in
-> EffectCraft (see `docs/ARABIC-TYPOGRAPHY.md`).
+> EffectCraft (see `rules/ARABIC-TYPOGRAPHY.md`).
 > **Text clarity caps (added 2026-12-18)**: sharp Arabic text comes before any effect. On any layer that
 > carries text: Glow only on the single keyword of the moment, intensity ≤ 0.7, radius ≤ 14 px at 720p
 > (≤ 21 at 1080p), threshold ≥ 55, never on a whole line or the closing title; no Gaussian Blur; depth of
-> field keeps it in focus while it is read; reading time (`docs/ARABIC-TYPOGRAPHY.md` §8) is never cut.
-> Every effect that touches text is checked on a real frame with `assets/text_clarity_check.py` before
-> delivery. Source of these caps: `docs/DESIGN-SYSTEM.md` §4, which wins. The glow values in this file and in
+> field keeps it in focus while it is read; reading time (`rules/ARABIC-TYPOGRAPHY.md` §8) is never cut.
+> Every effect that touches text is checked on a real frame with `tools/text_clarity_check.py` before
+> delivery. Source of these caps: `rules/DESIGN-SYSTEM.md` §4, which wins. The glow values in this file and in
 > `references/recipes.md` are for logos and images only. The work method (rounds, stop rule, delivery note)
-> is `docs/SCENE-WORKFLOW.md`: its rounds run before the "Show and approve" phase below, and that phase shows the
+> is `rules/ROUNDS.md`: its rounds run before the "Show and approve" phase below, and that phase shows the
 > result with its weakest element named.
 
 EffectCraft is an open-source, After Effects-class compositor (alpha, v0.18): compositions made of
