@@ -34,6 +34,20 @@ gate_status: n/a | pending | approved
 |---|---|---|---|---|
 | وضع Task في Gemini (الحاسوب البعيد) | ~/bsm/books/<video-id>/ | | `cd ... && pwd && cat .video-id` ← | |
 
+## الأدوات المثبتة (`WORKFLOW.md` §6.1)
+
+تُكتب في المرحلة 00 من `~/bsm/tools/install-report.txt`، وتُحدَّث إن أُعيد التثبيت. إصدار لا يتغير بلا كلمة من رافت.
+
+| الأداة | الإصدار | المسار في البيئة | التحقق (بصمة SHA256SUMS أو بصمة الخط) | التاريخ |
+|---|---|---|---|---|
+| VectorCraft | 0.26.0 | ~/bsm/tools/bin/vectorcraft-cli | | |
+| AniCraft | 0.3.0 | ~/bsm/tools/bin/anicraft-cli | | |
+| EffectCraft | 0.26.0 | ~/bsm/tools/bin/effectcraft-cli | | |
+| Cairo وReadex Pro | google/fonts ba5b6e5 | ~/bsm/tools/fonts/ | | |
+| Pillow (مع raqm) | 13.0.0 | ~/bsm/tools/venv/ | | |
+| Remotion | 4.0.550 | ~/bsm/tools/remotion/ | | |
+| ffmpeg وffprobe | | النظام | | |
+
 ## فحص الأدوات (`WORKFLOW.md` §3.1)
 
 سطر لكل أداة مطلوبة في كل مرحلة، يُكتب قبل العمل فيها. أداة غائبة توقف المرحلة.

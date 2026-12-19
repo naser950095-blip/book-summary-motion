@@ -4,7 +4,7 @@
 قائمة المهارات الإلزامية كانت في `AGENTS.md` §3.2، وخطوات الأدوات في `rules/PIPELINE.md` §4، حتى 2026-12-19.
 
 - **النطاق:** كل مشهد.
-- **المنفذ:** وكيل بأدوات (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم (`WORKFLOW.md` §4).
+- **المنفذ:** مهمة Gemini web في وضع Task إن نجح `tools/tools_check.py --stage 07` في بيئتها (`WORKFLOW.md` §6.1)، وإلا الوكيل بأدوات (§6.2). إن فشلت أداة يتوقف ويكتب سطر التسليم (`WORKFLOW.md` §4)، ولا بديل محليًا.
 - **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `skills/core/pillow-asset-factory/SKILL.md`، و`skills/core/remotion-arabic-motion/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md`، و`rules/DESIGN-SYSTEM.md` §4 (حدود وضوح النص)، وبطاقة المشهد.
 - **مراجع عند الحاجة:** `rules/ARABIC-TYPOGRAPHY.md`، و`skills/tools/remotion-best-practices/SKILL.md`، و`rules/PIPELINE.md` §3 و§5، ومثال البيان `stages/07-layers-text/layer-manifest.example.json`.
 - **الجولات:** جولتان على الأقل (`rules/ROUNDS.md` §2).

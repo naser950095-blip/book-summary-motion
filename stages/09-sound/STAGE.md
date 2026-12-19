@@ -4,7 +4,7 @@
 قائمة المهارات الإلزامية كانت في `AGENTS.md` §3.2، وخطوات الأدوات في `rules/PIPELINE.md` §4، حتى 2026-12-19.
 
 - **النطاق:** الفيديو كله، وهي اختيارية لكل فيديو.
-- **المنفذ:** وكيل بأدوات (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم (`WORKFLOW.md` §4).
+- **المنفذ:** مهمة Gemini web في وضع Task إن نجح `tools/tools_check.py --stage 09` في بيئتها (`WORKFLOW.md` §6.1)، وإلا الوكيل بأدوات (§6.2). إن فشلت أداة يتوقف ويكتب سطر التسليم (`WORKFLOW.md` §4)، ولا بديل محليًا.
 - **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `stages/09-sound/SOUND.md`، و`stages/06-assets/ASSET-SELECTION.md` (الاختيار والسجل).
 - **مراجع عند الحاجة:** `tools/audio_candidates.py`، و`rules/QUALITY-STANDARDS.md` §1.
 - **الجولات:** جولتان على الأقل على المزج، والاستماع لرافت: الوكيل لا يسمع (`assets/README.md`، حقل `listened_by`).

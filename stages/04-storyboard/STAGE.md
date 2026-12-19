@@ -4,7 +4,7 @@
 كانت هذه القواعد في `docs/PREPRODUCTION.md` حتى 2026-12-19، ونُقلت هنا كما هي، عدا الإحالات ورأس البطاقة وقائمة الفحص.
 
 - **النطاق:** كل فصل: لوحة لكل مشاهده قبل أنيماتيكه.
-- **المنفذ:** وكيل بأدوات على جهاز رافت (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم إليه (`WORKFLOW.md` §4).
+- **المنفذ:** مهمة Gemini web في وضع Task إن نجح `tools/tools_check.py --stage 04` في بيئتها (`WORKFLOW.md` §6.1)، وإلا الوكيل بأدوات (§6.2). إن فشلت أداة يتوقف ويكتب سطر التسليم (`WORKFLOW.md` §4)، ولا بديل محليًا.
 - **اقرأ قبل البدء (إلزامي):** `rules/VISUAL-EDITING.md` §2–§4، و`rules/SCENE-TEMPLATES.md`، و`rules/DESIGN-SYSTEM.md` §7، وجدول «Project adaptation» وأقسام §1–§3 من `skills/core/antidote-explainer-video/SKILL.md`، ووصف مشاهد الفصل من المرحلة 01، والقالب `stages/04-storyboard/scene-brief.md`.
 - **الجولات:** جولتان على الأقل، ولا تسليم مع عيب معروف (`rules/ROUNDS.md` §2–§3).
 - **مجلد العمل:** `~/bsm/books/<video-id>/` في بيئتك بعد فحصه أول المحادثة (`WORKFLOW.md` §2.1)، ومخرجات هذه المرحلة في `scenes/scene_XX/brief.md` و`scenes/scene_XX/storyboard/` داخله. لا ملف للكتاب خارجه.
