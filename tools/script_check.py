@@ -8,14 +8,15 @@ also runs in a plain Python sandbox (Gemini web code execution) from this one fi
       [--scenes <video>/script/scenes-v1.md] [--out <video>/script/check-v1.md]
 
 Reads the script's line table rows   | L01-07 | <line> | t-body | نص | ... |   (id, line, size token, type نص/اقتباس)
-and its header lines                 - أسماء وعناوين: <phrase>؛ <phrase>     - أرقام توضيحية: 11، 23
+and its header line                  - أسماء وعناوين: <phrase>؛ <phrase>
 and the scene table rows             | S07 | <chapter> | L01-03..L01-07, L01-09 | 35 | ... |   (id, chapter, lines, seconds)
 
 FAIL (binding, exit code 1):
   copy        a run of 5 normalised words shared with the summary (quote lines and declared names left out)
   words       more words than the line's size token allows (rules/ARABIC-TYPOGRAPHY.md §3)
   marks       harakat other than shadda/tanween, Eastern digits, Latin , ; ? in an Arabic line
-  number      a number that is neither in the summary nor declared illustrative
+  number      a number (0–9 or ٠–٩) that is not in the summary: no exception (SKILL.md S3, Rafat 2026-12-19).
+              Numbers written as words and facts without numbers are checked by reading, not by this tool
   ids         a malformed or repeated line id, an unknown size token or line type
   scenes      a line in no scene or in two, a scene whose reading holds exceed its length,
               a video outside 8–18 minutes
@@ -81,22 +82,18 @@ def cells(row):
 
 
 def parse_script(text):
-    lines, names, illus = [], [], set()
+    lines, names = [], []
     for raw in text.splitlines():
         s = raw.strip()
         m = re.match(r"^[-*]\s*أسماء وعناوين\s*:(.*)$", s)
         if m:
             names += [x.strip() for x in re.split("[؛;]", m.group(1)) if x.strip() and "<" not in x]
             continue
-        m = re.match(r"^[-*]\s*أرقام توضيحية\s*:(.*)$", s)
-        if m:
-            illus |= set(re.findall(r"\d+(?:\.\d+)?", western(m.group(1))))
-            continue
         if s.startswith("|"):
             c = cells(s)
             if c and re.fullmatch(r"L[\d-]+", c[0]):
                 lines.append(c)
-    return lines, names, illus
+    return lines, names
 
 
 def expand(spec, order):
@@ -126,7 +123,7 @@ def main():
     if (REPO / "WORKFLOW.md").is_file() and any(p.resolve().is_relative_to(REPO) for p in paths):
         die("the summary, the script and the report stay outside the repository (WORKFLOW.md §2)")
     src = Path(a.source).read_text(encoding="utf-8")
-    rows, names, illus = parse_script(Path(a.script).read_text(encoding="utf-8"))
+    rows, names = parse_script(Path(a.script).read_text(encoding="utf-8"))
     if not rows:
         die("no line rows found: script rows look like | L01-07 | <line> | t-body | نص | ... |")
 
@@ -186,8 +183,8 @@ def main():
         if '"' in line:
             W(f"{lid}: use « » for quotation marks")
         for num in re.findall(r"\d+(?:\.\d+)?", western(line)):
-            if num not in src_numbers and num not in illus:
-                F("number", f"{lid}: {num} is not in the summary and not declared illustrative (- أرقام توضيحية: ...)")
+            if num not in src_numbers:
+                F("number", f"{lid}: {num} is not in the summary; every number comes from the txt alone")
         if typ != "اقتباس":
             lw = words(strip_names(line))
             hits = {" ".join(g) for g in (tuple(lw[i:i + N]) for i in range(len(lw) - N + 1)) if g in src_grams}
@@ -195,7 +192,7 @@ def main():
                 F("copy", f"{lid}: «{g}» is in the summary (rewrite it, or mark the line اقتباس if it is the author's words)")
 
     report.append(f"lines: {len(order)}   total reading hold: {total_hold:.1f} s ({total_hold / 60:.1f} min)")
-    report.append(f"declared names left out of the copy check: {len(names)}   illustrative numbers: {len(illus)}")
+    report.append(f"declared names left out of the copy check: {len(names)}")
 
     if a.scenes:
         srows = [cells(r) for r in Path(a.scenes).read_text(encoding="utf-8").splitlines() if r.strip().startswith("|")]
