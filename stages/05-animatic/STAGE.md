@@ -7,6 +7,8 @@
 - **المنفذ:** وكيل بأدوات على جهاز رافت (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم إليه (`WORKFLOW.md` §4).
 - **اقرأ قبل البدء (إلزامي):** `skills/core/remotion-arabic-motion/SKILL.md` §8، و`rules/ARABIC-TYPOGRAPHY.md` §8، و`rules/VISUAL-EDITING.md` §2 و§7–§8، و`rules/QUALITY-STANDARDS.md` §1 و§4–§5، ولوحات قصة الفصل من المرحلة 04.
 - **الجولات:** جولتان على الأقل، ولا تسليم مع عيب معروف (`rules/ROUNDS.md` §2–§3).
+- **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): Remotion (تصدير H.264 بأعلام الألوان)، وffprobe، وPillow للوحة اللقطات.
+- **ملفات الإثبات** (في جدول الأدوات عند التسليم): مصدر تركيبة Remotion للفصل في `animatic/src/`، وتقرير ffprobe، ولوحة اللقطات، بجانب `chapter-<n>-v<k>.mp4`.
 
 
 ## 1. ما هو

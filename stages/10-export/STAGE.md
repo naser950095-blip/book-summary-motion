@@ -8,6 +8,8 @@
 - **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `rules/QUALITY-STANDARDS.md` §1 و§4 و§6، و`skills/core/remotion-arabic-motion/SKILL.md` (التجميع)، و`skills/core/pillow-frame-qa/SKILL.md`.
 - **مراجع عند الحاجة:** `rules/PIPELINE.md` §5، و`stages/09-sound/SOUND.md` §5.
 - **الجولات:** لا جولات تصميم؛ الفحص كله قبل التسليم، وأي فشل يعود إلى مرحلته.
+- **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): Remotion أو ffmpeg للتجميع، وColab بكرت T4 مع `effectcraft-cli --gpu render` للرندر النهائي، وffprobe.
+- **ملفات الإثبات** (في جدول الأدوات عند التسليم): سجل الرندر على Colab، وتقرير ffprobe، ولوحة لقطات الفيديو كله، في `renders/`.
 
 ## 1. الخطوات
 

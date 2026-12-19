@@ -8,6 +8,8 @@
 - **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `rules/STYLE-GUIDE.md`، و`stages/06-assets/ASSET-LEVELS.md` §5 (VectorCraft) و§6 (مكتبة الأصول على Drive)، و`skills/core/pillow-asset-factory/SKILL.md`؛ ولتحريك الأجزاء `skills/core/anicraft-part-animation/SKILL.md`.
 - **مراجع عند الحاجة:** `stages/06-assets/ASSET-SELECTION.md`، و`stages/06-assets/VISUAL-ASSETS.md`، و`assets/identity/`، و`rules/DESIGN-SYSTEM.md` §2.1، والقالبان `stages/06-assets/identity-card.md` و`stages/06-assets/character-sheet.md`.
 - **الجولات:** جولتان على الأقل لكل عنصر ولكل حركة (`rules/ROUNDS.md` §2؛ وجولات P وE وR وF في مهارة AniCraft هي هذه الجولات).
+- **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): VectorCraft عبر MCP، و`tools/vector_rig_check.py`، وAniCraft عبر MCP، و`tools/motion_check.py`، و`tools/asset_registry.py`، و`tools/icons/` (Node) لأيقونات المكتبات.
+- **ملفات الإثبات** (في جدول الأدوات عند التسليم): لكل رسم: `.vectorcraft` وSVG وتقرير `vector_rig_check.py`؛ ولكل حركة: `.anicraft` وتقرير `motion_check.py` ولوحتاه؛ ولكل أيقونة: ورقة معاينة `find_icons.js`؛ وناتج `asset_registry.py validate`.
 
 ## 1. الخطوات
 

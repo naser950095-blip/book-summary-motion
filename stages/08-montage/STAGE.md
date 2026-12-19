@@ -8,6 +8,8 @@
 - **اقرأ قبل البدء (إلزامي، ولو لم يسمّها الطلب):** `rules/STYLE-GUIDE.md`، و`skills/core/book-summary-25d-playbook/SKILL.md`، و`skills/core/effectcraft-handoff/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md`، و`rules/DESIGN-SYSTEM.md` §4، وبطاقة المشهد.
 - **مراجع عند الحاجة:** `skills/tools/effectcraft-motion/SKILL.md` للأوامر، و`rules/VISUAL-EDITING.md`، و`rules/QUALITY-STANDARDS.md` §2–§4.
 - **الجولات:** جولتان على الأقل (`rules/ROUNDS.md` §2)، ولقطة كل إيقاع وكل انتقال في كل جولة.
+- **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): EffectCraft عبر MCP، و`tools/text_clarity_check.py`.
+- **ملفات الإثبات** (في جدول الأدوات عند التسليم): مشروع EffectCraft `.ecproj`، ولقطات `render_frame` لكل إيقاع وانتقال، وتقرير `text_clarity_check.py`، والمسودة، في `scenes/scene_XX/drafts/`.
 
 ## 1. الخطوات
 
