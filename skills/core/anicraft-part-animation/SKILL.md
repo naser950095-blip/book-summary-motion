@@ -62,6 +62,9 @@ anicraft-cli mcp --automation-read-root <check folder>/anicraft \
 ```
 
 - Both roots are absolute paths that exist, and every file a command touches stays inside them. **documented**
+- `<scene folder>` is `~/bsm/books/<video-id>/scenes/scene_XX/` in the executor's environment, checked at the start of the conversation
+  (`WORKFLOW.md` §2.1). The write root never points outside the book folder, so the server itself refuses a stray write.
+  An approved library element is read from `~/bsm/library/`, never copied into the book folder.
 - Tools: `anicraft_commands` (list), `anicraft_run` (one command), `anicraft_run_script` (several in order,
   stops at the first error and names the step), `anicraft_document` (stage, layers, keyframes, library,
   selection), `anicraft_render` (one frame as PNG, "exactly as exported"). **documented**
