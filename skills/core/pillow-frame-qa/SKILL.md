@@ -5,7 +5,9 @@ description: Use Python/Pillow as the automated QA lab of the book-summary pipel
 
 # Pillow frame QA
 
-The eye judges, Pillow measures. Every round of `rules/ROUNDS.md` runs these checks on the
+The eye judges, Pillow measures. These checks are necessary, never sufficient: passing every one of them (150 out of 150)
+is not a finished round. Each round also needs the viewer review of `rules/ROUNDS.md` §1.1: look at the frames beside the
+reference, write viewer notes, fix, look again (Rafat's binding rule, 2026-12-19). Every round of `rules/ROUNDS.md` runs these checks on the
 real rendered frames (Remotion draft, EffectCraft draft, final master), not on source assets.
 The pass/fail lists are in `rules/QUALITY-STANDARDS.md`; this skill is how to measure them.
 QA scripts written for a scene live outside the repository with the other scene code; general check tools that

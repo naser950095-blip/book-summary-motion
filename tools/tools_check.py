@@ -4,6 +4,11 @@
     python3 tools_check.py                      # every tool
     python3 tools_check.py --stage 02           # only the tools stage 02 needs
     python3 tools_check.py --stage 08 --root ~/bsm
+    python3 tools_check.py --vision-test        # draws a code in a PNG and prints only the file's path
+    python3 tools_check.py --vision-answer K7Q3 # the code the executor read by looking at that PNG
+
+The vision test proves the executor can see its own renders (rules/ROUNDS.md §1.1): it opens the PNG, reads the
+code drawn in it, and passes it back. Only a hash of the code is kept, so the code cannot be read from a file.
 
 Each check is a real call, never a guess: an MCP server is started and answers initialize and tools/list
 through tools/mcp_call.py (MCP, as the series requires); Pillow renders Arabic with libraqm; each font file is
@@ -15,6 +20,8 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
+import secrets
 import os
 import shutil
 import subprocess
@@ -90,12 +97,61 @@ def check(tool: str, root: Path) -> tuple[str, bool, str]:
     return tool, False, "unknown tool"
 
 
+def pillow_python(root: Path) -> str:
+    py = root / "tools" / "venv" / "bin" / "python"
+    return str(py) if py.exists() else sys.executable
+
+
+def vision_test(root: Path) -> int:
+    code = "".join(secrets.choice("ACDEFHJKMNPRTUVWXY34679") for _ in range(4))
+    d = root / "tools" / "check"
+    d.mkdir(parents=True, exist_ok=True)
+    out = d / f"vision-{secrets.token_hex(4)}.png"
+    draw = ("import sys\nfrom PIL import Image, ImageDraw, ImageFont\n"
+            "im = Image.new('RGB', (960, 540), (236, 230, 216)); dr = ImageDraw.Draw(im)\n"
+            "try:\n    f = ImageFont.load_default(size=200)\nexcept TypeError:\n    f = ImageFont.load_default()\n"
+            "dr.ellipse((40, 40, 140, 140), fill=(200, 60, 50)); dr.rectangle((820, 400, 920, 500), fill=(40, 90, 170))\n"
+            "dr.text((480, 270), sys.argv[2], fill=(30, 30, 30), font=f, anchor='mm'); im.save(sys.argv[1])\n")
+    try:
+        subprocess.run([pillow_python(root), "-c", draw, str(out), code], check=True, capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"vision test could not draw its image (Pillow?): {exc}", file=sys.stderr)
+        return 1
+    (d / "vision.json").write_text(json.dumps({"image": str(out), "sha256": hashlib.sha256(code.encode()).hexdigest(),
+                                               "made": time.strftime("%Y-%m-%d %H:%M")}), encoding="utf-8")
+    print(f"open this image, look at it, and pass the 4 characters drawn in its middle to --vision-answer: {out}")
+    return 0
+
+
+def vision_answer(root: Path, answer: str) -> int:
+    rec = root / "tools" / "check" / "vision.json"
+    if not rec.exists():
+        print("run --vision-test first", file=sys.stderr)
+        return 1
+    data = json.loads(rec.read_text(encoding="utf-8"))
+    ok = hashlib.sha256(answer.strip().upper().encode()).hexdigest() == data["sha256"]
+    stamp = time.strftime("%Y-%m-%d %H:%M")
+    print("| المرحلة | الأداة | النداء الذي فُحصت به | النتيجة (متاحة / غائبة، والنسخة) | التاريخ والمنفذ |")
+    print("|---|---|---|---|---|")
+    print(f"| 00 | رؤية اللقطات | `tools_check.py --vision-test` ثم قراءة الرمز من الصورة | "
+          f"{'متاحة: قرأ الرمز من الصورة' if ok else 'غائبة: الرمز المقروء لا يطابق'} | {stamp} |")
+    if ok:
+        rec.unlink()
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--root", default=os.environ.get("BSM_ROOT", str(Path.home() / "bsm")))
     ap.add_argument("--stage", choices=sorted(STAGES), help="check only what this stage needs")
+    ap.add_argument("--vision-test", action="store_true", help="draw a code in a PNG for the executor to read")
+    ap.add_argument("--vision-answer", metavar="CODE", help="the code read from the vision-test PNG")
     a = ap.parse_args()
     root = Path(a.root).expanduser()
+    if a.vision_test:
+        return vision_test(root)
+    if a.vision_answer:
+        return vision_answer(root, a.vision_answer)
     tools = STAGES[a.stage] if a.stage else ORDER
     stamp = time.strftime("%Y-%m-%d %H:%M")
     print(f"| المرحلة | الأداة | النداء الذي فُحصت به | النتيجة (متاحة / غائبة، والنسخة) | التاريخ والمنفذ |")
