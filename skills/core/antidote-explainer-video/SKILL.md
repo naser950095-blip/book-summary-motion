@@ -53,7 +53,7 @@ This series uses the long-form structure below (8-18 minutes, binding) as vocabu
 
 3. **Repeatable 5-Beat Chapter Loop (2-3 minutes per chapter)**
    - **Beat A (Hub Zoom-In):** Pan along the dashed orbit to the active chapter node while dimming inactive nodes to `0.35` opacity. Hold 1.5s on the chapter announcement.
-   - **Beat B (Time-Stamped Micro-Scenario):** Anchor in a concrete moment ("It is Monday morning and your list has 23 tasks...", "It is 11:00 PM...").
+   - **Beat B (Time-Stamped Micro-Scenario):** Anchor in a concrete moment ("It is Monday morning and your list has 23 tasks...", "It is 11:00 PM..."). In this series the moment embodies an idea from the book and adds no information: every number, fact and study on screen comes from the summary txt alone, so an invented moment carries no number that is not in it (`skills/core/script-and-scenes/SKILL.md` S3).
    - **Beat C (Mechanism, Study, or Metaphor):** Explain *why* the behavior happens using a named cognitive bias (`Sunk-Cost Bias`, `Endowment Effect`), a cited empirical study (e.g., split-group price test), or a physical metaphor (e.g., four stove burners, floating head battery, magnet).
    - **Beat D (Concrete Moves and Scripts):** Present numbered tiles (`Move 1..4` or `Habit 1..4`), quantitative threshold sliders (`90% Rule`), side-by-side comparison cards, or exact word-for-word speech-bubble replies.
    - **Beat E (Causal Cliffhanger Bridge):** Link the current chapter's requirement to the next chapter's resource ("Answering that question takes energy, and when you are exhausted saying yes is easier...") before zooming back to the Spatial Hub.
