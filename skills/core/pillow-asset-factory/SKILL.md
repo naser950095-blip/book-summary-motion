@@ -81,7 +81,10 @@ through `RGBa` they stay `(255,0,0,28)`. `resize()` on RGBA already handles alph
 Pillow 13 (verified), so the rule is for filters.
 
 Shadow that must follow a moving light belongs in EffectCraft (Drop Shadow on the 3D layer),
-not baked here. Bake only shadows that never move relative to their object.
+not baked here. Bake only shadows that never move relative to their object, and bake them with
+the tokens and the single light direction in `docs/DESIGN-SYSTEM.md` §5: offset down-right
+(x = y = +0.707 × distance), blur = softness, colour `shadow_dark` or `shadow_warm` at the token's
+opacity. Never bake a shadow under a layer that also gets Drop Shadow in EffectCraft.
 
 ## 5. Icons (the four libraries first)
 
@@ -124,7 +127,10 @@ Pillow sets Arabic that is part of an image (a book cover, a sign inside a drawi
 - `ImageFont.truetype(path, size, layout_engine=ImageFont.Layout.RAQM)`; draw with
   `direction="rtl", language="ar"` and an anchor (`"rs"` right-baseline for RTL lines). **verified**
 - Whole line at once; never letter by letter; letter spacing 0 (`docs/ARABIC-TYPOGRAPHY.md`).
-- Variable fonts: read the axis order before setting it. For Cairo it is **Weight, Slant**:
+- Fonts: only the two locked files in `docs/ARABIC-TYPOGRAPHY.md` §2 (Cairo and Readex Pro, by
+  SHA-256), at the size tokens in §3. Check the hash before a run.
+- Variable fonts: read the axis order before setting it. For Cairo it is **Weight, Slant**
+  (Readex Pro: **Weight, HEXP**, HEXP kept at 0):
 
 ```python
 print([a["name"] for a in font.get_variation_axes()])   # [b'Weight', b'Slant']
