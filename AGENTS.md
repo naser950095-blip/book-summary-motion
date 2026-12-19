@@ -40,10 +40,10 @@
 
 | المهمة | مهارات إلزامية (تُقرأ دائمًا) | مراجع تُفتح عند الحاجة | الجولات |
 |---|---|---|---|
-| تصميم عنصر (رسم مخصص بأجزاء، أو أصل ثابت) | `docs/ASSET-LEVELS.md` §5 (VectorCraft)، و`skills/core/pillow-asset-factory/SKILL.md` | `docs/ASSET-SELECTION.md`، و`docs/VISUAL-ASSETS.md`، و`assets/identity/` | نعم |
+| تصميم عنصر (رسم مخصص بأجزاء، أو أصل ثابت) | `docs/STYLE-GUIDE.md`، و`docs/ASSET-LEVELS.md` §5 (VectorCraft)، و`skills/core/pillow-asset-factory/SKILL.md` | `docs/ASSET-SELECTION.md`، و`docs/VISUAL-ASSETS.md`، و`assets/identity/` | نعم |
 | تحريك AniCraft | `skills/core/anicraft-part-animation/SKILL.md` | `docs/ASSET-LEVELS.md` §5.4 و§5.7، و`docs/DESIGN-SYSTEM.md` §2.1 | نعم (P وE وR وF) |
 | طبقات Pillow ونصوص Remotion | `skills/core/pillow-asset-factory/SKILL.md`، و`skills/core/remotion-arabic-motion/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md` | `docs/ARABIC-TYPOGRAPHY.md`، و`skills/tools/remotion-best-practices/SKILL.md` | نعم |
-| مونتاج EffectCraft (تركيب 2.5D وكاميرا وانتقالات وتشطيب) | `skills/core/book-summary-25d-playbook/SKILL.md`، و`skills/core/effectcraft-handoff/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md` | `skills/tools/effectcraft-motion/SKILL.md` للأوامر، و`docs/VISUAL-EDITING.md` | نعم |
+| مونتاج EffectCraft (تركيب 2.5D وكاميرا وانتقالات وتشطيب) | `docs/STYLE-GUIDE.md`، و`skills/core/book-summary-25d-playbook/SKILL.md`، و`skills/core/effectcraft-handoff/SKILL.md`، و`skills/core/pillow-frame-qa/SKILL.md` | `skills/tools/effectcraft-motion/SKILL.md` للأوامر، و`docs/VISUAL-EDITING.md` | نعم |
 | تجهيز البيئة | ما يخص الأداة في `skills/` | | لا، يكفي التحقق |
 | شرح GitHub | | | لا، يكفي التحقق |
 
@@ -56,7 +56,9 @@
 |---|---|
 | بناء خريطة الفيديو (أي قالب لكل مشهد) قبل بطاقات المشاهد | `docs/SCENE-TEMPLATES.md` §1–§2، و`docs/templates/video-map.md` |
 | تخطيط مشهد أو فصل وكتابة بطاقته | `docs/SCENE-TEMPLATES.md`، و`docs/VISUAL-EDITING.md`، وأقسام §1–§3 من `skills/core/antidote-explainer-video/SKILL.md` |
-| الألوان والتعتيم والحركة والعمق | `docs/DESIGN-SYSTEM.md` |
+| الألوان والتعتيم والحركة والعمق والظل والشبكة | `docs/DESIGN-SYSTEM.md` |
+| القواعد البصرية الثابتة للسلسلة (لغة الأشكال، الطباعة، الإضاءة، الشبكة، ورقة الشخصية، معالجة الصور)، وما يتغير لكل كتاب | `docs/STYLE-GUIDE.md`، ولوحاته المرئية من `assets/style_sheets.py` |
+| تصميم شخصية متكررة | `docs/STYLE-GUIDE.md` §6، و`docs/templates/character-sheet.md`، وبطاقة الهوية `docs/templates/identity-card.md` |
 | أي نص عربي على الشاشة | `docs/ARABIC-TYPOGRAPHY.md` |
 | الأصول الثابتة: خلفيات، بطاقات، أيقونات، صور، نص داخل صورة، بيان الطبقات | `skills/core/pillow-asset-factory/SKILL.md`، و`docs/VISUAL-ASSETS.md`، و`icons/` |
 | اختيار أي عنصر (أيقونة، صورة، رسم، موسيقى، مؤثر): السجل، والمعاينة، والمعايير | `docs/ASSET-SELECTION.md`، و`assets/` |
