@@ -7,6 +7,7 @@
 - **المنفذ:** وكيل بأدوات على جهاز رافت (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم إليه (`WORKFLOW.md` §4).
 - **اقرأ قبل البدء (إلزامي):** `rules/STYLE-GUIDE.md`، و`rules/DESIGN-SYSTEM.md`، و`rules/ARABIC-TYPOGRAPHY.md` §2–§3، والاتجاه المختار من المرحلة 02، والقالب `stages/03-style-frames/style-frames.md`.
 - **الجولات:** جولتان على الأقل، ولا تسليم مع عيب معروف (`rules/ROUNDS.md` §2–§3).
+- **مجلد العمل:** `~/bsm/books/<video-id>/` في بيئتك بعد فحصه أول المحادثة (`WORKFLOW.md` §2.1)، ومخرجات هذه المرحلة في `style-frames/` داخله. لا ملف للكتاب خارجه.
 - **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): Pillow مع libraqm والخطين المقفلين ببصمتيهما، و**VectorCraft عبر MCP لكل رسم**، و`tools/style_sheets.py`، و`tools/palette_check.py`.
 - **ملفات الإثبات** (في جدول الأدوات عند التسليم): لكل إطار: سكربت Pillow، وملف `.vectorcraft` وSVG لكل رسم، وصورة الإطار فوق لوحة الشبكة، وتقرير `palette_check.py`، في `style-frames/`.
 

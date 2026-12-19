@@ -7,6 +7,7 @@
 - **المنفذ:** وكيل بأدوات على جهاز رافت (`WORKFLOW.md` §6.2). مهمة Gemini web لا تنفذها، وتكتب سطر التسليم إليه (`WORKFLOW.md` §4).
 - **اقرأ قبل البدء (إلزامي):** `rules/VISUAL-EDITING.md` §2–§4، و`rules/SCENE-TEMPLATES.md`، و`rules/DESIGN-SYSTEM.md` §7، وجدول «Project adaptation» وأقسام §1–§3 من `skills/core/antidote-explainer-video/SKILL.md`، ووصف مشاهد الفصل من المرحلة 01، والقالب `stages/04-storyboard/scene-brief.md`.
 - **الجولات:** جولتان على الأقل، ولا تسليم مع عيب معروف (`rules/ROUNDS.md` §2–§3).
+- **مجلد العمل:** `~/bsm/books/<video-id>/` في بيئتك بعد فحصه أول المحادثة (`WORKFLOW.md` §2.1)، ومخرجات هذه المرحلة في `scenes/scene_XX/brief.md` و`scenes/scene_XX/storyboard/` داخله. لا ملف للكتاب خارجه.
 - **الأدوات المطلوبة** (تُفحص بنداء فعلي قبل أي عمل، ويُتوقف إن غابت واحدة؛ `WORKFLOW.md` §3.1): Pillow و`tools/style_sheets.py` (لوحة الشبكة). الأشكال الخشنة هنا هي المطلوب، لا استبدال فيها.
 - **ملفات الإثبات** (في جدول الأدوات عند التسليم): سكربت Pillow لإطارات كل مشهد ولوحة لقطاته، في `scenes/scene_XX/storyboard/`.
 

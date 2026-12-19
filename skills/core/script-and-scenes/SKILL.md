@@ -102,6 +102,7 @@ description: Write a new Arabic on-screen script for a silent book-summary video
 6. **خريطة الفيديو**: انسخ `stages/01-script/video-map.md` إلى `video-map.md` في مجلد الفيديو، سطر لكل مشهد بالرقم نفسه، والاستعارات
    البطلة بمرشحاتها في §2.1، ثم قائمة الفحص §4 سطرًا سطرًا. عمود لون الفصل يبقى فارغًا حتى المرحلة 03.
 7. **الفحص**: `tools/script_check.py --source ... --script ... --scenes ... --out script/check-v<k>.md`، وإصلاح كل `FAIL`.
+   تُشغَّل من مجلد الكتاب في بيئتك بعد فحصه (`WORKFLOW.md` §2.1)، والملفات الثلاثة داخله، ثم يُرفع التقرير إلى `script/` على Drive.
 
 ### الجولة الثانية وما بعدها
 
