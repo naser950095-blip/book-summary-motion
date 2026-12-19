@@ -71,11 +71,20 @@ and the hand-off contracts are in `docs/PIPELINE.md`. This playbook covers the E
 
 ## Transitions between beats
 
-- Backgrounds of later beats sit behind earlier ones in the 3D sort, so a
-  plain slide/fade of the new background will not cover the old beat.
-  **Crossfade whole groups**: hold-key opacity at the transition start,
-  fade the outgoing group to 0 over ~0.5s while the incoming background
-  fades/slides in. Trim layer in/out points to each beat to save render time.
+- Every transition is one of the seven allowed types in `docs/VISUAL-EDITING.md` §2.1, which wins.
+  A crossfade between groups is the **Dissolve** type and is used only for memory and callbacks
+  (10–15 frames), never as the default way between beats.
+- Backgrounds of later beats sit behind earlier ones in the 3D sort, so a new background
+  placed later will not cover the old beat by itself (**verified** in the scene-1 build).
+  Clear the outgoing beat this way instead:
+  - **Cut, shape match cut, colour match cut, through-object**: trim the out point of every
+    layer of the outgoing beat to the cut frame, and the in point of the incoming beat to the
+    same frame. The full-frame object (match by colour, through-object) covers the cut.
+  - **Mask wipe from the right**: the wipe edge reveals the incoming beat; the outgoing layers
+    end at the frame the wipe completes.
+  - **Dissolve** (memory only): hold-key opacity at the start, fade the outgoing group to 0 over
+    10–15 frames while the incoming group fades in.
+  Trimming in/out points to each beat also saves render time.
 - Dim-behind key phrase: full-frame solid scrim `#0A0514` (opacity 0→78 over
   dark surfaces, 0→88 over cream; scene 1 used 88) in front of the beat,
   phrase layers in front of the scrim.
@@ -86,7 +95,10 @@ Values below were set at 720p. Pixel-based values (shadow distance and softness,
 glow radius, blur) may need ×1.5 at 1080p: compare one frame at both sizes before
 locking them.
 
-- Drop Shadow on cards and book cover (distance ~14, softness ~22).
+- Drop Shadow on cards and book cover with the shadow tokens in `docs/DESIGN-SYSTEM.md` §5
+  (`shadow-near` at rest: distance 21, softness 33 at 1080p, which is the scene-1 value 14 / 22
+  at 720p × 1.5), cast down-right from the one key light at the top left. Check the direction
+  on a real frame (**to verify** in EffectCraft).
 - Gentle Glow on the single keyword per beat (threshold ~55,
   radius ~14, intensity ~0.7 — stronger turns Arabic glyphs into blobs).
   These are also the **ceiling** on any text (next section).

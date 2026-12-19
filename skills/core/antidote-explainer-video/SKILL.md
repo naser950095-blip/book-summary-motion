@@ -90,11 +90,13 @@ Strict on-screen text budgets (word counts apply to Arabic too):
 
 ## 3. Signature Visual Components (Code Primitives)
 
+Numeric values below (sizes, radii, strokes, tilts, shadows) are kept in `docs/DESIGN-SYSTEM.md` §6, and shadows follow the one key light and the shadow tokens in §5 there; those win if anything here differs.
+
 Implement scenes by composing these nine reusable parameterized components rather than inventing ad-hoc layouts. The components are building blocks; which composition a scene uses comes from its template in `docs/SCENE-TEMPLATES.md`, and many templates there add elements beyond these nine:
 
 1. **`SpatialHubRing`**
    - Place `N` circular nodes (`radius: 95px`, fill `#6E35AE`, stroke `3px solid #FFFFFF`) around an ellipse (`cx: 960, cy: 520, rx: 520, ry: 310` on `1920x1080`) connected by an SVG dashed ellipse (`stroke: #F6C927`, `stroke-width: 5`, `stroke-dasharray: "18 14"`).
-   - Place short friendly white node titles directly below each circle (40–52 px Arabic at 1080p).
+   - Place short friendly white node titles directly below each circle (size token `t-label`, 46 px Readex Pro 600 at 1080p, `docs/ARABIC-TYPOGRAPHY.md` §3).
    - For node callouts, draw an orthogonal `#F37324` leader line (`6px` origin dot on node edge -> `45deg` diagonal segment -> horizontal underline) and reveal bold `#F37324` summary text above the underline.
 
 2. **`DimBehindScrim` (Focus Overlay)**
@@ -102,21 +104,21 @@ Implement scenes by composing these nine reusable parameterized components rathe
    - For causal chains or mindset flips, stack statements vertically connected by animated `#F6C927` downward arrows (`What do I have to give up?` -> downward arrow -> `What should I invest in?`).
 
 3. **`PolaroidVignetteCard`**
-   - Square or `4:3` rounded card (`background: #FFFFFF`, `padding: 14px 14px 44px 14px`, `border-radius: 26px`, `box-shadow: 0 12px 28px rgba(0,0,0,0.22)`), rotated slightly (`-4deg` to `+4deg`) for organic warmth.
+   - Square or `4:3` rounded card (`background: #FFFFFF`, `padding: 14px 14px 44px 14px`, `border-radius: 26px`, shadow token `shadow-near` from `docs/DESIGN-SYSTEM.md` §5), rotated slightly (`-4deg` to `+4deg`) for organic warmth.
    - Attach floating circular corner badges (`#2BB673` checkmark, `#E84A7F` notification count pill, or `#F6C927` bell) that pop in on beat.
 
 4. **`TiltedRibbonTag`**
    - Rectangular badge (`background: #F6C927`, `color: #1C1421`, `border: 2.5px solid #1C1421`, `padding: 8px 20px`, `transform: rotate(-3deg)`) used to label metaphors (`FAMILY`, `WORK`, `ENDOWMENT EFFECT`, `the big PICTURE`).
 
 5. **`AuthorityCutout`**
-   - When citing an author, scientist, or philosopher, place a clean cutout portrait (sourced per `docs/VISUAL-ASSETS.md`) on the right third (RTL) with a hard solid `#F6C927` offset sticker backing (`drop-shadow(-10px -6px 0px #F6C927)`) and two stacked `-3deg` yellow name ribbons overlapping the shoulder.
+   - When citing an author, scientist, or philosopher, place a clean cutout portrait (sourced per `docs/VISUAL-ASSETS.md`) on the right third (RTL) with a hard solid `#F6C927` offset sticker backing (token `sticker-offset`: 12 px down-right, the same direction as every shadow, `docs/DESIGN-SYSTEM.md` §5) and two stacked `-3deg` yellow name ribbons overlapping the shoulder.
 
 6. **`MoveFlipTile`**
    - Introduce multi-step frameworks as a horizontal row of `3-4` rounded yellow squares (`#F6C927`, `border-radius: 28px`) displaying a white hand-drawn spiral placeholder beneath `move 1..4` headers.
    - To enter a move, pan/zoom the camera onto that tile (`scale: 1.55`) and crossfade/flip the spiral into the move's custom illustration.
 
 7. **`ThresholdBar` and `InteractiveChecklist`**
-   - `ThresholdBar`: Rounded horizontal track (`width: 1200px`, `height: 84px`, `fill: #F9E6B3`, `stroke: 2.5px solid #1C1421`), vertical threshold marker (`90% RULE`), and an animated `#1C1421` triangle pointer below the bar that slides smoothly between score positions (`60%` -> snaps to `0%` -> triggers `"NO!"` speech bubble).
+   - `ThresholdBar`: Rounded horizontal track (`width: 1200px`, `height: 84px`, `fill: threshold_track` (`#F9E6B3`), `stroke: 2.5px solid #1C1421`), vertical threshold marker (`90% RULE`), and an animated `#1C1421` triangle pointer below the bar that slides smoothly between score positions (`60%` -> snaps to `0%` -> triggers `"NO!"` speech bubble).
    - `InteractiveChecklist`: Rounded white sheet (`width: 680px`, `border-radius: 24px`) listing `7-9` concrete tasks + `"+14 tasks"` footer, animated gold stars popping sequentially down the list, and an `#F37324` pointing-hand cursor sliding vertically between rows.
 
 8. **`ComicSplitPanel`**

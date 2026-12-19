@@ -41,6 +41,16 @@ const arabic: React.CSSProperties = {
 <div lang="ar" style={arabic}>{line}</div>
 ```
 
+- Fonts are locked: Cairo (display) and Readex Pro (UI), the files and SHA-256 in
+  `docs/ARABIC-TYPOGRAPHY.md` §2, sizes and line heights from the tokens in §3 (no free sizes).
+  Load Readex Pro the same way (`weight: '160 700'`, axis `HEXP` left at 0); its shaping parity
+  is still **to verify** before first use.
+- The keyword style (heavier weight plus accent colour) is defined once in
+  `docs/ARABIC-TYPOGRAPHY.md` §7. Reserve the heavy word's width in the line from the first
+  frame (`display: inline-block` with `minWidth` measured at the heavy weight, text aligned right),
+  so the weight swap does not push the other words (**to verify**).
+- Shadows written in CSS (`box-shadow`, `filter: drop-shadow`) take the tokens and the
+  down-right direction in `docs/DESIGN-SYSTEM.md` §5; no free values.
 - Load the **same font file** Pillow uses, from `public/`, with `@remotion/fonts`. `loadFont`
   blocks rendering until the font is ready, so no frame renders with a fallback. **verified**
 - `lang="ar"` and `direction: 'rtl'` on the paragraph; `letterSpacing: 0` always. **verified**
